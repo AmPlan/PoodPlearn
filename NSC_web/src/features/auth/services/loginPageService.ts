@@ -3,14 +3,24 @@ import type { LoginResult } from "../types/auth.types";
 
 export const PATIENT_CODE_PATTERN = /^PN\d{3,}$/;
 
-export async function loginPatient(code: string): Promise<LoginResult> {
+export async function loginPatient(
+  code: string,
+  password: string,
+): Promise<LoginResult> {
   try {
-    const result = await loginWithAccessCode(code.trim().toUpperCase());
+    const result = await loginWithAccessCode(
+      code.trim().toUpperCase(),
+      password,
+    );
     if (result.success && result.role !== "patient") {
       return { success: false, errorMessage: "รหัสนี้ไม่ใช่รหัสคนไข้ กรุณาตรวจสอบกับนักแก้ไขการพูด" };
     }
     if (!result.success) {
-      return { success: false, errorMessage: "รหัสไม่ถูกต้อง หรือระบบยังไม่พร้อม กรุณาตรวจสอบรหัสแล้วลองอีกครั้ง" };
+      return {
+        success: false,
+        errorMessage:
+          "รหัสผู้ฝึกพูดหรือรหัสผ่านไม่ถูกต้อง กรุณาตรวจสอบแล้วลองอีกครั้ง",
+      };
     }
     return { ...result, redirectPath: "/patient/home" };
   } catch {

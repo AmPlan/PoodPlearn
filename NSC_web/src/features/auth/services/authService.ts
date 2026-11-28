@@ -22,6 +22,7 @@ function normalizeRole(role: string): AuthRole {
 
 export async function loginWithAccessCode(
   accessCode: string,
+  password: string,
 ): Promise<LoginResult> {
   const normalizedCode = accessCode.trim();
 
@@ -39,7 +40,7 @@ export async function loginWithAccessCode(
     },
     body: JSON.stringify({
       account: normalizedCode,
-      password: normalizedCode,
+      password,
     }),
   });
 
