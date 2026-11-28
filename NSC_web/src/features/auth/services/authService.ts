@@ -33,7 +33,7 @@ export async function loginWithCredentials(
   account: string,
   password: string,
 ): Promise<LoginResult> {
-  const normalizedAccount = account.trim();
+  const normalizedAccount = account.trim().toLowerCase();
 
   if (!normalizedAccount || !password) {
     return {

@@ -319,7 +319,7 @@ export default function PatientForm({
 
   return (
     <main className="min-h-dvh bg-[linear-gradient(180deg,#F6FEFF_0%,#EAF9FB_58%,#DFF3F5_100%)] px-5 py-6 text-[#123232] sm:px-8">
-      <div className="mx-auto w-full max-w-[980px] rounded-[34px] bg-white px-8 py-8 shadow-[0_26px_70px_rgba(24,112,108,0.13)] ring-1 ring-[#CDEEEF]">
+      <div className="mx-auto w-full max-w-245 rounded-[34px] bg-white px-8 py-8 shadow-[0_26px_70px_rgba(24,112,108,0.13)] ring-1 ring-[#CDEEEF]">
         <h1 className="text-3xl font-bold">{title}</h1>
 
         <form className="mt-8 grid gap-6" onSubmit={handleSubmit}>
@@ -363,7 +363,7 @@ export default function PatientForm({
                 <button
                   type="button"
                   onClick={handleGeneratePatientCode}
-                  className="inline-flex min-h-[50px] items-center justify-center rounded-xl bg-[#EAF9F8] px-4 text-base font-bold text-[#0F756F] ring-1 ring-[#CDEEEF] hover:bg-[#DFF5F4]"
+                  className="inline-flex min-h-12.5 items-center justify-center rounded-xl bg-[#EAF9F8] px-4 text-base font-bold text-[#0F756F] ring-1 ring-[#CDEEEF] hover:bg-[#DFF5F4]"
                 >
                   {mode === "create" ? "สร้างรหัสเข้าใช้งาน" : "สร้างรหัสใหม่"}
                 </button>
@@ -584,14 +584,14 @@ export default function PatientForm({
           <div className="flex flex-col gap-3 sm:flex-row sm:justify-end">
             <Link
               href={cancelHref}
-              className="inline-flex min-h-[52px] items-center justify-center rounded-full border border-[#CDEEEF] bg-white px-7 text-lg font-semibold text-[#13756F] shadow-sm hover:bg-[#F7FFFF]"
+              className="inline-flex min-h-13 items-center justify-center rounded-full border border-[#CDEEEF] bg-white px-7 text-lg font-semibold text-[#13756F] shadow-sm hover:bg-[#F7FFFF]"
             >
               ยกเลิก
             </Link>
             <button
               type="submit"
               disabled={isSaving}
-              className="inline-flex min-h-[52px] items-center justify-center rounded-full bg-[#1FA89C] px-7 text-lg font-bold text-white shadow-[0_10px_24px_rgba(31,168,156,0.22)] hover:bg-[#178F84] disabled:opacity-60"
+              className="inline-flex min-h-13 items-center justify-center rounded-full bg-[#1FA89C] px-7 text-lg font-bold text-white shadow-[0_10px_24px_rgba(31,168,156,0.22)] hover:bg-[#178F84] disabled:opacity-60"
             >
               {isSaving ? savingLabel : submitLabel}
             </button>
