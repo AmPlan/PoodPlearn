@@ -2,7 +2,7 @@
 import { useRef, useState } from "react";
 import type { ReactNode } from "react";
 import { Lightbulb } from "lucide-react";
-import { practiceAction } from "./practiceStyles";
+import { practiceAction, repetitionAction } from "./practiceStyles";
 
 type Category = "spontaneous" | "comprehension" | "repetition" | "naming";
 export function PracticeHints({
@@ -17,6 +17,7 @@ export function PracticeHints({
 	hintSources,
 	answerSource,
 	answerContent,
+	large = false,
 }: {
 	category: Category;
 	source?: string;
@@ -29,6 +30,7 @@ export function PracticeHints({
 	hintSources?: (string | undefined)[];
 	answerSource?: string;
 	answerContent?: ReactNode;
+	large?: boolean;
 }) {
 	const [count, setCount] = useState(0);
 	const lock = useRef(false);
@@ -57,7 +59,7 @@ export function PracticeHints({
 		<div className="flex flex-col items-center gap-3">
 			<button
 				type="button"
-				className={practiceAction}
+				className={large ? repetitionAction : practiceAction}
 				disabled={disabled || reveal || unavailable}
 				onClick={async () => {
 					if (
@@ -89,7 +91,7 @@ export function PracticeHints({
 			{reveal && (
 				<div
 					role="status"
-					className="max-w-3xl text-center text-3xl font-semibold text-[#118a82]"
+					className={`max-w-3xl text-center font-semibold text-[#118a82] ${large ? "text-4xl" : "text-3xl"}`}
 				>
 					{answerContent || answer}
 				</div>
@@ -103,19 +105,23 @@ export function PracticeHints({
 				</p>
 			)}
 			{category === "naming" && unavailable && !reveal && (
-				<p className="text-base text-[#638078]">
+				<p className={large ? "text-lg text-[#638078]" : "text-base text-[#638078]"}>
 					{count === 1 ? "รอคำใบ้พยางค์แรก" : "รอคำใบ้จากระบบ"}
 				</p>
 			)}
-			{category !== "naming" && !reveal && needsAudio && !source && (
-				<p className="text-base text-[#638078]">รอเสียงคำใบ้</p>
+			{category !== "naming" && !large && !reveal && needsAudio && !source && (
+				<p className={large ? "text-lg text-[#638078]" : "text-base text-[#638078]"}>
+					รอเสียงคำใบ้
+				</p>
 			)}
 			{category !== "naming" &&
 				!reveal &&
 				!needsAudio &&
 				!answer &&
 				!answerContent && (
-					<p className="text-base text-[#638078]">รอเฉลยจากระบบ</p>
+					<p className={large ? "text-lg text-[#638078]" : "text-base text-[#638078]"}>
+						รอเฉลยจากระบบ
+					</p>
 				)}
 		</div>
 	);

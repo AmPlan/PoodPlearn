@@ -10,6 +10,7 @@ import {
 	practiceImageScene,
 	practiceImageHeading,
 	practiceControls,
+	repetitionAction,
 } from "@/features/training/components/practiceStyles";
 import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useRef, useState } from "react";
@@ -28,6 +29,11 @@ import { usePracticeFlow } from "@/features/training/hooks/usePracticeFlow";
 import { QuestionDots } from "@/features/training/components/QuestionDots";
 import { PracticeFeedback } from "@/features/training/components/PracticeFeedback";
 import { TrainingImageFrame } from "@/features/training/components/TrainingImageFrame";
+import {
+	RepetitionMicrophone,
+	RepetitionPromptCard,
+	repetitionPromptGridClass,
+} from "@/features/training/components/RepetitionPromptLayout";
 import { namingSecondary } from "@/features/training/components/NamingLibrary";
 import {
 	approvedPatientAudio,
@@ -253,7 +259,11 @@ export function AssessmentRound({
 						)}
 					</button>
 				</footer>
-				<PracticeFeedback cue={flow.cue} onContinue={flow.continueNow} />
+				<PracticeFeedback
+					cue={flow.cue}
+					onContinue={flow.continueNow}
+					large={question.interactionType === "repeat_after"}
+				/>
 			</section>
 		</main>
 	);
@@ -296,6 +306,7 @@ export function AssessmentQuestion({
 	const startedAt = useRef(0);
 	const heading = useRef<HTMLHeadingElement>(null);
 	const source = approvedPatientAudio(question.questionAudioSrc);
+	const isRepetition = question.interactionType === "repeat_after";
 	const isVoice = ["voice_question", "repeat_after", "name_image"].includes(
 		question.interactionType,
 	);
@@ -345,6 +356,17 @@ export function AssessmentQuestion({
 					: media.blob
 						? "ส่งเสียงอีกครั้ง"
 						: "แตะเพื่อพูด";
+	const repetitionMicLabel = busy
+		? "กำลังส่งเสียง…"
+		: media.micState === "recording"
+			? "กดเพื่อหยุด"
+			: media.micState === "requesting"
+				? "กำลังเชื่อมต่อไมโครโฟน…"
+				: missingRepeatAudio
+					? "รอเสียงโจทย์"
+					: media.blob
+						? "ส่งเสียงอีกครั้ง"
+						: "กดเพื่อพูดตอบ";
 	const imageQuestion = Boolean(
 		question.imageSrc ||
 			question.imageUrl ||
@@ -353,35 +375,34 @@ export function AssessmentQuestion({
 	return (
 		<div
 			className={
-				imageQuestion && isVoice
-					? practiceImageScene
-					: "flex flex-1 flex-col items-center justify-center gap-4 py-3"
+				isRepetition
+					? repetitionPromptGridClass
+					: imageQuestion && isVoice
+						? practiceImageScene
+						: "flex flex-1 flex-col items-center justify-center gap-4 py-3"
 			}
 		>
-			<div className="flex min-w-0 flex-col items-center justify-center gap-3">
-				{question.interactionType === "repeat_after" && (
-					<p className="text-base font-semibold text-[#829990]">พูดตาม</p>
-				)}
-				<h1
-					ref={heading}
-					tabIndex={-1}
-					className={
-						question.interactionType === "repeat_after"
-							? "max-w-4xl text-balance text-center text-4xl font-semibold leading-snug text-[#31584f] outline-none sm:text-5xl"
-							: practiceImageHeading
-					}
-				>
-					{prompt}
-				</h1>
-				{imageQuestion && (
-					<TrainingImageFrame
-						size="naming"
-						imageSrc={question.imageSrc ?? question.imageUrl}
-						alt={`ภาพโจทย์ข้อ ${question.order}`}
-						onImageError={() => setImageFailed(true)}
-					/>
-				)}
-			</div>
+			{isRepetition ? (
+				<RepetitionPromptCard prompt={prompt} headingRef={heading} />
+			) : (
+				<div className="flex min-w-0 flex-col items-center justify-center gap-3">
+					<h1
+						ref={heading}
+						tabIndex={-1}
+						className={practiceImageHeading}
+					>
+						{prompt}
+					</h1>
+					{imageQuestion && (
+						<TrainingImageFrame
+							size="naming"
+							imageSrc={question.imageSrc ?? question.imageUrl}
+							alt={`ภาพโจทย์ข้อ ${question.order}`}
+							onImageError={() => setImageFailed(true)}
+						/>
+					)}
+				</div>
+			)}
 			<div className={practiceControls}>
 				{answered ? (
 					<p className="flex min-h-36 items-center gap-3 text-2xl font-semibold text-[#118a82]">
@@ -389,17 +410,16 @@ export function AssessmentQuestion({
 						ทำข้อนี้แล้ว
 					</p>
 				) : isVoice ? (
-					<>
-						<button
-							type="button"
+					isRepetition ? (
+						<RepetitionMicrophone
+							label={repetitionMicLabel}
 							disabled={
 								locked ||
 								media.micState === "requesting" ||
-								missingRepeatAudio ||
-								imageFailed
+								missingRepeatAudio
 							}
-							aria-label={micLabel}
-							aria-pressed={media.micState === "recording"}
+							busy={busy || media.micState === "requesting"}
+							recording={media.micState === "recording"}
 							onClick={() => {
 								setError("");
 								media.stopAudio();
@@ -411,34 +431,59 @@ export function AssessmentQuestion({
 									});
 								else void media.toggleRecording();
 							}}
-							className={`${practiceMic} ${recording ? "bg-[linear-gradient(150deg,#6fbed1,#286e8d)]" : "bg-[linear-gradient(150deg,#5acdb4,#168a7b_75%)]"}`}
-						>
-							{busy || media.micState === "requesting" ? (
-								<LoaderCircle
-									aria-hidden="true"
-									className="h-16 w-16 animate-spin"
-								/>
-							) : media.micState === "recording" ? (
-								<Square
-									aria-hidden="true"
-									className="h-16 w-16"
-									fill="currentColor"
-								/>
-							) : (
-								<Mic
-									aria-hidden="true"
-									className="h-20 w-20"
-									strokeWidth={1.7}
-								/>
-							)}
-						</button>
-						<p
-							role="status"
-							className="text-center text-xl font-semibold text-[#31786e]"
-						>
-							{micLabel}
-						</p>
-					</>
+						/>
+					) : (
+						<>
+							<button
+								type="button"
+								disabled={
+									locked ||
+									media.micState === "requesting" ||
+									missingRepeatAudio ||
+									imageFailed
+								}
+								aria-label={micLabel}
+								aria-pressed={media.micState === "recording"}
+								onClick={() => {
+									setError("");
+									media.stopAudio();
+									if (media.blob)
+										void onSubmit({
+											...meta(),
+											answerType: "mock_audio",
+											voiceFile: media.blob,
+										});
+									else void media.toggleRecording();
+								}}
+								className={`${practiceMic} ${recording ? "bg-[linear-gradient(150deg,#6fbed1,#286e8d)]" : "bg-[linear-gradient(150deg,#5acdb4,#168a7b_75%)]"}`}
+							>
+								{busy || media.micState === "requesting" ? (
+									<LoaderCircle
+										aria-hidden="true"
+										className="h-16 w-16 animate-spin"
+									/>
+								) : media.micState === "recording" ? (
+									<Square
+										aria-hidden="true"
+										className="h-16 w-16"
+										fill="currentColor"
+									/>
+								) : (
+									<Mic
+										aria-hidden="true"
+										className="h-20 w-20"
+										strokeWidth={1.7}
+									/>
+								)}
+							</button>
+							<p
+								role="status"
+								className="text-center text-xl font-semibold text-[#31786e]"
+							>
+								{micLabel}
+							</p>
+						</>
+					)
 				) : question.interactionType === "image_choice" ? (
 					<div className="flex w-full max-w-[1100px] flex-wrap justify-center gap-3 sm:gap-5 lg:gap-7">
 						{choices.map((choice, i) => (
@@ -498,10 +543,13 @@ export function AssessmentQuestion({
 						type="button"
 						disabled={!source || recording || locked}
 						onClick={() => void media.play(source)}
-						className={practiceAction}
+						className={isRepetition ? repetitionAction : practiceAction}
 					>
-						<Volume2 aria-hidden="true" className="h-5 w-5" />
-						ฟังโจทย์
+						<Volume2
+							aria-hidden="true"
+							className={isRepetition ? "h-6 w-6" : "h-5 w-5"}
+						/>
+						{isRepetition ? "ฟังโจทย์อีกครั้ง" : "ฟังโจทย์"}
 					</button>
 				</div>
 				{!answered && (
@@ -540,9 +588,14 @@ export function AssessmentQuestion({
 						disabled={locked || recording}
 						play={media.play}
 						onCount={setHints}
+						large={isRepetition}
 					/>
 				)}
-				{!source && <p className="text-base text-[#829990]">ยังไม่มีเสียงโจทย์</p>}
+				{!source && !isRepetition && (
+					<p className="text-base text-[#829990]">
+						ยังไม่มีเสียงโจทย์
+					</p>
+				)}
 				{error && (
 					<p role="alert" className="text-lg text-amber-900">
 						{error}

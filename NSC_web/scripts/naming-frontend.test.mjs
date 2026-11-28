@@ -80,6 +80,14 @@ function load(relative, imports = {}, globals = {}) {
 	});
 	return result.exports;
 }
+function repetitionPromptLayoutStub() {
+	return {
+		repetitionPromptGridClass: "repetition-prompt-grid",
+		RepetitionPromptCard: "section",
+		RepetitionPromptLayout: "div",
+		RepetitionMicrophone: "button",
+	};
+}
 test("Personal/contextual cue answers stay pending until supplied; reveal never submits an answer", async () => {
 	for (const category of ["spontaneous", "comprehension"]) {
 		const h = hooks();
@@ -1024,6 +1032,8 @@ test("Repetition shows its actual sentence; recording submits a blob once withou
 				"@/features/training/components/TrainingImageFrame": {
 					TrainingImageFrame: "image",
 				},
+				"@/features/training/components/RepetitionPromptLayout":
+					repetitionPromptLayoutStub(),
 				"@/features/training/components/NamingLibrary": {},
 				"@/features/training/data/patientAudioManifest": {
 					approvedPatientAudio: () => undefined,
@@ -1067,12 +1077,15 @@ test("Repetition shows its actual sentence; recording submits a blob once withou
 		assert.equal(round.sent.length, 0);
 	}
 	const tree = missing.render();
-	assert(textOf(tree).includes("รถติดบนถนน"));
-	assert(textOf(tree).includes("ยังไม่มีเสียงโจทย์"));
+	assert.equal(
+		flatten(tree).find((node) => node.type === "section")?.props.prompt,
+		"รถติดบนถนน",
+	);
+	assert(!textOf(tree).includes("ยังไม่มีเสียงโจทย์"));
 	assert(
 		flatten(tree)
 			.filter((n) => n.type === "button")
-			.some((n) => n.props.disabled && n.props["aria-label"] === "รอเสียงโจทย์"),
+			.some((n) => n.props.disabled && n.props.label === "รอเสียงโจทย์"),
 	);
 	assert(
 		!flatten(tree).some((n) => n.type === "input" || n.type === "textarea"),
@@ -1375,6 +1388,7 @@ test("Repetition UI has no difficulty labels or typed answers and blocks recordi
 				"./PracticeFeedback": {},
 				"./QuestionDots": {},
 				"./PracticeHints": { PracticeHints: () => null },
+				"./RepetitionPromptLayout": repetitionPromptLayoutStub(),
 				"./practiceStyles": load(
 					"src/features/training/components/practiceStyles.ts",
 				),
@@ -1397,14 +1411,17 @@ test("Repetition UI has no difficulty labels or typed answers and blocks recordi
 	}
 	const waiting = setup();
 	const tree = waiting.render();
-	assert(textOf(tree).includes("เตียง"));
-	assert(textOf(tree).includes("ยังไม่มีเสียงโจทย์"));
+	assert.equal(
+		flatten(tree).find((node) => node.props?.prompt)?.props.prompt,
+		"เตียง",
+	);
+	assert(!textOf(tree).includes("ยังไม่มีเสียงโจทย์"));
 	assert(
 		flatten(tree).some(
 			(n) =>
 				n.type === "button" &&
 				n.props.disabled &&
-				n.props["aria-label"] === "รอเสียงโจทย์",
+				n.props.label === "รอเสียงโจทย์",
 		),
 	);
 	assert(
