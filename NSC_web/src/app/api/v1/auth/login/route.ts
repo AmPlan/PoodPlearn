@@ -3,6 +3,7 @@ import { NextRequest, NextResponse } from 'next/server';
 import { auth, handleAuthError } from '@/server/auth';
 import { prisma } from '@/lib/prisma';
 import { getEmail } from '@/lib/shared/utils/emailUtils';
+import { withApiHandler } from '@/lib/server/api-handler';
 
 type LoginBody = {
   account: string;
@@ -10,7 +11,7 @@ type LoginBody = {
 };
 
 // Log in Patient
-export async function POST(req: NextRequest) {
+export const POST = withApiHandler(async (req: NextRequest) => {
   try {
     const body = (await req.json()) as LoginBody;
     const account = body.account;
@@ -75,4 +76,4 @@ export async function POST(req: NextRequest) {
   } catch (error) {
     return handleAuthError(error, "Unable to log in");
   }
-}
+});

@@ -8,21 +8,29 @@ export function normalizePatientCode(value: string): string {
     return "";
   }
 
-  const digitsOnly = trimmed.replace(/[^A-Z0-9]/g, "");
+  const compact = trimmed.replace(/[^A-Z0-9]/g, "");
 
-  if (!digitsOnly) {
+  if (!compact) {
     return "";
   }
 
-  return digitsOnly.startsWith("P") ? `P-${digitsOnly.slice(1)}` : `P-${digitsOnly}`;
+  if (/^\d+$/.test(compact)) {
+    return `HN${compact}`;
+  }
+
+  if (compact === "H" || compact === "HN" || /^HN\d*$/.test(compact)) {
+    return compact;
+  }
+
+  return compact;
 }
 
 export function generatePatientCode(): string {
-  return `P-${String(Math.floor(100000 + Math.random() * 900000))}`;
+  return `HN${String(Math.floor(100000 + Math.random() * 900000))}`;
 }
 
 export function validatePatientCodeFormat(value: string): boolean {
-  return /^P-\d{6}$/.test(normalizePatientCode(value));
+  return /^HN\d{6}$/.test(normalizePatientCode(value));
 }
 
 export async function isPatientCodeUnique(

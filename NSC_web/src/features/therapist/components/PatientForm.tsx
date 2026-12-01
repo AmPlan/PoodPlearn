@@ -111,7 +111,7 @@ function validateProfile(profile: PatientProfile): PatientFormErrors {
   if (!normalized.patientCode) {
     errors.patientCode = "กรุณาสร้างหรือกรอกรหัสเข้าใช้งานผู้รับบริการ";
   } else if (!validatePatientCodeFormat(normalized.patientCode)) {
-    errors.patientCode = "รหัสต้องอยู่ในรูปแบบ P-XXXXXX เช่น P-482913";
+    errors.patientCode = "รหัสต้องอยู่ในรูปแบบ HNXXXXXX เช่น HN482913";
   }
 
   if (!normalized.province) {
@@ -350,7 +350,7 @@ export default function PatientForm({
                 <input
                   id={patientCodeInputId}
                   className={inputClass}
-                  placeholder="เช่น P-482913"
+                  placeholder="เช่น HN482913"
                   required
                   value={profile.patientCode}
                   onChange={(event) => {
@@ -369,7 +369,7 @@ export default function PatientForm({
                 </button>
               </div>
               <div className="flex flex-wrap items-center gap-2 text-sm font-medium text-[#557276]">
-                <span>รูปแบบ Patient Code: P-XXXXXX</span>
+                <span>รูปแบบ Patient Code: HNXXXXXX</span>
                 {profile.patientCode ? (
                   <button
                     type="button"

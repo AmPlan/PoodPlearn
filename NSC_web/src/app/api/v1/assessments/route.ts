@@ -5,11 +5,15 @@ import { withAuth } from '@/server/auth';
 import { checkPatientPermission } from '@/server/utils/patientUtils';
 import { z } from 'zod';
 
-
-type CreateAssessmentBody = {
-  patientId?: number;
-  setId?: number;
-};
+const createAssessmentBodySchema = z.object({
+  patientId: z.number({ error: 'patientId is required and must be a number.' })
+    .int()
+    .positive(),
+  setId: z.number({ error: 'setId must be a number when provided.' })
+    .int()
+    .positive()
+    .optional(),
+});
 
 const getQuerySchema = z.object({
   patientId: z.coerce.number().int().positive().optional(),
@@ -83,37 +87,20 @@ export const GET = withAuth(["PATIENT", "THERAPIST"], async (req, session) => {
 
 export const POST = withAuth(["PATIENT", "THERAPIST"], async (req, session) => {
   try {
-    const body = (await req.json()) as CreateAssessmentBody;
-
-    if (!body.patientId || typeof body.patientId !== 'number') {
+    const parsedBody = createAssessmentBodySchema.safeParse(await req.json());
+    if (!parsedBody.success) {
       return NextResponse.json(
-        { error: 'patientId is required and must be a number.' },
+        { error: parsedBody.error.issues[0]?.message ?? 'Invalid request body.' },
         { status: 400 }
       );
     }
 
-    if (body.setId !== undefined && typeof body.setId !== 'number') {
-      return NextResponse.json(
-        { error: 'setId must be a number when provided.' },
-        { status: 400 }
-      );
-    }
+    const { patientId, setId } = parsedBody.data;
 
-    const permission = await checkPatientPermission(session, body.patientId);
+    const permission = await checkPatientPermission(session, patientId);
     if (permission !== true) {
       return permission;
     }
-
-    const patient = await prisma.patient.findUnique({
-      where: { patientId: body.patientId },
-    });
-
-    if (!patient) {
-      return NextResponse.json({ error: 'Patient not found.' }, { status: 404 });
-    }
-
-    const patientId = body.patientId;
-    const setId = body.setId;
 
     const result = await prisma.$transaction(async (tx) => {
       const categories = await resolveAssessmentCategories(tx);

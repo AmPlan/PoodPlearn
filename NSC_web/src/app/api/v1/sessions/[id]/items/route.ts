@@ -2,6 +2,8 @@ import { NextRequest, NextResponse } from 'next/server';
 
 import { prisma } from '@/lib/prisma';
 import { submitAnswer } from '@/lib/grader';
+import { saveSessionAnswer } from '@/lib/server/session-score';
+import { ScoreOperationError } from '@/lib/server/score-operation-error';
 import { AudioServiceError } from '@/lib/whisperClient';
 import { AuthSession, withAuth } from '@/server/auth';
 import { checkPatientPermission } from '@/lib/server/utils/patientUtils';
@@ -105,52 +107,16 @@ export const POST = withAuth(['PATIENT', 'THERAPIST'], async (
     }, sessionResult.patientId);
 
     // --- 6. Save the Primary (Scored) Result to Database ---
-    const savedItem = await prisma.$transaction(async (tx) => {
-      // Find the active session category automatically using the sessionId
-      const cat = await tx.sessionCategoryResult.findFirst({
-        where: {
-          sessionId: sessionId,
-          endedAt: null // Looks for the currently active category
-        },
-        orderBy: {
-          sessionCategoryId: 'desc' // Ensures we get the most recent one if multiple exist
-        }
-      });
-
-      if (!cat) {
-        throw new Error('Active session category not found for this session.');
-      }
-
-      const questionInSet = await tx.trainingSetQuestion.findUnique({
-        where: {
-          setId_questionId: {
-            setId: cat.setId,
-            questionId: inputData.questionId,
-          },
-        },
-        select: { questionId: true },
-      });
-
-      if (!questionInSet) {
-        throw new Error('Question does not belong to the active session training set.');
-      }
-
-      const item = await tx.sessionItemResult.create({
-        data: {
-          sessionCategoryId: cat.sessionCategoryId, // Derived from the query above
-          questionId: inputData.questionId,
-          asrText: submitResult.asrText ?? null,
-          hintsUsed: inputData.hintsUsed,
-          score: submitResult.score,
-          responseTime: inputData.responseTime,
-          correctness: submitResult.correctness,
-          answerImageUrl: inputData.answerImageUrl ?? null,
-          answerBoolean: submitResult.answerBoolean ?? inputData.answerBoolean,
-
-        },
-      });
-
-      return item;
+    const savedItem = await saveSessionAnswer({
+      sessionId,
+      questionId: inputData.questionId,
+      responseTime: inputData.responseTime,
+      hintsUsed: inputData.hintsUsed,
+      asrText: submitResult.asrText,
+      score: submitResult.score,
+      correctness: submitResult.correctness,
+      answerImageUrl: inputData.answerImageUrl,
+      answerBoolean: submitResult.answerBoolean ?? inputData.answerBoolean,
     });
 
     // --- 7. Schedule Comparison Grading for AFTER the Response is Sent ---
@@ -247,12 +213,12 @@ export const POST = withAuth(['PATIENT', 'THERAPIST'], async (
     }
 
     // Catch specific logic errors thrown inside the transaction
-    if (
-      error.message === 'Question 0 not found.' ||
-      error.message === 'Active session category not found for this session.' ||
-      error.message === 'Question does not belong to the active session training set.'
-    ) {
+    if (error instanceof Error && error.message === 'Question 0 not found.') {
       return NextResponse.json({ error: error.message }, { status: 400 });
+    }
+
+    if (error instanceof ScoreOperationError) {
+      return NextResponse.json({ error: error.message }, { status: error.status });
     }
 
     return NextResponse.json(

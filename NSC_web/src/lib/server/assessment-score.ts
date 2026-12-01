@@ -1,0 +1,249 @@
+import {
+  calculateAssessmentItemScore,
+  getAssessmentCategoryKey,
+  getRecommendedAssessmentExercise,
+  resolveAssessmentCategories,
+} from '@/lib/assessmentCategories';
+import { prisma } from '@/lib/prisma';
+import type { VerifyOutput } from '@/lib/grader';
+import { ScoreOperationError } from '@/lib/server/score-operation-error';
+
+type SaveAssessmentAnswerInput = {
+  assessmentResultId: number;
+  setId: number;
+  questionId: number;
+  responseTime: number;
+  answerImageUrl?: string;
+  answerBoolean?: boolean;
+  verifyResult: VerifyOutput;
+};
+
+export async function saveAssessmentAnswer(input: SaveAssessmentAnswerInput) {
+  return prisma.$transaction(async (tx) => {
+    await tx.$queryRaw<Array<{ assessment_result_id: number }>>`
+      SELECT assessment_result_id
+      FROM "Assessment_Results"
+      WHERE assessment_result_id = ${input.assessmentResultId}
+      FOR UPDATE
+    `;
+
+    const assessment = await tx.assessmentResult.findUnique({
+      where: { assessmentResultId: input.assessmentResultId },
+      select: { endedAt: true, setId: true },
+    });
+
+    if (!assessment) {
+      throw new ScoreOperationError('Assessment not found.', 404);
+    }
+    if (assessment.endedAt) {
+      throw new ScoreOperationError('Assessment is already completed.', 400);
+    }
+
+    const questionInSet = await tx.trainingSetQuestion.findUnique({
+      where: {
+        setId_questionId: {
+          setId: assessment.setId,
+          questionId: input.questionId,
+        },
+      },
+      select: { questionId: true },
+    });
+    if (!questionInSet || assessment.setId !== input.setId) {
+      throw new ScoreOperationError(
+        'Question does not belong to the assessment training set.',
+        400
+      );
+    }
+
+    const existingItem = await tx.assessmentItemResult.findUnique({
+      where: {
+        assessmentResultId_questionId: {
+          assessmentResultId: input.assessmentResultId,
+          questionId: input.questionId,
+        },
+      },
+      select: { assessmentItemResultId: true },
+    });
+
+    const itemData = {
+      asrText: input.verifyResult.asrText ?? null,
+      responseTime: input.responseTime,
+      answerImageUrl: input.answerImageUrl ?? null,
+      isCorrect: input.verifyResult.isCorrect,
+      correctness: input.verifyResult.correctness,
+      answerBoolean: input.verifyResult.answerBoolean ?? input.answerBoolean,
+    };
+
+    const item = existingItem
+      ? await tx.assessmentItemResult.update({
+          where: {
+            assessmentItemResultId: existingItem.assessmentItemResultId,
+          },
+          data: itemData,
+        })
+      : await tx.assessmentItemResult.create({
+          data: {
+            ...itemData,
+            assessmentResultId: input.assessmentResultId,
+            questionId: input.questionId,
+          },
+        });
+
+    const categories = await resolveAssessmentCategories(tx);
+    const items = await tx.assessmentItemResult.findMany({
+      where: { assessmentResultId: input.assessmentResultId },
+      include: {
+        question: {
+          select: {
+            questionType: true,
+            trainingSets: {
+              where: { setId: assessment.setId },
+              select: {
+                trainingSet: {
+                  select: {
+                    difficultyLevel: {
+                      select: { difficultyLevel: true },
+                    },
+                  },
+                },
+              },
+            },
+          },
+        },
+      },
+    });
+
+    const categoryScores = new Map(
+      categories.map((category) => [
+        category.categoryId,
+        { totalScore: 0, maxScore: 0 },
+      ])
+    );
+
+    for (const assessmentItem of items) {
+      const categoryKey = getAssessmentCategoryKey(
+        assessmentItem.question.questionType
+      );
+      const category = categories.find((item) => item.key === categoryKey);
+      if (!category) continue;
+
+      const difficultyLevel =
+        assessmentItem.question.trainingSets[0]?.trainingSet.difficultyLevel
+          .difficultyLevel ?? 1;
+      const score = calculateAssessmentItemScore({
+        categoryKey: category.key,
+        questionType: assessmentItem.question.questionType,
+        trainingSetDifficultyLevel: difficultyLevel,
+        isCorrect: assessmentItem.isCorrect,
+      });
+      const categoryScore = categoryScores.get(category.categoryId);
+      if (categoryScore) {
+        categoryScore.totalScore += score.totalScore;
+        categoryScore.maxScore += score.maxScore;
+      }
+    }
+
+    for (const category of categories) {
+      const score = categoryScores.get(category.categoryId);
+      if (!score) continue;
+
+      const existingCategory = await tx.assessmentCategoryResult.findFirst({
+        where: {
+          assessmentResultId: input.assessmentResultId,
+          categoryId: category.categoryId,
+        },
+        select: { assessmentCategoryResultId: true },
+      });
+
+      if (existingCategory) {
+        await tx.assessmentCategoryResult.update({
+          where: {
+            assessmentCategoryResultId:
+              existingCategory.assessmentCategoryResultId,
+          },
+          data: score,
+        });
+      } else {
+        await tx.assessmentCategoryResult.create({
+          data: {
+            assessmentResultId: input.assessmentResultId,
+            categoryId: category.categoryId,
+            ...score,
+            recommendedDifficultyId: null,
+          },
+        });
+      }
+    }
+
+    return { item, created: !existingItem };
+  });
+}
+
+export async function completeAssessmentScore(assessmentResultId: number) {
+  return prisma.$transaction(async (tx) => {
+    await tx.$queryRaw<Array<{ assessment_result_id: number }>>`
+      SELECT assessment_result_id
+      FROM "Assessment_Results"
+      WHERE assessment_result_id = ${assessmentResultId}
+      FOR UPDATE
+    `;
+
+    const assessment = await tx.assessmentResult.findUnique({
+      where: { assessmentResultId },
+    });
+    if (!assessment) {
+      throw new ScoreOperationError('Assessment not found.', 404);
+    }
+    if (assessment.endedAt) {
+      throw new ScoreOperationError('Assessment is already completed.', 400);
+    }
+
+    const categories = await resolveAssessmentCategories(tx);
+    const categoryResults = await tx.assessmentCategoryResult.findMany({
+      where: { assessmentResultId },
+    });
+    if (categoryResults.length === 0) {
+      throw new ScoreOperationError(
+        'Cannot complete an assessment with no category results.',
+        400
+      );
+    }
+
+    const resultsByCategoryId = new Map(
+      categoryResults.map((result) => [result.categoryId, result])
+    );
+
+    for (const category of categories) {
+      const result = resultsByCategoryId.get(category.categoryId);
+      if (!result) continue;
+
+      await tx.assessmentCategoryResult.update({
+        where: {
+          assessmentCategoryResultId: result.assessmentCategoryResultId,
+        },
+        data: {
+          recommendedDifficultyId: getRecommendedAssessmentExercise(
+            category.key,
+            Number(result.totalScore)
+          ),
+        },
+      });
+    }
+
+    const updatedAssessment = await tx.assessmentResult.update({
+      where: { assessmentResultId },
+      data: { endedAt: new Date() },
+    });
+    const refreshedCategoryResults =
+      await tx.assessmentCategoryResult.findMany({
+        where: { assessmentResultId },
+        include: { category: true },
+        orderBy: { assessmentCategoryResultId: 'asc' },
+      });
+
+    return {
+      assessment: updatedAssessment,
+      categoryResults: refreshedCategoryResults,
+    };
+  });
+}

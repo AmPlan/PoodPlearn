@@ -10,9 +10,34 @@ class JsonError extends Error {
     }
 }
 
-export function withApiHandler(handler: (req: NextRequest, ...args: any[]) => Promise<NextResponse>) {
+export function withApiHandler(handler: (req: NextRequest, ...args: any[]) => Promise<Response>) {
     return async (req: NextRequest, ...args: any[]) => {
         try {
+            const contentType = req.headers
+                .get("content-type")
+                ?.split(";", 1)[0]
+                .trim()
+                .toLowerCase();
+            const hasJsonContentType =
+                contentType === "application/json" || contentType?.endsWith("+json");
+
+            if (
+                req.method === "POST" &&
+                (hasJsonContentType || (!contentType && req.body !== null))
+            ) {
+                try {
+                    await req.clone().json();
+                } catch (error) {
+                    if (error instanceof SyntaxError) {
+                        return NextResponse.json(
+                            { error: "Request body must be valid JSON." },
+                            { status: 400 }
+                        );
+                    }
+                    throw error;
+                }
+            }
+
             return await handler(req, ...args);
         } catch (error) {
             if (error instanceof JsonError) {

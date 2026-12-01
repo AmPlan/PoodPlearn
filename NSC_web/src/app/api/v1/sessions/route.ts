@@ -3,12 +3,20 @@ import { NextRequest, NextResponse } from 'next/server';
 import { prisma } from '@/lib/prisma';
 import { withAuth } from '@/server/auth';
 import { checkPatientPermission, getPatientId } from '@/lib/server/utils/patientUtils';
+import { z } from 'zod';
 
-type CreateSessionBody = {
-  patientId?: number;
-  setId: number;
-  dailyPlanScheduleId?: number;
-};
+const createSessionBodySchema = z.object({
+  patientId: z.number({ error: 'patientId is required and must be a number.' })
+    .int()
+    .positive(),
+  setId: z.number({ error: 'setId is required and must be a number.' })
+    .int()
+    .positive(),
+  dailyPlanScheduleId: z.number()
+    .int()
+    .positive()
+    .optional(),
+});
 
 export const GET = withAuth(['PATIENT', 'THERAPIST'], async (req: NextRequest, session) => {
   try {
@@ -100,78 +108,52 @@ export const GET = withAuth(['PATIENT', 'THERAPIST'], async (req: NextRequest, s
 
 export const POST = withAuth(['PATIENT', 'THERAPIST'], async (req: NextRequest, session) => {
   try {
-    const body = (await req.json()) as CreateSessionBody;
-
-    if (!body.setId || typeof body.setId !== 'number') {
+    const parsedBody = createSessionBodySchema.safeParse(await req.json());
+    if (!parsedBody.success) {
       return NextResponse.json(
-        { error: 'setId is required and must be a number.' },
+        { error: parsedBody.error.issues[0]?.message ?? 'Invalid request body.' },
         { status: 400 }
       );
     }
 
-    if (!body.patientId || typeof body.patientId !== 'number') {
-      return NextResponse.json(
-        { error: 'patientId is required and must be a number.' },
-        { status: 400 }
-      );
-    }
+    const { patientId, setId, dailyPlanScheduleId } = parsedBody.data;
 
-    if (
-      body.dailyPlanScheduleId !== undefined &&
-      (!Number.isInteger(body.dailyPlanScheduleId) || body.dailyPlanScheduleId <= 0)
-    ) {
-      return NextResponse.json(
-        { error: 'dailyPlanScheduleId must be a positive integer.' },
-        { status: 400 }
-      );
-    }
-
-    const permission = await checkPatientPermission(session, body.patientId);
+    const permission = await checkPatientPermission(session, patientId);
     if (permission !== true) {
       return permission;
-    }
-
-    const patient = await prisma.patient.findUnique({
-      where: { patientId: body.patientId },
-    });
-
-    if (!patient) {
-      return NextResponse.json({ error: 'Patient not found.' }, { status: 404 });
     }
 
     const result = await prisma.$transaction(async (tx) => {
       const sessionResult = await tx.sessionResult.create({
         data: {
-          patientId: body.patientId!,
+          patientId,
         },
       });
 
-      if (body.dailyPlanScheduleId) {
+      if (dailyPlanScheduleId) {
         const dailyPlanSchedule = await tx.dailyPlanSchedule.findUnique({
-          where: { dailyPlanScheduleId: body.dailyPlanScheduleId },
-          select: { trainingPlan: {select: {patientId: true}}, status: true },
+          where: { dailyPlanScheduleId },
+          select: { trainingPlan: { select: { patientId: true } } },
         });
 
         if (!dailyPlanSchedule) {
           throw new Error('Daily plan schedule not found.');
         }
 
-        if (dailyPlanSchedule.trainingPlan.patientId !== body.patientId) {
+        if (dailyPlanSchedule.trainingPlan.patientId !== patientId) {
           throw new Error('Daily plan schedule does not belong to this patient.');
         }
 
         await tx.dailyPlanSchedule.update({
-          where: { dailyPlanScheduleId: body.dailyPlanScheduleId },
+          where: { dailyPlanScheduleId },
           data: {
             sessionId: sessionResult.sessionId,
           },
         });
       }
 
-      let sessionCategoryResult = null;
-
       const trainingSet = await tx.trainingSet.findUnique({
-        where: { setId: body.setId },
+        where: { setId },
       });
       if (!trainingSet) {
         throw new Error('Training set not found.');
@@ -179,10 +161,10 @@ export const POST = withAuth(['PATIENT', 'THERAPIST'], async (req: NextRequest, 
       if (trainingSet.isStandardAssessment) {
         throw new Error('Training set must not be Standard Assessment.');
       }
-      sessionCategoryResult = await tx.sessionCategoryResult.create({
+      const sessionCategoryResult = await tx.sessionCategoryResult.create({
         data: {
           sessionId: sessionResult.sessionId,
-          setId: body.setId,
+          setId,
           totalScore: 0,
           averageResponseTime: 0,
           averageHintUsed: 0,
@@ -196,7 +178,7 @@ export const POST = withAuth(['PATIENT', 'THERAPIST'], async (req: NextRequest, 
       {
         message: 'Session started successfully.',
         data: result.sessionResult,
-        sessionCategoryId: result.sessionCategoryResult?.sessionCategoryId ?? null,
+        sessionCategoryId: result.sessionCategoryResult.sessionCategoryId,
       },
       { status: 201 }
     );

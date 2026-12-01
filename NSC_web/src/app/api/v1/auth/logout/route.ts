@@ -2,9 +2,10 @@ import { NextResponse } from 'next/server';
 import { headers } from 'next/headers';
 
 import { auth, handleAuthError } from '@/server/auth';
+import { withApiHandler } from '@/lib/server/api-handler';
 
 // Log out
-export async function POST() {
+export const POST = withApiHandler(async () => {
   try {
     await auth.api.signOut({
       headers: await headers(),
@@ -14,4 +15,4 @@ export async function POST() {
   } catch (error) {
     return handleAuthError(error, 'Unable to log out');
   }
-}
+});

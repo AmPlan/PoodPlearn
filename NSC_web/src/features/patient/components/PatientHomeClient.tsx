@@ -8,8 +8,10 @@ import {
 	clearAuthSession,
 	getAuthSession,
 } from "@/features/auth/services/authSession";
+import { Play } from "lucide-react";
 import { createNamingSession } from "@/features/training/services/pn002NamingService";
 import { getTodayTrainingPlan } from "@/features/training/services/trainingPlanService";
+import { patientTrainingTitle } from "../services/patientTrainingPresentation";
 import { getPatientHomeData } from "../services/patientHomeService";
 import type {
 	PatientHomeData,
@@ -148,7 +150,9 @@ export function PatientHomeClient() {
 					if (todayPlanData.length > 0) {
 						for (let i: number = 0; i < todayPlanData.length; i++) {
 							const planEntry = todayPlanData[i];
-							const text = i + 1 + ". " + planEntry.moduleName;
+							const text = patientTrainingTitle(
+								`${planEntry.categoryName} ${planEntry.moduleName}`,
+							);
 							planList.push(
 								<PlanElement
 									text={text}
@@ -170,21 +174,21 @@ export function PatientHomeClient() {
 					setTodayPlans(planList);
 
 					setHomeAction({
-						eyebrow: "มาเริ่มฝึกกันเถอะ!",
+						eyebrow: "",
 						title: "กิจกรรมวันนี้",
 						description: "",
 						progressPercent: 0,
-						buttonText: "เริ่มกันเลย!",
+						buttonText: "เริ่มฝึก",
 					});
 					break;
 				}
 				case "needs_standard_assessment":
 					setHomeAction({
-						eyebrow: "วางแผนการฝึกที่เหมาะกับคุณ!",
-						title: "แบบทดสอบวัดระดับ",
-						description: "เพื่อแผนฝึกที่พอดีกับท่าน",
+						eyebrow: "ครั้งแรก",
+						title: "แบบประเมินมาตรฐาน",
+						description: "",
 						progressPercent: 0,
-						buttonText: "เริ่มกันเลย!",
+						buttonText: "เริ่มประเมิน",
 					});
 					break;
 				case "finished_daily_training_plan":
@@ -355,7 +359,7 @@ export function PatientHomeClient() {
 										{homeAction.title}
 									</h2>
 
-									{/* MODIFIED: Renders description if it exists, else renders today's plans */}
+									{/* Renders description if it exists, else renders today's plans */}
 									<p className="mt-3 whitespace-pre-wrap pl-2 text-lg font-medium leading-relaxed sm:pl-3 sm:text-xl">
 										{homeAction.description
 											? homeAction.description
@@ -380,6 +384,10 @@ export function PatientHomeClient() {
 											onClick={handlePrimaryActionClick}
 											aria-disabled={isStartingAction}
 										>
+											<Play
+												aria-hidden="true"
+												className="mr-3 h-8 w-8 shrink-0"
+											/>
 											{homeAction.buttonText}
 										</Link>
 
