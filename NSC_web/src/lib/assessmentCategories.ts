@@ -77,25 +77,38 @@ export function getAssessmentCategoryKey(questionType: string): AssessmentCatego
 // ============================================================================
 
 export function calculateAssessmentItemScore(input: {
-    categoryKey: AssessmentCategoryKey;
-    questionType: string;
-    trainingSetDifficultyLevel: number;
+    difficultyLevel: number;
     isCorrect: boolean;
 }): { totalScore: number; maxScore: number } {
-    const difficultyLevel = Math.max(1, input.trainingSetDifficultyLevel);
-        
-    const maxScore = difficultyLevel;
-    
-    // จำกัดความถูกต้องให้อยู่ในช่วง 0 ถึง 1 เท่านั้น
-    const validCorrectness = input.isCorrect ? 1 : 0;
-    const totalScore = validCorrectness * maxScore;
+    if (!Number.isInteger(input.difficultyLevel) || input.difficultyLevel < 1 || input.difficultyLevel > 3) {
+        throw new RangeError('Assessment question difficulty must be 1, 2, or 3.');
+    }
 
-    return { totalScore, maxScore };
+    return {
+        totalScore: input.isCorrect ? input.difficultyLevel : 0,
+        maxScore: input.difficultyLevel,
+    };
+}
+
+export function calculateAssessmentCategoryScore(
+    items: Array<{ difficultyLevel: number; isCorrect: boolean }>
+): { totalScore: number; maxScore: number } {
+    return items.reduce(
+        (categoryScore, item) => {
+            const score = calculateAssessmentItemScore(item);
+            return {
+                totalScore: categoryScore.totalScore + score.totalScore,
+                maxScore: categoryScore.maxScore + score.maxScore,
+            };
+        },
+        { totalScore: 0, maxScore: 0 }
+    );
 }
 
 export function getRecommendedAssessmentExercise(
     categoryKey: AssessmentCategoryKey,
-    totalScore: number
+    totalScore: number,
+    maxScore: number
 ): number {
     // กำหนดระดับความยากตามคะแนน
     /*
@@ -103,51 +116,28 @@ export function getRecommendedAssessmentExercise(
         2 = Medium
         3 = Hard
     */
-    let level: RecommendedExerciseLevel;
-
-    switch (categoryKey) {
-        case 'SPONTANEOUS':
-            if (totalScore <= 2) {
-                level = 'easy';
-            } else if (totalScore <= 4) {
-                level = 'medium';
-            } else {
-                level = 'hard';
-            }
-
-            break;
-        case 'COMPREHENSION':
-            if (totalScore <= 4) {
-                level = 'easy';
-            } else if (totalScore <= 7) {
-                level = 'medium';
-            } else {
-                level = 'hard';
-            }
-
-            break;
-        case 'REPETITION':
-            if (totalScore <= 2) {
-                level = 'easy';
-            } else if (totalScore <= 5) {
-                level = 'medium';
-            } else {
-                level = 'hard';
-            }
-
-            break;
-        case 'NAMING':
-            if (totalScore <= 2) {
-                level = 'easy';
-            } else if (totalScore <= 5) {
-                level = 'medium';
-            } else {
-                level = 'hard';
-            }
-
-            break;
+    if (!Number.isFinite(totalScore) || !Number.isFinite(maxScore) || maxScore <= 0) {
+        throw new RangeError('Assessment total and maximum scores must be valid.');
     }
 
+    let level: RecommendedExerciseLevel;
+    const scoreRatio = totalScore / maxScore;
+
+    if (categoryKey === 'SPONTANEOUS') {
+        if (scoreRatio <= 2 / 6) {
+            level = 'easy';
+        } else if (scoreRatio <= 4 / 6) {
+            level = 'medium';
+        } else {
+            level = 'hard';
+        }
+    } else if (scoreRatio <= 5 / 12) {
+        level = 'easy';
+    } else if (scoreRatio <= 9 / 12) {
+        level = 'medium';
+    } else {
+        level = 'hard';
+    }
 
     return ExerciseLevelValue[level];
 }

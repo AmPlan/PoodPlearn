@@ -1,5 +1,5 @@
 import {
-  calculateAssessmentItemScore,
+  calculateAssessmentCategoryScore,
   getAssessmentCategoryKey,
   getRecommendedAssessmentExercise,
   resolveAssessmentCategories,
@@ -29,7 +29,15 @@ export async function saveAssessmentAnswer(input: SaveAssessmentAnswerInput) {
 
     const assessment = await tx.assessmentResult.findUnique({
       where: { assessmentResultId: input.assessmentResultId },
-      select: { endedAt: true, setId: true },
+      select: {
+        endedAt: true,
+        setId: true,
+        trainingSet: {
+          select: {
+            difficultyLevel: { select: { difficultyLevel: true } },
+          },
+        },
+      },
     });
 
     if (!assessment) {
@@ -90,23 +98,28 @@ export async function saveAssessmentAnswer(input: SaveAssessmentAnswerInput) {
         });
 
     const categories = await resolveAssessmentCategories(tx);
+    const setQuestions = await tx.trainingSetQuestion.findMany({
+      where: { setId: assessment.setId },
+      select: {
+        questionId: true,
+        question: {
+          select: {
+            questionType: true,
+            difficultyLevel: {
+              select: { difficultyLevel: true },
+            },
+          },
+        },
+      },
+    });
     const items = await tx.assessmentItemResult.findMany({
       where: { assessmentResultId: input.assessmentResultId },
       include: {
         question: {
           select: {
             questionType: true,
-            trainingSets: {
-              where: { setId: assessment.setId },
-              select: {
-                trainingSet: {
-                  select: {
-                    difficultyLevel: {
-                      select: { difficultyLevel: true },
-                    },
-                  },
-                },
-              },
+            difficultyLevel: {
+              select: { difficultyLevel: true },
             },
           },
         },
@@ -133,35 +146,50 @@ export async function saveAssessmentAnswer(input: SaveAssessmentAnswerInput) {
       );
     }
 
-    const categoryScores = new Map(
-      categories.map((category) => [
-        category.categoryId,
-        { totalScore: 0, maxScore: 0 },
-      ])
+    const itemsByQuestionId = new Map(items.map((assessmentItem) => [
+      assessmentItem.questionId,
+      assessmentItem,
+    ]));
+    const questionsByCategory = new Map(
+      categories.map((category) => [category.key, [] as Array<{
+        difficultyLevel: number;
+        isCorrect: boolean;
+      }>] )
     );
-
-    for (const assessmentItem of items) {
+    for (const setQuestion of setQuestions) {
       const categoryKey = getAssessmentCategoryKey(
-        assessmentItem.question.questionType
+        setQuestion.question.questionType
       );
-      const category = categories.find((item) => item.key === categoryKey);
-      if (!category) continue;
-
-      const difficultyLevel =
-        assessmentItem.question.trainingSets[0]?.trainingSet.difficultyLevel
-          .difficultyLevel ?? 1;
-      const score = calculateAssessmentItemScore({
-        categoryKey: category.key,
-        questionType: assessmentItem.question.questionType,
-        trainingSetDifficultyLevel: difficultyLevel,
-        isCorrect: assessmentItem.isCorrect,
-      });
-      const categoryScore = categoryScores.get(category.categoryId);
-      if (categoryScore) {
-        categoryScore.totalScore += score.totalScore;
-        categoryScore.maxScore += score.maxScore;
+      if (!categoryKey) {
+        throw new ScoreOperationError(
+          'Unsupported assessment question type.',
+          400
+        );
       }
+      const questionScores = questionsByCategory.get(categoryKey);
+      if (!questionScores) {
+        throw new ScoreOperationError(
+          'Assessment question category is not configured.',
+          400
+        );
+      }
+
+      const questionDifficulty =
+        setQuestion.question.difficultyLevel?.difficultyLevel ??
+        assessment.trainingSet.difficultyLevel.difficultyLevel;
+      const answer = itemsByQuestionId.get(setQuestion.questionId);
+      questionScores.push({
+        difficultyLevel: questionDifficulty,
+        isCorrect: answer?.isCorrect ?? false,
+      });
     }
+
+    const categoryScores = new Map(categories.map((category) => [
+      category.categoryId,
+      calculateAssessmentCategoryScore(
+        questionsByCategory.get(category.key) ?? []
+      ),
+    ]));
 
     for (const category of categories) {
       const score = categoryScores.get(category.categoryId);
@@ -262,7 +290,8 @@ export async function completeAssessmentScore(assessmentResultId: number) {
         data: {
           recommendedDifficultyId: getRecommendedAssessmentExercise(
             category.key,
-            Number(result.totalScore)
+            Number(result.totalScore),
+            Number(result.maxScore)
           ),
         },
       });

@@ -1,5 +1,9 @@
 import { NextResponse } from 'next/server';
-import { resolveAssessmentCategories } from '@/lib/assessmentCategories';
+import {
+  calculateAssessmentCategoryScore,
+  getAssessmentCategoryKey,
+  resolveAssessmentCategories,
+} from '@/lib/assessmentCategories';
 import { prisma } from '@/lib/prisma';
 import { withAuth } from '@/server/auth';
 import { checkPatientPermission } from '@/server/utils/patientUtils';
@@ -112,12 +116,61 @@ export const POST = withAuth(["PATIENT", "THERAPIST"], async (req, session) => {
         },
       });
 
+      const trainingSet = await tx.trainingSet.findUnique({
+        where: { setId: assessment.setId },
+        select: {
+          difficultyLevel: {
+            select: { difficultyLevel: true },
+          },
+          setQuestions: {
+            select: {
+              question: {
+                select: {
+                  questionType: true,
+                  difficultyLevel: {
+                    select: { difficultyLevel: true },
+                  },
+                },
+              },
+            },
+          },
+        },
+      });
+      if (!trainingSet) {
+        throw new Error('Assessment training set not found.');
+      }
+
+      const questionsByCategory = new Map(
+        categories.map((category) => [
+          category.key,
+          [] as Array<{ difficultyLevel: number; isCorrect: boolean }>,
+        ])
+      );
+      for (const { question } of trainingSet.setQuestions) {
+        const categoryKey = getAssessmentCategoryKey(question.questionType);
+        const categoryQuestions = categoryKey
+          ? questionsByCategory.get(categoryKey)
+          : undefined;
+        if (!categoryQuestions) {
+          throw new Error('Unsupported assessment question type.');
+        }
+
+        categoryQuestions.push({
+          difficultyLevel:
+            question.difficultyLevel?.difficultyLevel ??
+            trainingSet.difficultyLevel.difficultyLevel,
+          isCorrect: false,
+        });
+      }
+
       await tx.assessmentCategoryResult.createMany({
         data: categories.map((category) => ({
           assessmentResultId: assessment.assessmentResultId,
           categoryId: category.categoryId,
           totalScore: 0,
-          maxScore: 0,
+          maxScore: calculateAssessmentCategoryScore(
+            questionsByCategory.get(category.key) ?? []
+          ).maxScore,
           recommendedDifficultyId: null,
         })),
       });

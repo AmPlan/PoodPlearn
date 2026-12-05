@@ -1368,7 +1368,7 @@ async function handleSkipQuestion() {
 	if (showFeedback) {
 		window.setTimeout(() => {
 			goToNextQuestionOrResult();
-		}, 4500);
+		}, 100);
 	} else {
 		goToNextQuestionOrResult();
 	}

@@ -72,29 +72,25 @@ type RawHistoryItem = {
 
 /** Weighted score used to rank categories by how urgently they need practice. */
 export function calculatePriorityScore(
-  avgScore: number,
-  latestScore: number,
-  avgHint: number,
-  avgTime: number,
+  averageScorePercent: number,
+  averageHintUsed: number,
+  averageResponseTime: number,
   trend: number
 ): number {
-  let score = 0;
+  let priorityScore = 0;
 
-  if (avgScore < 50) score += 3;
-  else if (avgScore <= 80) score += 2;
+  if (averageScorePercent < 50) priorityScore += 3;
+  else if (averageScorePercent < 75) priorityScore += 2;
 
-  if (latestScore < 50) score += 2;
-  else if (latestScore <= 80) score += 1;
+  if (averageHintUsed >= 2) priorityScore += 2;
+  else if (averageHintUsed >= 1) priorityScore += 1;
 
-  if (avgHint >= 2) score += 2;
-  else if (avgHint > 0) score += 1;
+  if (averageResponseTime > 7) priorityScore += 1;
 
-  if (avgTime > 15) score += 1;
+  if (trend < 0) priorityScore += 2;
+  else if (trend === 0) priorityScore += 1;
 
-  if (trend < -5) score += 2;
-  else if (trend <= 5) score += 1;
-
-  return score;
+  return priorityScore;
 }
 
 export function buildHistoryEntries(items: RawHistoryItem[]): HistoryEntry[] {
@@ -172,7 +168,6 @@ export function summarizeCategories(historyEntries: HistoryEntry[]): CategorySum
       sessionCount: acc.sessionCount,
       priorityScore: calculatePriorityScore(
         averageScorePercent,
-        acc.latestScorePercent,
         averageHintUsed,
         averageResponseTime,
         trend

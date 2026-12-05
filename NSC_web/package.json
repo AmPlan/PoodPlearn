@@ -7,13 +7,13 @@
     "dev": "next dev",
     "build": "prisma generate && next build",
     "start": "next start",
-    "test": "npx playwright test",
+    "test": "playwright test",
     "api:docs": "openapi-gen generate",
-    "auth:generate": "npx @better-auth/cli generate",
+    "auth:generate": "@better-auth/cli generate",
     "auth:create-admin": "auth create-admin --config src/lib/auth.ts",
     "lint": "oxlint",
     "fmt": "oxfmt",
-    "knip": "npx knip"
+    "knip": "knip"
   },
   "dependencies": {
     "@prisma/adapter-pg": "^7.8.0",

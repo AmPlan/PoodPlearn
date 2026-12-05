@@ -110,6 +110,9 @@ export function AssessmentResultClient() {
 								<h2 className="mt-4 text-xl font-bold text-[#123232]">
 									{summary.label}
 								</h2>
+								<p className="mt-2 text-base font-semibold text-[#45686A]">
+									{summary.summaryText}
+								</p>
 								<p className="mt-3 rounded-full bg-[#EAF9F4] px-4 py-2 text-base font-semibold text-[#167A52]">
 									แนะนำระดับ:{" "}
 									{categoryDifficulty[summary.recommendedDifficultyId] ||
