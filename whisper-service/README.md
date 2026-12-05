@@ -20,7 +20,7 @@ python -m pip install -r requirements.txt
 From the repository root, start the API:
 
 ```powershell
-uvicorn main:app --host 127.0.0.1 --port 8000
+.\.venv\Scripts\python.exe -m uvicorn main:app --host 127.0.0.1 --port 8000
 ```
 
 The model is loaded during startup. Interactive API documentation is available at <http://127.0.0.1:8000/docs>.

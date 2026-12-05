@@ -83,6 +83,10 @@ type AssessmentApiResponse = {
 let currentAssessmentId: number | null = null;
 let currentAssessmentSetId: number | null = null;
 let currentAssessmentQuestionCount = 0;
+let assessmentStartPromise: Promise<{
+  assessmentId: number;
+  setId: number | null;
+}> | null = null;
 
 export const mockStandardAssessmentIntro: StandardAssessmentIntro = {
   title: "ทำแบบทดสอบก่อนใช้งาน",
@@ -104,50 +108,70 @@ function clearAssessmentSession() {
   currentAssessmentQuestionCount = 0;
 }
 
-async function ensureAssessmentStarted(): Promise<{ assessmentId: number; setId: number | null }> {
+async function ensureAssessmentStarted(): Promise<{
+  assessmentId: number;
+  setId: number | null;
+}> {
   if (currentAssessmentId) {
-    return { assessmentId: currentAssessmentId, setId: currentAssessmentSetId };
+    return Promise.resolve({
+      assessmentId: currentAssessmentId,
+      setId: currentAssessmentSetId,
+    });
+  }
+  if (assessmentStartPromise) {
+    return assessmentStartPromise;
   }
 
-  const session = getAuthSession();
+  const startPromise = (async () => {
+    const session = getAuthSession();
 
-  if (!session?.user?.patientId) {
-    throw new Error("Patient session not available.");
+    if (!session?.user?.patientId) {
+      throw new Error("Patient session not available.");
+    }
+
+    const baseUrl = getBaseUrl();
+    const response = await fetch(`${baseUrl}/api/v1/assessments`, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({
+        patientId: session.user.patientId,
+        setId: 2,
+      }),
+      cache: "no-store",
+    });
+
+    const payload = (await response.json().catch(() => null)) as
+      | AssessmentApiResponse
+      | { error?: string }
+      | null;
+
+    const successPayload = payload as AssessmentApiResponse | null;
+    const assessmentId = successPayload?.data?.assessment?.assessmentResultId;
+    const setId = successPayload?.data?.assessment?.setId ?? null;
+
+    if (!response.ok || !assessmentId) {
+      throw new Error(
+        payload && typeof payload === "object" && "error" in payload && payload.error
+          ? payload.error
+          : "ไม่สามารถเริ่มแบบทดสอบก่อนใช้งานได้",
+      );
+    }
+
+    currentAssessmentId = assessmentId;
+    currentAssessmentSetId = setId;
+    return { assessmentId, setId };
+  })();
+  assessmentStartPromise = startPromise;
+
+  try {
+    return await startPromise;
+  } finally {
+    if (assessmentStartPromise === startPromise) {
+      assessmentStartPromise = null;
+    }
   }
-
-  const baseUrl = getBaseUrl();
-  const response = await fetch(`${baseUrl}/api/v1/assessments`, {
-    method: "POST",
-    headers: {
-      "Content-Type": "application/json",
-    },
-    body: JSON.stringify({
-      patientId: session.user.patientId,
-      setId: 2,
-    }),
-    cache: "no-store",
-  });
-
-  const payload = (await response.json().catch(() => null)) as
-    | AssessmentApiResponse
-    | { error?: string }
-    | null;
-
-  const successPayload = payload as AssessmentApiResponse | null;
-  const assessmentId = successPayload?.data?.assessment?.assessmentResultId;
-  const setId = successPayload?.data?.assessment?.setId ?? null;
-
-  if (!response.ok || !assessmentId) {
-    throw new Error(
-      payload && typeof payload === "object" && "error" in payload && payload.error
-        ? payload.error
-        : "ไม่สามารถเริ่มแบบทดสอบก่อนใช้งานได้",
-    );
-  }
-
-  currentAssessmentId = assessmentId;
-  currentAssessmentSetId = setId;
-  return { assessmentId, setId };
 }
 
 function toQuestionCategory(questionType: string): QuestionCategory {

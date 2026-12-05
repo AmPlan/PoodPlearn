@@ -42,7 +42,7 @@ export const POST = withApiHandler(async (req: NextRequest) => {
 
     if (!authResponse.ok || !authData?.user?.id) {
       return NextResponse.json(
-        { error: authResponse.status === 429 ? 'Too many login attempts. Please try again later.' : 'Invalid account or password.' },
+        { error: authResponse.status === 429 ? 'มีการเข้าสู่ระบบบ่อยเกินไป กรุณารอสักครู่แล้วลองใหม่' : 'บัญชีหรือรหัสผ่านไม่ถูกต้อง' },
         { status: authResponse.status || 401 }
       );
     }

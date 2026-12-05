@@ -11,7 +11,7 @@ answers and full sentences: every expected word must have a close fuzzy
 match somewhere in the ASR output for the answer to count as correct.
 
 Run with:
-    uvicorn main:app --host 127.0.0.1 --port 8000
+    .\\.venv\\Scripts\\python.exe -m uvicorn main:app --host 127.0.0.1 --port 8000
 Env vars:
     MODEL_DIR   - path to the CT2 model directory (default: pathumma-whisper-ct2)
     DEVICE      - "cuda" or "cpu" (default: auto-detect)
@@ -27,15 +27,12 @@ import uuid
 from contextlib import asynccontextmanager
 from typing import Optional
 
-from fastapi import FastAPI, UploadFile, File, Form, HTTPException
-from pydantic import BaseModel
-
+import ctranslate2
+from fastapi import FastAPI, File, Form, HTTPException, UploadFile
 from faster_whisper import WhisperModel
-import torch
-
+from pydantic import BaseModel
 from pythainlp.tokenize import word_tokenize as th_word_tokenize
 from pythainlp.util import normalize as th_normalize
-
 from rapidfuzz import fuzz
 
 # --- Logging -----------------------------------------------------------------
@@ -69,7 +66,7 @@ MODEL_DIR = "pathumma-whisper-ct2"
 
 
 def get_default_device() -> str:
-    return "cuda" if torch.cuda.is_available() else "cpu"
+    return "cuda" if ctranslate2.get_cuda_device_count() > 0 else "cpu"
 
 
 def choose_compute_type(device: str) -> str:

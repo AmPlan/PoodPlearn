@@ -4,7 +4,9 @@ import { seedPatientSession } from "./helpers/auth";
 test("completes a one-question assessment using a skipped answer", async ({ page }) => {
   await seedPatientSession(page);
 
+  let assessmentStartCount = 0;
   await page.route("**/api/v1/assessments", async (route) => {
+    assessmentStartCount += 1;
     await route.fulfill({
       contentType: "application/json",
       body: JSON.stringify({
@@ -45,6 +47,7 @@ test("completes a one-question assessment using a skipped answer", async ({ page
     });
   });
   await page.route("**/api/v1/assessments/42/complete", async (route) => {
+    expect(route.request().postData()).toBeNull();
     await route.fulfill({
       contentType: "application/json",
       body: JSON.stringify({ data: { categoryResults: [] } }),
@@ -53,6 +56,7 @@ test("completes a one-question assessment using a skipped answer", async ({ page
 
   await page.goto("/patient/assessment/session");
   await expect(page.getByText("วันนี้อากาศดีไหม")).toBeVisible();
+  expect(assessmentStartCount).toBe(1);
 
   const savedAnswer = page.waitForRequest(
     (request) =>

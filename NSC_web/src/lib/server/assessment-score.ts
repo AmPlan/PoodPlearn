@@ -113,6 +113,26 @@ export async function saveAssessmentAnswer(input: SaveAssessmentAnswerInput) {
       },
     });
 
+    const savedItem = items.find(
+      (assessmentItem) =>
+        assessmentItem.assessmentItemResultId === item.assessmentItemResultId
+    );
+    if (!savedItem) {
+      throw new ScoreOperationError(
+        'Saved assessment item was not found.',
+        500
+      );
+    }
+    const savedItemCategoryKey = getAssessmentCategoryKey(
+      savedItem.question.questionType
+    );
+    if (!savedItemCategoryKey) {
+      throw new ScoreOperationError(
+        'Unsupported assessment question type.',
+        400
+      );
+    }
+
     const categoryScores = new Map(
       categories.map((category) => [
         category.categoryId,
@@ -147,6 +167,7 @@ export async function saveAssessmentAnswer(input: SaveAssessmentAnswerInput) {
       const score = categoryScores.get(category.categoryId);
       if (!score) continue;
 
+      const isSavedItemCategory = category.key === savedItemCategoryKey;
       const existingCategory = await tx.assessmentCategoryResult.findFirst({
         where: {
           assessmentResultId: input.assessmentResultId,
@@ -161,13 +182,21 @@ export async function saveAssessmentAnswer(input: SaveAssessmentAnswerInput) {
             assessmentCategoryResultId:
               existingCategory.assessmentCategoryResultId,
           },
-          data: score,
+          data: {
+            ...score,
+            ...(isSavedItemCategory
+              ? { assessmentItemResultId: item.assessmentItemResultId }
+              : {}),
+          },
         });
       } else {
         await tx.assessmentCategoryResult.create({
           data: {
             assessmentResultId: input.assessmentResultId,
             categoryId: category.categoryId,
+            assessmentItemResultId: isSavedItemCategory
+              ? item.assessmentItemResultId
+              : null,
             ...score,
             recommendedDifficultyId: null,
           },
@@ -181,13 +210,6 @@ export async function saveAssessmentAnswer(input: SaveAssessmentAnswerInput) {
 
 export async function completeAssessmentScore(assessmentResultId: number) {
   return prisma.$transaction(async (tx) => {
-    await tx.$queryRaw<Array<{ assessment_result_id: number }>>`
-      SELECT assessment_result_id
-      FROM "Assessment_Results"
-      WHERE assessment_result_id = ${assessmentResultId}
-      FOR UPDATE
-    `;
-
     const assessment = await tx.assessmentResult.findUnique({
       where: { assessmentResultId },
     });
@@ -205,6 +227,22 @@ export async function completeAssessmentScore(assessmentResultId: number) {
     if (categoryResults.length === 0) {
       throw new ScoreOperationError(
         'Cannot complete an assessment with no category results.',
+        400
+      );
+    }
+
+    const completion = await tx.assessmentResult.updateMany({
+      where: {
+        assessmentResultId,
+        endedAt: null,
+      },
+      data: {
+        endedAt: new Date(),
+      },
+    });
+    if (completion.count !== 1) {
+      throw new ScoreOperationError(
+        'Assessment is already completed.',
         400
       );
     }
@@ -230,9 +268,8 @@ export async function completeAssessmentScore(assessmentResultId: number) {
       });
     }
 
-    const updatedAssessment = await tx.assessmentResult.update({
+    const updatedAssessment = await tx.assessmentResult.findUnique({
       where: { assessmentResultId },
-      data: { endedAt: new Date() },
     });
     const refreshedCategoryResults =
       await tx.assessmentCategoryResult.findMany({

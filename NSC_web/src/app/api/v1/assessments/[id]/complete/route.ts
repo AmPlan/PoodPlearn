@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server';
+import { z } from 'zod';
 
 import { prisma } from '@/lib/prisma';
 import { completeAssessmentScore } from '@/lib/server/assessment-score';
@@ -10,6 +11,8 @@ type CompleteAssessmentContext = {
   params: { id: string } | Promise<{ id: string }>;
 };
 
+const assessmentResultIdSchema = z.coerce.number().int().positive();
+
 export const POST = withAuth(['PATIENT', 'THERAPIST'], async (
   _req: NextRequest,
   session: AuthSession,
@@ -17,11 +20,11 @@ export const POST = withAuth(['PATIENT', 'THERAPIST'], async (
 ) => {
   try {
     const params = await context.params;
-    const assessmentResultId = Number(params.id);
-
-    if (!Number.isInteger(assessmentResultId) || assessmentResultId <= 0) {
+    const parsedAssessmentResultId = assessmentResultIdSchema.safeParse(params.id);
+    if (!parsedAssessmentResultId.success) {
       return NextResponse.json({ error: 'Invalid assessment ID.' }, { status: 400 });
     }
+    const assessmentResultId = parsedAssessmentResultId.data;
 
     const assessment = await prisma.assessmentResult.findUnique({
       where: { assessmentResultId },

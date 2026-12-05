@@ -26,7 +26,10 @@ export function withApiHandler(handler: (req: NextRequest, ...args: any[]) => Pr
                 (hasJsonContentType || (!contentType && req.body !== null))
             ) {
                 try {
-                    await req.clone().json();
+                    const body = await req.clone().text();
+                    if (body.length > 0) {
+                        JSON.parse(body);
+                    }
                 } catch (error) {
                     if (error instanceof SyntaxError) {
                         return NextResponse.json(
