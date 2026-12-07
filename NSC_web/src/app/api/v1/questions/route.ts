@@ -310,10 +310,23 @@ export async function GET(req: NextRequest) {
     );
 
     if (!questionId) {
-      return NextResponse.json(
-        { error: 'questionId is required in query params.' },
-        { status: 400 }
-      );
+      if (session.role !== 'THERAPIST') {
+        return NextResponse.json({ error: 'Forbidden.' }, { status: 403 });
+      }
+
+      const questions = await prisma.question.findMany({
+        where: { deletedAt: null },
+        orderBy: { questionId: 'desc' },
+        include: {
+          namingQuestions: true,
+          comprehensionImageQuestions: true,
+          ComprehensionQuestion: true,
+          repetitionQuestions: true,
+          spontaneousQuestions: true,
+        },
+      });
+
+      return NextResponse.json({ data: questions }, { status: 200 });
     }
 
     const question = await prisma.question.findUnique({
@@ -340,6 +353,48 @@ export async function GET(req: NextRequest) {
   } catch (error) {
     console.error('Failed to get question by id:', error);
     return NextResponse.json({ error: 'Unable to get question.' }, { status: 500 });
+  }
+}
+
+export async function DELETE(req: NextRequest) {
+  try {
+    const cookieStore = await cookies();
+    const session = verifySession(cookieStore.get(AUTH_COOKIE_NAME)?.value);
+
+    if (!session) {
+      return NextResponse.json({ error: 'Unauthorized.' }, { status: 401 });
+    }
+
+    if (session.role !== 'THERAPIST') {
+      return NextResponse.json({ error: 'Forbidden.' }, { status: 403 });
+    }
+
+    const { searchParams } = new URL(req.url);
+    const questionId = parseQuestionId(
+      searchParams.get('questionId') ?? searchParams.get('questionID')
+    );
+
+    if (!questionId) {
+      return NextResponse.json({ error: 'questionId is required.' }, { status: 400 });
+    }
+
+    const question = await prisma.question.findFirst({
+      where: { questionId, deletedAt: null },
+    });
+
+    if (!question) {
+      return NextResponse.json({ error: 'Question not found.' }, { status: 404 });
+    }
+
+    await prisma.question.update({
+      where: { questionId },
+      data: { deletedAt: new Date() },
+    });
+
+    return NextResponse.json({ message: 'Question deleted.' }, { status: 200 });
+  } catch (error) {
+    console.error('Failed to delete question:', error);
+    return NextResponse.json({ error: 'Unable to delete question.' }, { status: 500 });
   }
 }
 

@@ -247,6 +247,7 @@ export function NamingRound({
 }) {
 	const flow = usePracticeFlow<RoundResponse>(set.questions.length, {
 		perQuestionFeedback: false,
+		pauseAfterComplete: true,
 	});
 	const [busy, setBusy] = useState(false);
 	const [error, setError] = useState("");
@@ -411,7 +412,11 @@ export function NamingRound({
 						ข้อ {flow.index + 1} จาก {set.questions.length}
 					</p>
 					<QuestionDots
-						statuses={flow.entries.map((item) => item.status)}
+						statuses={flow.entries.map((item) =>
+							item.status === "answered" && item.correct === false
+								? "wrong"
+								: item.status,
+						)}
 						current={flow.index}
 						disabled={busy || Boolean(flow.cue)}
 						onSelect={(index) => {
@@ -463,7 +468,12 @@ export function NamingRound({
 						)}
 					</button>
 				</footer>
-				<PracticeFeedback cue={flow.cue} onContinue={flow.continueNow} />
+				<PracticeFeedback
+					cue={flow.cue}
+					onContinue={flow.continueNow}
+					onRetry={flow.retry}
+					allowRetry
+				/>
 			</section>
 		</main>
 	);
@@ -495,6 +505,7 @@ export function NamingQuestion({
 	const [imageFailed, setImageFailed] = useState(false);
 	const media = useNamingMedia(setError);
 	const { stopAudio } = media;
+	const { play: playPrompt, toggleRecording } = media;
 	useEffect(() => {
 		if (locked) stopAudio();
 	}, [locked, stopAudio]);
@@ -517,6 +528,13 @@ export function NamingQuestion({
 		startedAt.current = Date.now();
 		heading.current?.focus();
 	}, []);
+	useEffect(() => {
+		if (locked || answered || imageFailed) return;
+		void playPrompt(NAMING_PROMPT_AUDIO, () => {
+			void toggleRecording();
+		});
+		return stopAudio;
+	}, [answered, imageFailed, locked, playPrompt, stopAudio, toggleRecording]);
 	useEffect(() => {
 		if (media.blob && sentBlob.current !== media.blob && !locked) {
 			sentBlob.current = media.blob;
@@ -599,7 +617,11 @@ export function NamingQuestion({
 					<button
 						type="button"
 						disabled={locked || recording}
-						onClick={() => void media.play(NAMING_PROMPT_AUDIO)}
+						onClick={() =>
+							void playPrompt(NAMING_PROMPT_AUDIO, () => {
+								void toggleRecording();
+							})
+						}
 						className={practiceAction}
 					>
 						<Volume2 aria-hidden="true" className="h-5 w-5" />

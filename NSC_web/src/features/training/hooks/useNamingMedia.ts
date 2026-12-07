@@ -7,11 +7,21 @@ export function useNamingMedia(onError: (message: string) => void) {
 	const stream = useRef<MediaStream | null>(null);
 	const generation = useRef(0);
 	const busy = useRef(false);
+	const micStateRef = useRef<"idle" | "requesting" | "recording" | "recorded">(
+		"idle",
+	);
 	const limitTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
 	const [micState, setMicState] = useState<
 		"idle" | "requesting" | "recording" | "recorded"
 	>("idle");
 	const [blob, setBlob] = useState<Blob>();
+	const updateMicState = useCallback(
+		(state: "idle" | "requesting" | "recording" | "recorded") => {
+			micStateRef.current = state;
+			setMicState(state);
+		},
+		[],
+	);
 
 	const stopAudio = useCallback(() => {
 		if (audio.current) {
@@ -38,8 +48,8 @@ export function useNamingMedia(onError: (message: string) => void) {
 		stopAudio();
 		releaseHardware();
 		setBlob(undefined);
-		setMicState("idle");
-	}, [stopAudio, releaseHardware]);
+		updateMicState("idle");
+	}, [stopAudio, releaseHardware, updateMicState]);
 
 	const play = useCallback(
 		async (src?: string, onEnded?: () => void, rate = 1) => {
@@ -72,8 +82,18 @@ export function useNamingMedia(onError: (message: string) => void) {
 		[stopAudio, onError],
 	);
 
-	async function toggleRecording(): Promise<boolean> {
-		if (micState === "recording" && recorder.current) {
+	const playToggleSound = useCallback(
+		(src: string) => {
+			const sound = new Audio(src);
+			void sound.play().catch(() => {
+				onError("เล่นเสียงไมโครโฟนไม่ได้ แต่ยังใช้ไมโครโฟนต่อได้");
+			});
+		},
+		[onError],
+	);
+
+	const toggleRecording = useCallback(async (): Promise<boolean> => {
+		if (micStateRef.current === "recording" && recorder.current) {
 			if (limitTimer.current) clearTimeout(limitTimer.current);
 			recorder.current.stop();
 			return true;
@@ -88,7 +108,7 @@ export function useNamingMedia(onError: (message: string) => void) {
 		}
 		stopAudio();
 		busy.current = true;
-		setMicState("requesting");
+		updateMicState("requesting");
 		setBlob(undefined);
 		const token = generation.current;
 		let acquired: MediaStream | undefined;
@@ -114,23 +134,25 @@ export function useNamingMedia(onError: (message: string) => void) {
 			next.onstop = () => {
 				acquired?.getTracks().forEach((track) => track.stop());
 				if (token !== generation.current) return;
+				playToggleSound("/audio/toggle_off.wav");
 				busy.current = false;
 				const recording = new Blob(chunks, { type: next.mimeType });
 				if (!recording.size) {
-					setMicState("idle");
+					updateMicState("idle");
 					onError("ไม่ได้รับเสียง กรุณาลองบันทึกอีกครั้ง");
 					return;
 				}
 				setBlob(recording);
-				setMicState("recorded");
+				updateMicState("recorded");
 			};
 			next.onerror = () => {
 				releaseHardware();
-				setMicState("idle");
+				updateMicState("idle");
 				onError("บันทึกเสียงไม่สำเร็จ กรุณาลองอีกครั้ง");
 			};
 			next.start();
-			setMicState("recording");
+			updateMicState("recording");
+			playToggleSound("/audio/toggle_on.wav");
 			limitTimer.current = setTimeout(() => {
 				if (next.state === "recording") next.stop();
 			}, 60000);
@@ -139,7 +161,7 @@ export function useNamingMedia(onError: (message: string) => void) {
 			acquired?.getTracks().forEach((track) => track.stop());
 			if (token !== generation.current) return false;
 			busy.current = false;
-			setMicState("idle");
+			updateMicState("idle");
 			onError(
 				error instanceof DOMException && error.name === "NotAllowedError"
 					? "กรุณาอนุญาตไมโครโฟน แล้วลองอีกครั้ง"
@@ -147,7 +169,7 @@ export function useNamingMedia(onError: (message: string) => void) {
 			);
 			return false;
 		}
-	}
+	}, [onError, playToggleSound, releaseHardware, stopAudio, updateMicState]);
 
 	useEffect(
 		() => () => {

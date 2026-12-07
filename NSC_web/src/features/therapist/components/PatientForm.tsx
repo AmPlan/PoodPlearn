@@ -6,7 +6,6 @@ import type { ReactNode } from "react";
 import type { PatientProfile } from "../types/therapist.types";
 import { formatThaiBirthDate } from "../utils/dateFormat";
 import {
-  generatePatientCode,
   isPatientCodeUnique,
   normalizePatientCode,
   validatePatientCodeFormat,
@@ -17,11 +16,11 @@ type PatientFormMode = "create" | "edit";
 type PatientFormProps = {
   mode: PatientFormMode;
   initialValues: PatientProfile;
-  onSubmit: (profile: PatientProfile) => Promise<boolean>;
+  onSubmit: (profile: PatientProfile, password: string) => Promise<boolean>;
   cancelHref: string;
 };
 
-type PatientFormErrors = Partial<Record<keyof PatientProfile, string>>;
+type PatientFormErrors = Partial<Record<keyof PatientProfile | "password", string>>;
 
 const inputClass =
   "w-full rounded-xl border border-[#D7EFF0] bg-white px-4 py-3 text-[#123232] outline-none transition focus:border-[#1FA89C] focus:ring-4 focus:ring-[#1FA89C]/15 disabled:bg-[#EEF6F7] disabled:text-[#7A9294]";
@@ -29,20 +28,12 @@ const inputClass =
 const familyStatusOptions = ["มีครอบครัว", "อยู่คนเดียว", "อยู่กับญาติ", "อื่น ๆ"];
 const genderOptions = ["ชาย", "หญิง", "อื่น ๆ"];
 
-// --- Helper Functions for Buddhist Year Conversion ---
-function toBuddhistYear(dateString: string): string {
-  if (!dateString) return "";
-  return dateString.replace(/^(\d{4})/, (yearStr) => {
-    const year = parseInt(yearStr, 10);
-    // Convert to Buddhist if the underlying data is Gregorian
-    if (year >= 1800 && year < 2400) {
-      return (year + 543).toString();
-    }
-    return yearStr;
-  });
+function getLocalDateString(date: Date): string {
+  const year = date.getFullYear();
+  const month = String(date.getMonth() + 1).padStart(2, "0");
+  const day = String(date.getDate()).padStart(2, "0");
+  return `${year}-${month}-${day}`;
 }
-
-// ---------------------------------------------------
 
 export function createEmptyPatientProfile(
   overrides: Partial<PatientProfile> = {},
@@ -96,7 +87,11 @@ function normalizeProfile(profile: PatientProfile): PatientProfile {
   };
 }
 
-function validateProfile(profile: PatientProfile): PatientFormErrors {
+function validateProfile(
+  profile: PatientProfile,
+  password: string,
+  mode: PatientFormMode,
+): PatientFormErrors {
   const normalized = normalizeProfile(profile);
   const errors: PatientFormErrors = {};
 
@@ -109,9 +104,33 @@ function validateProfile(profile: PatientProfile): PatientFormErrors {
   }
 
   if (!normalized.patientCode) {
-    errors.patientCode = "กรุณาสร้างหรือกรอกรหัสเข้าใช้งานผู้รับบริการ";
+    errors.patientCode = "กรุณากรอกรหัสผู้ป่วย";
   } else if (!validatePatientCodeFormat(normalized.patientCode)) {
-    errors.patientCode = "รหัสต้องอยู่ในรูปแบบ P-XXXXXX เช่น P-482913";
+    errors.patientCode = "รหัสต้องเป็น HN ตามด้วยตัวเลข 6 หลัก เช่น HN123456";
+  }
+
+  if (mode === "create" && !password.trim()) {
+    errors.password = "กรุณาตั้งรหัสผ่าน";
+  }
+
+  if (!normalized.dateOfBirth) {
+    errors.dateOfBirth = "กรุณาเลือกวันเกิด";
+  } else {
+    const [year, month, day] = normalized.dateOfBirth.split("-").map(Number);
+    const birthDate = new Date(Date.UTC(year, month - 1, day));
+    const today = getLocalDateString(new Date());
+    if (
+      !/^\d{4}-\d{2}-\d{2}$/.test(normalized.dateOfBirth) ||
+      Number.isNaN(birthDate.getTime()) ||
+      birthDate.toISOString().slice(0, 10) !== normalized.dateOfBirth ||
+      normalized.dateOfBirth > today
+    ) {
+      errors.dateOfBirth = "กรุณาเลือกวันเกิดที่ถูกต้องและไม่เป็นวันในอนาคต";
+    }
+  }
+
+  if (!normalized.occupation) {
+    errors.occupation = "กรุณากรอกอาชีพ";
   }
 
   if (!normalized.province) {
@@ -136,10 +155,12 @@ function validateProfile(profile: PatientProfile): PatientFormErrors {
 
   if (!normalized.caregiverTelephone) {
     errors.caregiverTelephone = "กรุณากรอกเบอร์โทรศัพท์ผู้ดูแล";
+  } else if (normalized.caregiverTelephone.length > 15) {
+    errors.caregiverTelephone = "เบอร์โทรศัพท์ต้องไม่เกิน 15 ตัวอักษร";
   }
 
-  if (normalized.householdMembersCount < 0) {
-    errors.householdMembersCount = "จำนวนสมาชิกต้องไม่ติดลบ";
+  if (normalized.householdMembersCount < 1) {
+    errors.householdMembersCount = "จำนวนสมาชิกต้องอย่างน้อย 1 คน (รวมผู้ป่วย)";
   }
 
   if (normalized.childrenCount < 0) {
@@ -162,38 +183,6 @@ function FormSection({
       <div className="mt-5 grid gap-4 sm:grid-cols-2">{children}</div>
     </section>
   );
-}
-
-// --- Helper Functions for DD/MM/YYYY (Buddhist) <-> YYYY-MM-DD (Gregorian) ---
-
-// Converts state "YYYY-MM-DD" (Gregorian) to input "DD/MM/BBBB" (Buddhist)
-function formatForInput(dateString: string): string {
-  if (!dateString) return "";
-  const parts = dateString.split("-");
-  
-  // Only convert if it's a full YYYY-MM-DD string
-  if (parts.length === 3 && parts[0].length === 4) {
-    const year = parseInt(parts[0], 10);
-    const buddhistYear = year < 2400 ? year + 543 : year;
-    return `${parts[2]}/${parts[1]}/${buddhistYear}`;
-  }
-  
-  return dateString; // Return as-is while the user is partially typing
-}
-
-// Converts input "DD/MM/BBBB" (Buddhist) to state "YYYY-MM-DD" (Gregorian)
-function parseFromInput(inputString: string): string {
-  if (!inputString) return "";
-  const parts = inputString.split("/");
-  
-  // Only convert if the user has completed typing DD/MM/YYYY
-  if (parts.length === 3 && parts[2].length === 4) {
-    const year = parseInt(parts[2], 10);
-    const gregorianYear = year >= 2400 ? year - 543 : year;
-    return `${gregorianYear}-${parts[1]}-${parts[0]}`;
-  }
-  
-  return inputString; // Return as-is while the user is partially typing
 }
 
 function Field({
@@ -231,6 +220,7 @@ export default function PatientForm({
   const [errors, setErrors] = useState<PatientFormErrors>({});
   const [isSaving, setIsSaving] = useState(false);
   const [codeStatus, setCodeStatus] = useState("");
+  const [password, setPassword] = useState("");
 
   const title = mode === "create" ? "เพิ่มผู้รับบริการใหม่" : "แก้ไขข้อมูลผู้รับบริการ";
   const submitLabel = mode === "create" ? "บันทึกผู้รับบริการ" : "บันทึกการแก้ไข";
@@ -242,31 +232,6 @@ export default function PatientForm({
       ...current,
       ...patch,
     }));
-  }
-
-  function handleGeneratePatientCode() {
-    if (mode === "edit") {
-      const confirmed = window.confirm(
-        "การสร้างรหัสใหม่จะทำให้รหัสเดิมใช้เข้าไม่ได้หลังบันทึกการแก้ไข ต้องการดำเนินการต่อหรือไม่?",
-      );
-
-      if (!confirmed) {
-        return;
-      }
-    }
-
-    const nextCode = generatePatientCode();
-    updateProfile({ patientCode: nextCode });
-    setErrors((current) => {
-      const nextErrors = { ...current };
-      delete nextErrors.patientCode;
-      return nextErrors;
-    });
-    setCodeStatus(
-      mode === "create"
-        ? "สร้างรหัสเข้าใช้งานแล้ว"
-        : "สร้างรหัสใหม่แล้ว กรุณาบันทึกการแก้ไขเพื่อใช้งานรหัสนี้",
-    );
   }
 
   async function handleCopyPatientCode() {
@@ -288,7 +253,7 @@ export default function PatientForm({
     event.preventDefault();
 
     const normalizedProfile = normalizeProfile(profile);
-    const nextErrors = validateProfile(normalizedProfile);
+    const nextErrors = validateProfile(normalizedProfile, password, mode);
     setErrors(nextErrors);
 
     if (Object.keys(nextErrors).length > 0) {
@@ -309,8 +274,12 @@ export default function PatientForm({
     }
 
     setIsSaving(true);
-    const didSave = await onSubmit(normalizedProfile);
-    setIsSaving(false);
+    let didSave = false;
+    try {
+      didSave = await onSubmit(normalizedProfile, password);
+    } finally {
+      setIsSaving(false);
+    }
 
     if (!didSave) {
       return;
@@ -350,7 +319,7 @@ export default function PatientForm({
                 <input
                   id={patientCodeInputId}
                   className={inputClass}
-                  placeholder="เช่น P-482913"
+                  placeholder="เช่น HN123456"
                   required
                   value={profile.patientCode}
                   onChange={(event) => {
@@ -360,16 +329,9 @@ export default function PatientForm({
                     setCodeStatus("");
                   }}
                 />
-                <button
-                  type="button"
-                  onClick={handleGeneratePatientCode}
-                  className="inline-flex min-h-[50px] items-center justify-center rounded-xl bg-[#EAF9F8] px-4 text-base font-bold text-[#0F756F] ring-1 ring-[#CDEEEF] hover:bg-[#DFF5F4]"
-                >
-                  {mode === "create" ? "สร้างรหัสเข้าใช้งาน" : "สร้างรหัสใหม่"}
-                </button>
               </div>
               <div className="flex flex-wrap items-center gap-2 text-sm font-medium text-[#557276]">
-                <span>รูปแบบ Patient Code: P-XXXXXX</span>
+                <span>รูปแบบ HN ตามด้วยตัวเลข 6 หลัก</span>
                 {profile.patientCode ? (
                   <button
                     type="button"
@@ -409,17 +371,24 @@ export default function PatientForm({
 
             <Field label="วันเกิด">
               <input
+                type="date"
+                max={getLocalDateString(new Date())}
                 className={inputClass}
-                placeholder="เช่น 12/01/2499"
-                value={formatForInput(profile.dateOfBirth)}
-                onChange={(event) => 
-                  updateProfile({ 
-                    dateOfBirth: parseFromInput(event.target.value) 
-                  })
+                value={profile.dateOfBirth}
+                onChange={(event) =>
+                  updateProfile({ dateOfBirth: event.target.value })
                 }
+                aria-invalid={Boolean(errors.dateOfBirth)}
               />
+              {errors.dateOfBirth && (
+                <span className="block text-sm font-semibold text-[#B42318]">
+                  {errors.dateOfBirth}
+                </span>
+              )}
               <p className="text-sm font-medium text-[#557276]">
-                แสดงผล: {formatThaiBirthDate(toBuddhistYear(profile.dateOfBirth))}
+                {profile.dateOfBirth
+                  ? `วันเกิด: ${formatThaiBirthDate(profile.dateOfBirth)}`
+                  : "เลือกวัน เดือน และปีเกิด"}
               </p>
             </Field>
             
@@ -443,12 +412,29 @@ export default function PatientForm({
               />
             </Field>
 
-            <Field label="อาชีพ">
+            <Field label="อาชีพ" error={errors.occupation}>
               <input
                 className={inputClass}
+                required
                 placeholder="เช่น เกษตรกร"
                 value={profile.occupation}
                 onChange={(event) => updateProfile({ occupation: event.target.value })}
+              />
+            </Field>
+          </FormSection>
+
+          <FormSection title="ข้อมูลเข้าสู่ระบบ">
+            <Field
+              label={mode === "create" ? "ตั้งรหัสผ่าน" : "เปลี่ยนรหัสผ่าน (เว้นว่างหากไม่เปลี่ยน)"}
+              error={errors.password}
+            >
+              <input
+                type="password"
+                className={inputClass}
+                autoComplete={mode === "create" ? "new-password" : "new-password"}
+                value={password}
+                required={mode === "create"}
+                onChange={(event) => setPassword(event.target.value)}
               />
             </Field>
           </FormSection>
@@ -496,10 +482,14 @@ export default function PatientForm({
                 type="tel"
                 className={inputClass}
                 placeholder="เช่น 0812345678"
+                maxLength={15}
+                inputMode="tel"
                 required
                 value={profile.caregiverTelephone}
                 onChange={(event) =>
-                  updateProfile({ caregiverTelephone: event.target.value })
+                  updateProfile({
+                    caregiverTelephone: event.target.value.slice(0, 15),
+                  })
                 }
               />
             </Field>
@@ -528,7 +518,7 @@ export default function PatientForm({
             >
               <input
                 type="number"
-                min={0}
+                min={1}
                 className={inputClass}
                 value={profile.householdMembersCount || ""}
                 onChange={(event) =>
@@ -538,6 +528,9 @@ export default function PatientForm({
                   })
                 }
               />
+              <p className="text-sm font-medium text-[#557276]">
+                นับรวมผู้ป่วยเป็นหนึ่งคน
+              </p>
             </Field>
 
             <div className="flex items-center gap-3 rounded-xl border border-[#D7EFF0] bg-white px-4 py-3">

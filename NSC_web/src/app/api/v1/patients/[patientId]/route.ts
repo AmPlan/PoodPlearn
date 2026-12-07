@@ -28,7 +28,7 @@ type UpdatePatientBody = {
   postcode?: string | null;
 };
 
-const accountRegex = /^P-\d{6}$/;
+const accountRegex = /^HN\d{6}$/;
 
 function isValidGender(value: string | undefined): value is 'MALE' | 'FEMALE' | 'OTHER' {
   return value === 'MALE' || value === 'FEMALE' || value === 'OTHER';

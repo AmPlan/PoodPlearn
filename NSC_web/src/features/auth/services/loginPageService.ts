@@ -1,7 +1,7 @@
 ﻿import { loginWithAccessCode } from "./authService";
 import type { LoginResult } from "../types/auth.types";
 
-export const PATIENT_CODE_PATTERN = /^PN\d{3,}$/;
+export const PATIENT_CODE_PATTERN = /^HN\d{6}$/;
 
 export async function loginPatient(
   code: string,

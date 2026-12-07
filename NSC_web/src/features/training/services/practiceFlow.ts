@@ -1,5 +1,9 @@
-export type QuestionStatus = "pending" | "skipped" | "answered";
-export type PracticeEntry<T> = { status: QuestionStatus; response?: T };
+export type QuestionStatus = "pending" | "skipped" | "answered" | "wrong";
+export type PracticeEntry<T> = {
+	status: QuestionStatus;
+	response?: T;
+	correct?: boolean;
+};
 
 export function nextUnanswered<T>(
 	entries: PracticeEntry<T>[],

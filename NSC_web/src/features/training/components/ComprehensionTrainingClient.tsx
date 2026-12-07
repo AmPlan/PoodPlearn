@@ -288,6 +288,7 @@ export function ComprehensionRound({
 }) {
 	const flow = usePracticeFlow<ComprehensionResponse>(set.questions.length, {
 		perQuestionFeedback: true,
+		pauseAfterComplete: true,
 		feedbackMessages: { wrong: "ไม่เป็นไรนะคะ ไปต่อกันค่ะ" },
 	});
 	const [busy, setBusy] = useState(false);
@@ -459,7 +460,11 @@ export function ComprehensionRound({
 						ข้อ {flow.index + 1} จาก {set.questions.length}
 					</p>
 					<QuestionDots
-						statuses={flow.entries.map((item) => item.status)}
+						statuses={flow.entries.map((item) =>
+							item.status === "answered" && item.correct === false
+								? "wrong"
+								: item.status,
+						)}
 						current={flow.index}
 						disabled={busy || Boolean(flow.cue)}
 						onSelect={(index) => {
@@ -502,7 +507,12 @@ export function ComprehensionRound({
 						{flow.entries[flow.index].status === "answered" ? "ถัดไป" : "ข้าม"}
 					</button>
 				</footer>
-				<PracticeFeedback cue={flow.cue} onContinue={flow.continueNow} />
+				<PracticeFeedback
+					cue={flow.cue}
+					onContinue={flow.continueNow}
+					onRetry={flow.retry}
+					allowRetry
+				/>
 			</section>
 		</main>
 	);

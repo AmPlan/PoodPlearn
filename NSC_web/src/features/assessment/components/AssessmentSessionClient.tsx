@@ -212,12 +212,19 @@ export function AssessmentRound({
 						ข้อ {flow.index + 1} จาก {session.questions.length}
 					</p>
 					<QuestionDots
-						statuses={flow.entries.map((item) => item.status)}
+						statuses={flow.entries.map((item) =>
+							item.status === "answered" && item.correct === false
+								? "wrong"
+								: item.status,
+						)}
 						current={flow.index}
 						disabled={busy || Boolean(flow.cue)}
 						onSelect={select}
 					/>
 				</header>
+				<p className="mb-2 text-center text-base font-semibold text-[#638078] sm:text-lg">
+					แบบทดสอบครั้งแรก · กำลังทำแบบประเมินด้าน {question.categoryLabel}
+				</p>
 				<AssessmentQuestion
 					key={`${flow.index}-${flow.revision}`}
 					question={question}
@@ -298,7 +305,7 @@ export function AssessmentQuestion({
 		return values;
 	});
 	const media = useNamingMedia(setError);
-	const { stopAudio } = media;
+	const { stopAudio, play, toggleRecording } = media;
 	useEffect(() => {
 		if (locked) stopAudio();
 	}, [locked, stopAudio]);
@@ -331,6 +338,13 @@ export function AssessmentQuestion({
 		startedAt.current = Date.now();
 		heading.current?.focus();
 	}, []);
+	useEffect(() => {
+		if (!isVoice || locked || answered || !source) return;
+		void play(source, () => {
+			void toggleRecording();
+		});
+		return stopAudio;
+	}, [answered, isVoice, locked, play, source, stopAudio, toggleRecording]);
 	useEffect(() => {
 		if (media.blob && sentBlob.current !== media.blob && !locked) {
 			sentBlob.current = media.blob;
@@ -542,7 +556,11 @@ export function AssessmentQuestion({
 					<button
 						type="button"
 						disabled={!source || recording || locked}
-						onClick={() => void media.play(source)}
+						onClick={() =>
+							void play(source, () => {
+								void toggleRecording();
+							})
+						}
 						className={isRepetition ? repetitionAction : practiceAction}
 					>
 						<Volume2

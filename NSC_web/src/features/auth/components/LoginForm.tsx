@@ -45,14 +45,14 @@ export function LoginForm() {
 		if (patientPending.current) return;
 		const normalized = code.trim().toUpperCase();
 		if (!normalized) {
-			setPatientError("กรุณากรอกรหัสผู้ฝึกพูด");
+			setPatientError("กรุณากรอกรหัสผู้ป่วย");
 			setPatientErrorField("code");
 			codeInput.current?.focus();
 			return;
 		}
 		if (!PATIENT_CODE_PATTERN.test(normalized)) {
 			setPatientError(
-				"กรอกรหัส PN ตามด้วยตัวเลขอย่างน้อย 3 หลัก เช่น PN001",
+				"กรอกรหัส HN ตามด้วยตัวเลข 6 หลัก เช่น HN123456",
 			);
 			setPatientErrorField("code");
 			codeInput.current?.focus();
@@ -157,7 +157,7 @@ export function LoginForm() {
 							htmlFor={codeId}
 							className="block text-xl font-semibold text-[#31534e]"
 						>
-							รหัสผู้ฝึกพูด
+							รหัสผู้ป่วย
 						</label>
 						<div
 							className={`flex h-16 items-center gap-3 rounded-2xl border-2 bg-[#fbfdfc] px-5 transition focus-within:ring-4 focus-within:ring-[#118a82]/10 ${patientErrorField === "code" || patientErrorField === "credentials" ? "border-red-400" : "border-[#cfe2dc] focus-within:border-[#118a82]"}`}
@@ -181,7 +181,7 @@ export function LoginForm() {
 								autoComplete="username"
 								autoCapitalize="characters"
 								spellCheck={false}
-								placeholder="เช่น PN001"
+								placeholder="เช่น HN123456"
 								aria-invalid={
 									patientErrorField === "code" ||
 									patientErrorField === "credentials"

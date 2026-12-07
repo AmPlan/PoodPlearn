@@ -54,11 +54,11 @@ export default function TherapistPatientEditForm({
     };
   }, [initialProfile, patientId]);
 
-  async function handleUpdatePatient(profile: PatientProfile) {
+  async function handleUpdatePatient(profile: PatientProfile, password: string) {
     const result = await updatePatientProfile(patientId, {
       ...profile,
       id: patientId,
-    });
+    }, password);
 
     if (!result.success) {
       window.alert(result.errorMessage);

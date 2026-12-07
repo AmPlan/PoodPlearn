@@ -15,6 +15,7 @@ const emptyPatient = createEmptyPatientProfile();
 
 function createPatientPayloadFromProfile(
   profile: PatientProfile,
+  password: string,
 ): CreatePatientPayload {
 
   let gender : ApiGender;
@@ -32,7 +33,7 @@ function createPatientPayloadFromProfile(
 
   return {
     account: profile.patientCode?.trim(),
-    password: profile.patientCode?.trim(),
+    password: password.trim(),
     patientFirstName: profile.firstName,
     patientLastName: profile.lastName,
     gender: gender,
@@ -42,7 +43,7 @@ function createPatientPayloadFromProfile(
     note: profile.familyStatus,
     familyStatus: profile.familyStatus,
     caregiverFirstName: profile.caregiverFirstName,
-    caregiverLastName: profile.lastName,
+    caregiverLastName: profile.caregiverLastName,
     caregiverRelationship: profile.caregiverRelationship,
     caregiverTelephone: profile.caregiverTelephone,
     childrenCount: profile.hasChildren ? profile.childrenCount : 0,
@@ -54,8 +55,10 @@ function createPatientPayloadFromProfile(
 export default function NewTherapistPatientPage() {
   const router = useRouter();
 
-  async function handleCreatePatient(profile: PatientProfile) {
-    const result = await createPatient(createPatientPayloadFromProfile(profile));
+  async function handleCreatePatient(profile: PatientProfile, password: string) {
+    const result = await createPatient(
+      createPatientPayloadFromProfile(profile, password),
+    );
 
     if (!result.success) {
       window.alert(result.errorMessage);

@@ -22,7 +22,6 @@ export {
 // ---------------------------------------------------------------------------
 export {
   normalizePatientCode,
-  generatePatientCode,
   validatePatientCodeFormat,
   isPatientCodeUnique,
 } from "./helpers/patientCode";

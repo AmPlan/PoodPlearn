@@ -18,9 +18,11 @@ export function usePracticeFlow<T>(
 	total: number,
 	{
 		perQuestionFeedback = true,
+		pauseAfterComplete = false,
 		feedbackMessages,
 	}: {
 		perQuestionFeedback?: boolean;
+		pauseAfterComplete?: boolean;
 		feedbackMessages?: Partial<
 			Record<"correct" | "wrong" | "received", string>
 		>;
@@ -121,13 +123,19 @@ export function usePracticeFlow<T>(
 			return false;
 		transitioning.current = true;
 		const next = entriesRef.current.map((entry, i) =>
-			i === current ? { status: "answered" as const, response } : entry,
+			i === current
+				? {
+						status: "answered" as const,
+						response,
+						correct: correct === false ? false : correct,
+					}
+				: entry,
 		);
 		entriesRef.current = next;
 		setEntries(next);
 		const kind =
 			correct === true ? "correct" : correct === false ? "wrong" : "received";
-		if (perQuestionFeedback)
+		if (perQuestionFeedback || pauseAfterComplete)
 			setCue({
 				kind,
 				text:
@@ -142,6 +150,10 @@ export function usePracticeFlow<T>(
 		const count = next.filter((entry) => entry.status === "answered").length;
 		const afterFeedback = () => {
 			clearTimer();
+			if (pauseAfterComplete) {
+				advance();
+				return;
+			}
 			if (count % 5 === 0 && !milestones.current.has(count)) {
 				milestones.current.add(count);
 				const message = chooseEncouragement(
@@ -165,6 +177,7 @@ export function usePracticeFlow<T>(
 			} else advance();
 		};
 		pendingStep.current = afterFeedback;
+		if (pauseAfterComplete) return true;
 		timer.current = setTimeout(
 			afterFeedback,
 			perQuestionFeedback
@@ -175,6 +188,20 @@ export function usePracticeFlow<T>(
 		);
 		return true;
 	}
+	const retry = useCallback(() => {
+		const current = currentRef.current;
+		if (entriesRef.current[current].status !== "answered") return;
+		clearTimer();
+		pendingStep.current = null;
+		transitioning.current = false;
+		setCue(null);
+		const next = entriesRef.current.map((entry, i) =>
+			i === current ? { status: "pending" as const } : entry,
+		);
+		entriesRef.current = next;
+		setEntries(next);
+		move(current);
+	}, [clearTimer]);
 	const answered = entries.filter(
 		(entry) => entry.status === "answered",
 	).length;
@@ -195,6 +222,7 @@ export function usePracticeFlow<T>(
 		goTo,
 		skip,
 		complete,
+		retry,
 		continueNow,
 	};
 }

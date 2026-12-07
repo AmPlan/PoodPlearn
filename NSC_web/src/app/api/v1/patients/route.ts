@@ -26,7 +26,7 @@ type CreatePatientBody = {
 
 
 
-const accountRegex = /^P-\d{6}$/;
+const accountRegex = /^HN\d{6}$/;
 
 const requiredFields = [
   'account',

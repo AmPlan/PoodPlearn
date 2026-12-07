@@ -8,11 +8,9 @@ import {
 	Check,
 	Headphones,
 	LoaderCircle,
-	Mic,
 	Play,
 	RotateCcw,
 	SkipForward,
-	Square,
 	Volume2,
 } from "lucide-react";
 import { getAuthSession } from "@/features/auth/services/authSession";
@@ -37,8 +35,11 @@ import { namingButton, namingSecondary } from "./NamingLibrary";
 import { PracticeFeedback } from "./PracticeFeedback";
 import { QuestionDots } from "./QuestionDots";
 import {
+	RepetitionMicrophone,
+	RepetitionPromptLayout,
+} from "./RepetitionPromptLayout";
+import {
 	practiceAction,
-	practiceMic,
 	practicePage,
 	practiceQuietButton,
 	practiceScene,
@@ -267,6 +268,7 @@ export function SpontaneousRound({
 }) {
 	const flow = usePracticeFlow<SpontaneousResponse>(set.questions.length, {
 		perQuestionFeedback: false,
+		pauseAfterComplete: true,
 	});
 	const [busy, setBusy] = useState(false);
 	const [error, setError] = useState("");
@@ -431,7 +433,11 @@ export function SpontaneousRound({
 						ข้อ {flow.index + 1} จาก {set.questions.length}
 					</p>
 					<QuestionDots
-						statuses={flow.entries.map((item) => item.status)}
+						statuses={flow.entries.map((item) =>
+							item.status === "answered" && item.correct === false
+								? "wrong"
+								: item.status,
+						)}
 						current={flow.index}
 						disabled={busy || Boolean(flow.cue)}
 						onSelect={(index) => {
@@ -474,7 +480,12 @@ export function SpontaneousRound({
 						{flow.entries[flow.index].status === "answered" ? "ถัดไป" : "ข้าม"}
 					</button>
 				</footer>
-				<PracticeFeedback cue={flow.cue} onContinue={flow.continueNow} />
+				<PracticeFeedback
+					cue={flow.cue}
+					onContinue={flow.continueNow}
+					onRetry={flow.retry}
+					allowRetry
+				/>
 			</section>
 		</main>
 	);
@@ -496,7 +507,7 @@ export function SpontaneousQuestionView({
 	const [error, setError] = useState("");
 	const [hintsUsed, setHintsUsed] = useState(0);
 	const media = useNamingMedia(setError);
-	const { stopAudio } = media;
+	const { stopAudio, play: playPrompt, toggleRecording } = media;
 	const sent = useRef<Blob | undefined>(undefined);
 	const started = useRef(0);
 	const heading = useRef<HTMLHeadingElement>(null);
@@ -510,6 +521,13 @@ export function SpontaneousQuestionView({
 	useEffect(() => {
 		if (locked) stopAudio();
 	}, [locked, stopAudio]);
+	useEffect(() => {
+		if (locked || answered || !source) return;
+		void playPrompt(source, () => {
+			void toggleRecording();
+		});
+		return stopAudio;
+	}, [answered, locked, playPrompt, source, stopAudio, toggleRecording]);
 	const send = useCallback(
 		(blob: Blob) =>
 			onSubmit(blob, Math.max(0, Date.now() - started.current), hintsUsed),
@@ -531,17 +549,7 @@ export function SpontaneousQuestionView({
 					? "ส่งเสียงอีกครั้ง"
 					: "แตะเพื่อพูด";
 	return (
-		<div className="flex flex-1 flex-col items-center justify-center gap-5 py-3 sm:gap-6">
-			<div className="w-full max-w-4xl text-center">
-				<p className="mb-4 text-lg font-semibold text-[#638078]">พูดตอบ</p>
-				<h1
-					ref={heading}
-					tabIndex={-1}
-					className="text-balance text-4xl font-semibold leading-snug text-[#31584f] outline-none sm:text-5xl"
-				>
-					{question.text}
-				</h1>
-			</div>
+		<RepetitionPromptLayout prompt={question.text} headingRef={heading}>
 			<div className="flex w-full min-w-0 flex-col items-center justify-center gap-3">
 				{answered ? (
 					<p className="flex min-h-36 items-center gap-3 text-2xl font-semibold text-[#118a82]">
@@ -549,49 +557,28 @@ export function SpontaneousQuestionView({
 						ทำข้อนี้แล้ว
 					</p>
 				) : (
-					<>
-						<button
-							type="button"
-							disabled={locked || media.micState === "requesting"}
-							aria-label={label}
-							aria-pressed={media.micState === "recording"}
-							className={`${practiceMic} ${recording ? "bg-[linear-gradient(150deg,#6fbed1,#286e8d)]" : "bg-[linear-gradient(150deg,#5acdb4,#168a7b_75%)]"}`}
-							onClick={() => {
-								setError("");
-								media.stopAudio();
-								if (media.blob) void send(media.blob);
-								else void media.toggleRecording();
-							}}
-						>
-							{busy || media.micState === "requesting" ? (
-								<LoaderCircle
-									aria-hidden="true"
-									className="h-16 w-16 animate-spin"
-								/>
-							) : media.micState === "recording" ? (
-								<Square
-									aria-hidden="true"
-									className="h-16 w-16"
-									fill="currentColor"
-								/>
-							) : (
-								<Mic
-									aria-hidden="true"
-									className="h-20 w-20"
-									strokeWidth={1.7}
-								/>
-							)}
-						</button>
-						<p role="status" className="text-xl font-semibold text-[#31786e]">
-							{label}
-						</p>
-					</>
+					<RepetitionMicrophone
+						label={label}
+						disabled={locked || media.micState === "requesting"}
+						busy={busy || media.micState === "requesting"}
+						recording={media.micState === "recording"}
+						onClick={() => {
+							setError("");
+							media.stopAudio();
+							if (media.blob) void send(media.blob);
+							else void media.toggleRecording();
+						}}
+					/>
 				)}
 				<button
 					type="button"
 					disabled={locked || recording || !source}
 					className={practiceAction}
-					onClick={() => void media.play(source)}
+					onClick={() =>
+						void playPrompt(source, () => {
+							void toggleRecording();
+						})
+					}
 				>
 					<Volume2 aria-hidden="true" />
 					ฟังโจทย์
@@ -615,6 +602,6 @@ export function SpontaneousQuestionView({
 					</p>
 				)}
 			</div>
-		</div>
+		</RepetitionPromptLayout>
 	);
 }

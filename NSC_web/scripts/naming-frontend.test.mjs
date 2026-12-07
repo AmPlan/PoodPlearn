@@ -84,7 +84,8 @@ function repetitionPromptLayoutStub() {
 	return {
 		repetitionPromptGridClass: "repetition-prompt-grid",
 		RepetitionPromptCard: "section",
-		RepetitionPromptLayout: "div",
+		RepetitionPromptLayout: ({ prompt, children }) =>
+			jsxRuntime.jsx("div", { children: [prompt, children] }),
 		RepetitionMicrophone: "button",
 	};
 }
@@ -406,6 +407,11 @@ test("microphone permission denial is recoverable and recording uses actual MIME
 			MediaRecorder: Recorder,
 			Blob,
 			DOMException,
+			Audio: class {
+				play() {
+					return Promise.resolve();
+				}
+			},
 			setTimeout,
 			clearTimeout,
 		},
@@ -785,6 +791,52 @@ test("skipped dots stay incomplete, revisit works, and no summary before all ans
 	assert.equal(flow.finished, true);
 	assert.equal(flow.answered, 3);
 	assert.equal(flow.remaining, 0);
+});
+
+test("non-assessment answers pause for retry or explicit advance", () => {
+	const h = practiceHarness(2, {
+		perQuestionFeedback: false,
+		pauseAfterComplete: true,
+	});
+	let flow = h.render();
+	assert.equal(flow.complete({ id: 1 }, false), true);
+	flow = h.render();
+	assert.equal(flow.index, 0);
+	assert.equal(flow.cue.kind, "wrong");
+	assert.equal(flow.entries[0].correct, false);
+	assert.equal(h.timerCount(), 0);
+
+	flow.retry();
+	flow = h.render();
+	assert.equal(flow.index, 0);
+	assert.equal(flow.entries[0].status, "pending");
+	assert.equal(flow.cue, null);
+
+	flow.complete({ id: 1 }, true);
+	flow = h.render();
+	assert.equal(flow.cue.kind, "correct");
+	flow.continueNow();
+	flow = h.render();
+	assert.equal(flow.index, 1);
+	assert.equal(flow.entries[0].correct, true);
+	h.unmount();
+});
+
+test("patient account format is HN plus exactly six digits", () => {
+	const login = load(
+		"src/features/auth/services/loginPageService.ts",
+		{ "./authService": { loginWithAccessCode: async () => ({ success: false }) } },
+	);
+	const patientCode = load(
+		"src/features/therapist/services/helpers/patientCode.ts",
+		{ "../api/patientsApi": { fetchPatientsApi: async () => ({ success: true, data: { data: [] } }) } },
+	);
+	assert.equal(login.PATIENT_CODE_PATTERN.test("HN123456"), true);
+	assert.equal(login.PATIENT_CODE_PATTERN.test("HN12345"), false);
+	assert.equal(login.PATIENT_CODE_PATTERN.test("PN123456"), false);
+	assert.equal(patientCode.normalizePatientCode("hn123456"), "HN123456");
+	assert.equal(patientCode.validatePatientCodeFormat("HN123456"), true);
+	assert.equal(patientCode.validatePatientCodeFormat("P-123456"), false);
 });
 
 test("30-question round reminds only 8 and 15, automatically returns, and finishes only when both answered", () => {
@@ -1387,8 +1439,8 @@ test("Repetition UI has no difficulty labels or typed answers and blocks recordi
 				"./NamingLibrary": {},
 				"./PracticeFeedback": {},
 				"./QuestionDots": {},
-				"./PracticeHints": { PracticeHints: () => null },
 				"./RepetitionPromptLayout": repetitionPromptLayoutStub(),
+				"./PracticeHints": { PracticeHints: () => null },
 				"./practiceStyles": load(
 					"src/features/training/components/practiceStyles.ts",
 				),
@@ -1832,6 +1884,7 @@ test("Spontaneous UI renders prompts without bracketed answers and accepts voice
 				"./NamingLibrary": {},
 				"./PracticeFeedback": {},
 				"./QuestionDots": {},
+				"./RepetitionPromptLayout": repetitionPromptLayoutStub(),
 				"./PracticeHints": { PracticeHints: () => null },
 				"./practiceStyles": load(
 					"src/features/training/components/practiceStyles.ts",
@@ -1858,8 +1911,8 @@ test("Spontaneous UI renders prompts without bracketed answers and accepts voice
 		(set) => set.questions,
 	)) {
 		const tree = blank.render(question);
-		assert(textOf(tree).includes(question.text));
-		assert(!/[()]/.test(textOf(tree)));
+	assert(flatten(tree).some((node) => node?.props?.prompt === question.text));
+	assert(!/[()]/.test(question.text));
 		if (
 			question.referenceAnswers[0] &&
 			!question.text.includes(question.referenceAnswers[0])

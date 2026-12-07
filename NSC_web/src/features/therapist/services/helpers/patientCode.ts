@@ -2,27 +2,11 @@ import type { ApiPatientListResponse } from "../../types/therapist.types";
 import { fetchPatientsApi } from "../api/patientsApi";
 
 export function normalizePatientCode(value: string): string {
-  const trimmed = (value ?? "").trim().toUpperCase();
-
-  if (!trimmed) {
-    return "";
-  }
-
-  const digitsOnly = trimmed.replace(/[^A-Z0-9]/g, "");
-
-  if (!digitsOnly) {
-    return "";
-  }
-
-  return digitsOnly.startsWith("P") ? `P-${digitsOnly.slice(1)}` : `P-${digitsOnly}`;
-}
-
-export function generatePatientCode(): string {
-  return `P-${String(Math.floor(100000 + Math.random() * 900000))}`;
+  return (value ?? "").trim().toUpperCase();
 }
 
 export function validatePatientCodeFormat(value: string): boolean {
-  return /^P-\d{6}$/.test(normalizePatientCode(value));
+  return /^HN\d{6}$/.test(normalizePatientCode(value));
 }
 
 export async function isPatientCodeUnique(

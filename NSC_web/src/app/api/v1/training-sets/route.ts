@@ -21,6 +21,10 @@ export async function GET() {
             include: {
                 category: true,
                 difficultyLevel: true,
+                setQuestions: {
+                    orderBy: { orderIndex: "asc" },
+                    select: { questionId: true, orderIndex: true },
+                },
             },
             orderBy: {
                 createdAt: "desc"

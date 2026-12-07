@@ -66,7 +66,8 @@ export function QuestionDots({
 							ข้อทั้งหมด
 						</h2>
 						<p className="mt-2 text-base text-[#638078]">
-							ทำแล้ว {statuses.filter((status) => status === "answered").length}{" "}
+							ทำแล้ว{" "}
+							{statuses.filter((status) => status === "answered" || status === "wrong").length}{" "}
 							/ {statuses.length}
 						</p>
 					</div>
@@ -91,14 +92,14 @@ export function QuestionDots({
 								}}
 								disabled={disabled}
 								aria-current={current === index ? "step" : undefined}
-								aria-label={`ข้อ ${index + 1} ${status === "answered" ? "ทำแล้ว" : status === "skipped" ? "ข้ามไว้ ยังไม่ได้ทำ" : "ยังไม่ได้ทำ"}`}
-								className={`relative flex h-12 w-12 items-center justify-center rounded-full text-lg font-bold outline-none focus-visible:ring-4 focus-visible:ring-teal-200 disabled:opacity-50 sm:h-14 sm:w-14 ${status === "answered" ? "bg-[#118a82] text-white" : status === "skipped" ? "bg-[#fce9eb] text-[#923c46]" : "bg-[#edf3f0] text-[#526a66]"} ${current === index ? "ring-2 ring-[#118a82] ring-offset-4" : ""}`}
+								aria-label={`ข้อ ${index + 1} ${status === "answered" ? "ทำแล้ว ตอบถูก" : status === "wrong" ? "ทำแล้ว ตอบผิด" : status === "skipped" ? "ข้ามไว้" : "ยังไม่ได้ทำ"}`}
+								className={`relative flex h-12 w-12 items-center justify-center rounded-full text-lg font-bold outline-none focus-visible:ring-4 focus-visible:ring-teal-200 disabled:opacity-50 sm:h-14 sm:w-14 ${status === "answered" ? "bg-[#118a82] text-white" : status === "wrong" ? "bg-[#f9dfe4] text-[#923c46]" : "bg-[#e6ece9] text-[#526a66]"} ${current === index ? "ring-2 ring-[#118a82] ring-offset-4" : ""}`}
 							>
 								{index + 1}
-								{status === "answered" && (
+								{(status === "answered" || status === "wrong") && (
 									<Check
 										aria-hidden="true"
-										className="absolute -right-1 -top-1 h-4 w-4 rounded-full bg-white text-[#118a82]"
+										className={`absolute -right-1 -top-1 h-4 w-4 rounded-full bg-white ${status === "wrong" ? "text-[#923c46]" : "text-[#118a82]"}`}
 									/>
 								)}
 							</button>
@@ -106,7 +107,7 @@ export function QuestionDots({
 					))}
 				</ol>
 				<p className="mt-6 text-center text-sm leading-7 text-[#638078]">
-					เขียว ทำแล้ว · ชมพู ข้ามไว้ · เทา ยังไม่ได้ทำ
+					เขียว ตอบถูก · ชมพู ตอบผิด · เทา ข้ามหรือยังไม่ได้ทำ
 					<br />
 					กดเลขข้อเพื่อกลับไปทำ
 				</p>

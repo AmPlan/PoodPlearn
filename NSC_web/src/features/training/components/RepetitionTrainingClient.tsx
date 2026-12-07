@@ -268,6 +268,7 @@ export function RepetitionRound({
 }) {
 	const flow = usePracticeFlow<RepetitionResponse>(set.questions.length, {
 		perQuestionFeedback: false,
+		pauseAfterComplete: true,
 	});
 	const [busy, setBusy] = useState(false);
 	const [error, setError] = useState("");
@@ -434,7 +435,11 @@ export function RepetitionRound({
 						ข้อ {flow.index + 1} จาก {set.questions.length}
 					</p>
 					<QuestionDots
-						statuses={flow.entries.map((item) => item.status)}
+						statuses={flow.entries.map((item) =>
+							item.status === "answered" && item.correct === false
+								? "wrong"
+								: item.status,
+						)}
 						current={flow.index}
 						disabled={busy || Boolean(flow.cue)}
 						onSelect={(index) => {
@@ -480,6 +485,8 @@ export function RepetitionRound({
 				<PracticeFeedback
 					cue={flow.cue}
 					onContinue={flow.continueNow}
+					onRetry={flow.retry}
+					allowRetry
 					large
 				/>
 			</section>
@@ -503,7 +510,7 @@ export function RepetitionQuestionView({
 	const [error, setError] = useState("");
 	const [hintsUsed, setHintsUsed] = useState(0);
 	const media = useNamingMedia(setError);
-	const { stopAudio } = media;
+	const { stopAudio, play: playPrompt, toggleRecording } = media;
 	const sent = useRef<Blob | undefined>(undefined);
 	const started = useRef(0);
 	const heading = useRef<HTMLHeadingElement>(null);
@@ -517,6 +524,13 @@ export function RepetitionQuestionView({
 	useEffect(() => {
 		if (locked) stopAudio();
 	}, [locked, stopAudio]);
+	useEffect(() => {
+		if (locked || answered || !source) return;
+		void playPrompt(source, () => {
+			void toggleRecording();
+		});
+		return stopAudio;
+	}, [answered, locked, playPrompt, source, stopAudio, toggleRecording]);
 	const send = useCallback(
 		(blob: Blob) =>
 			onSubmit(blob, Math.max(0, Date.now() - started.current), hintsUsed),
@@ -573,7 +587,11 @@ export function RepetitionQuestionView({
 					type="button"
 					disabled={locked || recording || !source}
 					className={repetitionAction}
-					onClick={() => void media.play(source)}
+					onClick={() =>
+						void playPrompt(source, () => {
+							void toggleRecording();
+						})
+					}
 				>
 					<Volume2 aria-hidden="true" />
 					ฟังโจทย์อีกครั้ง

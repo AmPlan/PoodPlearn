@@ -3,11 +3,15 @@ import type { PracticeCue } from "../hooks/usePracticeFlow";
 export function PracticeFeedback({
 	cue,
 	onContinue,
+	onRetry,
 	large = false,
+	allowRetry = false,
 }: {
 	cue: PracticeCue | null;
 	onContinue: () => void;
+	onRetry?: () => void;
 	large?: boolean;
+	allowRetry?: boolean;
 }) {
 	if (!cue) return null;
 	return (
@@ -51,13 +55,24 @@ export function PracticeFeedback({
 						</ol>
 					</div>
 				)}
-				<button
-					type="button"
-					onClick={onContinue}
-					className={`mt-6 rounded-2xl bg-white px-8 font-bold text-[#176e66] outline-none focus-visible:ring-4 focus-visible:ring-teal-300 ${large ? "min-h-16 text-2xl" : "min-h-14 text-xl"}`}
-				>
-					{cue.kind === "remaining" ? "ไปทำต่อ" : "ต่อ"}
-				</button>
+				<div className="mt-6 flex flex-wrap justify-center gap-3">
+					{allowRetry && onRetry && cue.kind !== "milestone" && cue.kind !== "remaining" && (
+						<button
+							type="button"
+							onClick={onRetry}
+							className={`rounded-2xl border-2 border-[#b8dcd1] bg-white px-8 font-bold text-[#176e66] outline-none focus-visible:ring-4 focus-visible:ring-teal-300 ${large ? "min-h-16 text-2xl" : "min-h-14 text-xl"}`}
+						>
+							ลองอีกครั้ง
+						</button>
+					)}
+					<button
+						type="button"
+						onClick={onContinue}
+						className={`rounded-2xl bg-white px-8 font-bold text-[#176e66] outline-none focus-visible:ring-4 focus-visible:ring-teal-300 ${large ? "min-h-16 text-2xl" : "min-h-14 text-xl"}`}
+					>
+						{cue.kind === "remaining" ? "ไปทำต่อ" : "ต่อ"}
+					</button>
+				</div>
 			</section>
 		</div>
 	);
