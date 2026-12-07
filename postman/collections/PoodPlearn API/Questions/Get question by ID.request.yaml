@@ -1,0 +1,29 @@
+$kind: http-request
+method: GET
+url: '{{base_url}}/v1/questions?questionId={{question_id}}'
+order: 2000
+queryParams:
+  - key: questionId
+    value: '{{question_id}}'
+scripts:
+  - type: afterResponse
+    language: text/javascript
+    code: |-
+      pm.test('Status code is 200', function () {
+        pm.response.to.have.status(200);
+      });
+      pm.test('Response time is below 2000ms', function () {
+        pm.expect(pm.response.responseTime).to.be.below(2000);
+      });
+      pm.test('Content-Type is application/json', function () {
+        pm.expect(pm.response.headers.get('Content-Type') || '').to.include('application/json');
+      });
+      if ([200].includes(pm.response.code)) {
+        pm.test('Question body has data with questionId and questionType', function () {
+          const body = pm.response.json();
+          pm.expect(body).to.have.property('data').that.is.an('object');
+          pm.expect(body.data).to.have.property('questionId').that.is.a('number');
+          pm.expect(body.data).to.have.property('questionType').that.is.a('string');
+          pm.expect(body.data).to.have.property('questionDetail');
+        });
+      }

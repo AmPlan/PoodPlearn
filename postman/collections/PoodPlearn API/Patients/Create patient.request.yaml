@@ -1,0 +1,56 @@
+$kind: http-request
+description: 'Creates a new patient user (therapist-only).'
+method: POST
+url: '{{base_url}}/v1/patients'
+order: 2000
+headers:
+  Content-Type: 'application/json'
+body:
+  type: json
+  content: |-
+    {
+      "account": "HN000001",
+      "password": "password123",
+      "patientFirstName": "Somchai",
+      "patientLastName": "Jaidee",
+      "gender": "MALE",
+      "dateOfBirth": "1960-05-20",
+      "occupation": "Retired",
+      "province": "Bangkok",
+      "note": "Post-stroke aphasia",
+      "caregiverFirstName": "Somying",
+      "caregiverLastName": "Jaidee",
+      "caregiverRelationship": "Spouse",
+      "caregiverTelephone": "0812345678",
+      "familyStatus": "Married",
+      "householdMembersCount": 3,
+      "childrenCount": "2",
+      "postcode": "10110"
+    }
+scripts:
+  - type: afterResponse
+    language: text/javascript
+    code: |-
+      pm.test('Status code is one of 201, 409', function () {
+        pm.expect(pm.response.code).to.be.oneOf([201, 409]);
+      });
+      pm.test('Response time is below 2000ms', function () {
+        pm.expect(pm.response.responseTime).to.be.below(2000);
+      });
+      pm.test('Content-Type is application/json', function () {
+        pm.expect(pm.response.headers.get('Content-Type') || '').to.include('application/json');
+      });
+      if (pm.response.code === 201) {
+        pm.test('Create patient body has message, user and patient', function () {
+          const body = pm.response.json();
+          pm.expect(body).to.have.property('message').that.is.a('string');
+          pm.expect(body).to.have.property('user').that.is.an('object');
+          pm.expect(body.user).to.have.property('account').that.is.a('string');
+          pm.expect(body.user).to.have.property('role');
+          pm.expect(body).to.have.property('patient').that.is.an('object');
+        });
+      } else {
+        pm.test('Error body has error message', function () {
+          pm.expect(pm.response.json()).to.have.property('error').that.is.a('string');
+        });
+      }

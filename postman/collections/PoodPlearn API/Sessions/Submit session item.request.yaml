@@ -1,0 +1,58 @@
+$kind: http-request
+method: POST
+url: '{{base_url}}/v1/sessions/:id/items'
+order: 4000
+pathVariables:
+  - key: id
+    value: '{{session_id}}'
+    description: 'Numeric ID'
+body:
+  type: formdata
+  content:
+    - key: questionId
+      type: text
+      value: '{{question_id}}'
+    - key: responseTime
+      type: text
+      value: '5.2'
+      description: 'Response time in seconds'
+    - key: voiceFile
+      type: file
+      src: ''
+      description: 'Recorded audio answer (wav/mp3/m4a/...)'
+    - key: answerImageUrl
+      type: text
+      value: 'https://example.com/image.png'
+      description: 'Selected image URL (image comprehension)'
+    - key: answerBoolean
+      type: text
+      value: 'true'
+      description: 'true/false answer (comprehension)'
+    - key: hintsUsed
+      type: text
+      value: '0'
+    - key: answerText
+      type: text
+      value: 'แมว'
+      description: 'Text answer (optional)'
+scripts:
+  - type: afterResponse
+    language: text/javascript
+    code: |-
+      pm.test('Status code is one of 201, 200, 400, 404', function () {
+        pm.expect(pm.response.code).to.be.oneOf([201, 200, 400, 404]);
+      });
+      pm.test('Response time is below 2000ms', function () {
+        pm.expect(pm.response.responseTime).to.be.below(2000);
+      });
+      pm.test('Content-Type is application/json', function () {
+        pm.expect(pm.response.headers.get('Content-Type') || '').to.include('application/json');
+      });
+      if ([200, 201].includes(pm.response.code)) {
+        pm.test('Submit session item body has message and data', function () {
+          const body = pm.response.json();
+          pm.expect(body).to.be.an('object');
+          pm.expect(body).to.have.property('message').that.is.a('string');
+          pm.expect(body).to.have.property('data');
+        });
+      }

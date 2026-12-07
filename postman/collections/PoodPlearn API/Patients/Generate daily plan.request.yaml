@@ -1,0 +1,36 @@
+$kind: http-request
+method: POST
+url: '{{base_url}}/v1/patients/:patientId/daily-plans'
+order: 8000
+headers:
+  Content-Type: 'application/json'
+pathVariables:
+  - key: patientId
+    value: '{{patient_id}}'
+    description: 'Numeric patient ID'
+body:
+  type: json
+  content: |-
+    {
+      "date": "2026-12-05"
+    }
+scripts:
+  - type: afterResponse
+    language: text/javascript
+    code: |-
+      pm.test('Status code is one of 201, 200', function () {
+        pm.expect(pm.response.code).to.be.oneOf([201, 200]);
+      });
+      pm.test('Response time is below 2000ms', function () {
+        pm.expect(pm.response.responseTime).to.be.below(2000);
+      });
+      pm.test('Content-Type is application/json', function () {
+        pm.expect(pm.response.headers.get('Content-Type') || '').to.include('application/json');
+      });
+      if ([200, 201].includes(pm.response.code)) {
+        pm.test('Daily plan body has message and data', function () {
+          const body = pm.response.json();
+          pm.expect(body).to.have.property('message').that.is.a('string');
+          pm.expect(body).to.have.property('data').that.is.an('object');
+        });
+      }

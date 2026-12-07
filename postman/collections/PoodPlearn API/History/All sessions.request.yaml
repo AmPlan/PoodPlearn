@@ -1,0 +1,30 @@
+$kind: http-request
+name: 'All sessions history'
+method: GET
+url: '{{base_url}}/v1/history/all-sessions?patientId={{patient_id}}&limit=10'
+order: 1000
+queryParams:
+  - key: patientId
+    value: '{{patient_id}}'
+  - key: limit
+    value: '10'
+scripts:
+  - type: afterResponse
+    language: text/javascript
+    code: |-
+      pm.test('Status code is 200', function () {
+        pm.response.to.have.status(200);
+      });
+      pm.test('Response time is below 2000ms', function () {
+        pm.expect(pm.response.responseTime).to.be.below(2000);
+      });
+      pm.test('Content-Type is application/json', function () {
+        pm.expect(pm.response.headers.get('Content-Type') || '').to.include('application/json');
+      });
+      if ([200].includes(pm.response.code)) {
+        pm.test('History body has message and data array', function () {
+          const body = pm.response.json();
+          pm.expect(body).to.have.property('message').that.is.a('string');
+          pm.expect(body.data).to.be.an('array');
+        });
+      }

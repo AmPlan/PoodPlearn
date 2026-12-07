@@ -1,0 +1,7 @@
+# Use this workspace to collaborate
+workspace:
+  id: 0e3855f0-6d9a-4fd1-8c8c-1158b71efb77
+
+localResources:
+  specs:
+    - ../NSC_web/public/openapi.json

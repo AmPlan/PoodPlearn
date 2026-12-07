@@ -1,0 +1,32 @@
+$kind: collection
+name: PoodPlearn API
+description: |-
+  PoodPlearn REST API (Next.js, base path /api) plus the Whisper speech-to-text service.
+  Authentication uses a better-auth cookie session (cookie prefix "poodPlearn"). Run Auth / Login first;
+  its post-response script stores the session cookie in the session_cookie variable, which is sent
+  as a Cookie header on every request. Postman's cookie jar also persists the cookie automatically.
+scripts:
+  - type: http:beforeRequest
+    language: text/javascript
+    code: |-
+      const cookie = pm.collectionVariables.get('session_cookie') || pm.environment.get('session_cookie');
+      if (cookie && !pm.request.headers.has('Cookie')) {
+        pm.request.headers.add({ key: 'Cookie', value: cookie });
+      }
+variables:
+  - key: base_url
+    value: 'http://localhost:3000/api'
+  - key: whisper_url
+    value: 'http://127.0.0.1:8000'
+  - key: patient_id
+    value: '1'
+  - key: session_id
+    value: '1'
+  - key: assessment_id
+    value: '1'
+  - key: set_id
+    value: '1'
+  - key: question_id
+    value: '1'
+  - key: session_cookie
+    value: ''

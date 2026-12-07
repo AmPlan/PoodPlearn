@@ -1,0 +1,26 @@
+$kind: http-request
+method: GET
+url: '{{base_url}}/v1/assessments/:id/export'
+order: 6000
+pathVariables:
+  - key: id
+    value: '{{assessment_id}}'
+    description: 'Numeric ID'
+scripts:
+  - type: afterResponse
+    language: text/javascript
+    code: |-
+      pm.test('Status code is one of 200, 400, 404', function () {
+        pm.expect(pm.response.code).to.be.oneOf([200, 400, 404]);
+      });
+      pm.test('Response time is below 2000ms', function () {
+        pm.expect(pm.response.responseTime).to.be.below(2000);
+      });
+      pm.test('Content-Type is text/csv on success, JSON on error', function () {
+        const ct = pm.response.headers.get('Content-Type') || '';
+        if (pm.response.code === 200) {
+          pm.expect(ct).to.include('text/csv');
+        } else {
+          pm.expect(ct).to.include('application/json');
+        }
+      });

@@ -1,0 +1,44 @@
+$kind: http-request
+description: Log in a patient/therapist with account + password. Sets the better-auth session cookie.
+method: POST
+url: "{{base_url}}/v1/auth/login"
+order: 1000
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "account": "{{account}}",
+      "password": "{{password}}"
+    }
+scripts:
+  - type: afterResponse
+    code: |-
+      const cookies = pm.response.headers.filter(h => h.key.toLowerCase() === 'set-cookie').map(h => h.value.split(';')[0]);
+      if (cookies.length) {
+        pm.collectionVariables.set('session_cookie', cookies.join('; '));
+      }
+      pm.test('Login succeeded', function () {
+        pm.response.to.have.status(200);
+      });
+      if (pm.response.code === 200) {
+        const data = pm.response.json();
+        if (data.patientId) pm.collectionVariables.set('patient_id', String(data.patientId));
+      }
+      pm.test('Response time is below 2000ms', function () {
+        pm.expect(pm.response.responseTime).to.be.below(2000);
+      });
+      pm.test('Content-Type is application/json', function () {
+        pm.expect(pm.response.headers.get('Content-Type') || '').to.include('application/json');
+      });
+      pm.test('Login body has userId, account, role', function () {
+        if (pm.response.code !== 200) { return; }
+        const body = pm.response.json();
+        pm.expect(body).to.have.property('userId').that.is.a('string');
+        pm.expect(body).to.have.property('account').that.is.a('string');
+        pm.expect(body).to.have.property('role').that.is.a('string');
+        pm.expect(body).to.have.property('patientId');
+        pm.expect(body).to.have.property('therapistId');
+      });
+    language: text/javascript

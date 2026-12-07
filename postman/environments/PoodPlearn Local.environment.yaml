@@ -1,0 +1,26 @@
+name: PoodPlearn Local
+values:
+  - key: base_url
+    value: 'http://localhost:3000/api'
+    enabled: true
+    type: default
+  - key: whisper_url
+    value: 'http://127.0.0.1:8000'
+    enabled: true
+    type: default
+  - key: account
+    value: 'HN000001'
+    enabled: true
+    type: default
+  - key: password
+    value: ''
+    enabled: true
+    type: secret
+  - key: session_cookie
+    value: ''
+    enabled: true
+    type: secret
+  - key: patient_id
+    value: '1'
+    enabled: true
+    type: default

@@ -1,0 +1,48 @@
+$kind: http-request
+description: 'Fuzzy-match ASR text against the expected answer (Thai tokenization).'
+method: POST
+url: '{{whisper_url}}/grade'
+order: 3000
+headers:
+  Content-Type: 'application/json'
+body:
+  type: json
+  content: |-
+    {
+      "asrText": "แมว",
+      "expectedAnswer": "แมว",
+      "matchThreshold": 0.65
+    }
+auth:
+  type: noauth
+scripts:
+  - type: afterResponse
+    language: text/javascript
+    code: |-
+      pm.test('Status code is 200', function () {
+        pm.response.to.have.status(200);
+      });
+      pm.test('Response time is below 2000ms', function () {
+        pm.expect(pm.response.responseTime).to.be.below(2000);
+      });
+      pm.test('Content-Type is application/json', function () {
+        pm.expect(pm.response.headers.get('Content-Type') || '').to.include('application/json');
+      });
+      if ([200].includes(pm.response.code)) {
+        pm.test('Grade body matches GradeResponse model', function () {
+          const body = pm.response.json();
+          pm.expect(body).to.have.property('isCorrect').that.is.a('boolean');
+          pm.expect(body).to.have.property('correctness').that.is.a('number');
+          pm.expect(body).to.have.property('matchedWords').that.is.an('array');
+          pm.expect(body).to.have.property('missingWords').that.is.an('array');
+          pm.expect(body).to.have.property('tokenizedAsr').that.is.an('array');
+          pm.expect(body).to.have.property('expected').that.is.a('string');
+          pm.expect(body).to.have.property('wordResults').that.is.an('array');
+          body.wordResults.forEach(function (w) {
+            pm.expect(w).to.have.property('expectedWord').that.is.a('string');
+            pm.expect(w).to.have.property('score').that.is.a('number');
+            pm.expect(w).to.have.property('isMatch').that.is.a('boolean');
+            pm.expect(w).to.have.property('matchedToken');
+          });
+        });
+      }
