@@ -2,9 +2,10 @@ import { NextResponse } from 'next/server';
 import { headers } from 'next/headers';
 
 import { auth, handleAuthError } from '@/server/auth';
+import { withApiHandler } from '@/lib/server/api-handler';
 
 // Get current session
-export async function GET() {
+export const GET = withApiHandler(async () => {
   try {
     const session = await auth.api.getSession({
       headers: await headers(),
@@ -18,4 +19,4 @@ export async function GET() {
   } catch (error) {
     return handleAuthError(error, 'Unable to load session');
   }
-}
+});

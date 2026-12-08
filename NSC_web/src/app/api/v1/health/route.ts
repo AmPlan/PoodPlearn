@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
+import { withApiHandler } from "@/lib/server/api-handler";
 
-export async function GET() {
+export const GET = withApiHandler(async () => {
   return NextResponse.json({ status: "ok" });
-}
+});
