@@ -1796,6 +1796,73 @@ test("Spontaneous preserves all 90 supplied questions and separates answers from
 		}
 	});
 });
+test("Spontaneous grading resolves every personal field with stable Thai date formats", async () => {
+	const queries = [];
+	const birthDate = new Date("2000-02-29T00:00:00.000Z");
+	const patient = {
+		patientFirstName: "  มาลี  ",
+		patientLastName: " ใจดี ",
+		province: " เชียงใหม่ ",
+		gender: "FEMALE",
+		occupation: " ครู ",
+		dateOfBirth: birthDate,
+	};
+	const resolver = load(
+		"src/lib/spontaneousCustomConditions.ts",
+		{
+			"@/lib/prisma": {
+				Gender: { MALE: "MALE", FEMALE: "FEMALE", OTHER: "OTHER" },
+				prisma: {
+					patient: {
+						findUnique: async (query) => {
+							queries.push(query);
+							return patient;
+						},
+					},
+				},
+			},
+		},
+	);
+
+	for (const [condition, expected] of [
+		["patientName", "มาลี"],
+		["patientLastName", "ใจดี"],
+		["patientProvince", "เชียงใหม่"],
+		["patientGender", "ผู้หญิง"],
+		["patientOccupation", "ครู"],
+		["patientBirthDay", "29"],
+		["patientBirthMonth", "กุมภาพันธ์"],
+		["patientBirthYearBE", "2543"],
+	]) {
+		assert.equal(await resolver.resolveCustomCondition(condition, 42), expected);
+	}
+
+	patient.gender = "MALE";
+	assert.equal(await resolver.resolveCustomCondition("patientGender", 42), "ผู้ชาย");
+	patient.gender = "OTHER";
+	assert.equal(await resolver.resolveCustomCondition("patientGender", 42), "อื่น ๆ");
+
+	assert.equal(queries.length, 10);
+	assert(queries.every((query) => query.where.patientId === 42));
+});
+test("Spontaneous grading returns null for unavailable data and rejects inherited condition names", async () => {
+	const resolver = load(
+		"src/lib/spontaneousCustomConditions.ts",
+		{
+			"@/lib/prisma": {
+				Gender: { MALE: "MALE", FEMALE: "FEMALE", OTHER: "OTHER" },
+				prisma: {
+					patient: { findUnique: async () => null },
+				},
+			},
+		},
+		{ console: { error() {} } },
+	);
+
+	assert.equal(await resolver.resolveCustomCondition("patientBirthDay", 42), null);
+	assert.equal(await resolver.resolveCustomCondition("patientOccupation", 42), null);
+	assert.equal(await resolver.resolveCustomCondition("toString", 42), null);
+});
 test("Spontaneous API matches clean questions and submits only actual voice, never supplied answer keys", async () => {
 	const requests = [];
 	const api = load(
