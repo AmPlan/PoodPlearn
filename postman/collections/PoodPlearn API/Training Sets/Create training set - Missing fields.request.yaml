@@ -1,0 +1,22 @@
+$kind: http-request
+name: 'Create training set - Missing fields'
+description: Run with a therapist session; confirm training set creation rejects missing required fields.
+method: POST
+url: '{{base_url}}/v1/training-sets'
+order: 2100
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {}
+scripts:
+  - type: afterResponse
+    language: text/javascript
+    code: |-
+      pm.test('Missing training set fields are rejected with status 400', function () {
+        pm.response.to.have.status(400);
+      });
+      pm.test('Response identifies missing required fields', function () {
+        pm.expect(pm.response.json()).to.have.property('error', 'Missing required fields');
+      });

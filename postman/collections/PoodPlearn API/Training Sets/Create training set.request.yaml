@@ -41,5 +41,6 @@ scripts:
           const body = pm.response.json();
           pm.expect(body).to.be.an('object');
           pm.expect(body).to.have.property('setId').that.is.a('number');
+          pm.collectionVariables.set('set_id', String(body.setId));
         });
       }

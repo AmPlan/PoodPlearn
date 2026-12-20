@@ -1,0 +1,16 @@
+$kind: http-request
+name: 'Get patient - Invalid ID'
+description: Confirm a non-numeric patient ID is rejected.
+method: GET
+url: '{{base_url}}/v1/patients/not-a-number'
+order: 2100
+scripts:
+  - type: afterResponse
+    language: text/javascript
+    code: |-
+      pm.test('Invalid patient ID is rejected with status 400', function () {
+        pm.response.to.have.status(400);
+      });
+      pm.test('Response identifies the invalid patient ID', function () {
+        pm.expect(pm.response.json()).to.have.property('error', 'Invalid patientId.');
+      });

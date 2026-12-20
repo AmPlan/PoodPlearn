@@ -1,0 +1,27 @@
+$kind: http-request
+name: 'Grade - Empty expected answer'
+description: Confirm grading rejects an empty expected answer.
+method: POST
+url: '{{whisper_url}}/grade'
+order: 3100
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "asrText": "แมว",
+      "expectedAnswer": "   "
+    }
+auth:
+  type: noauth
+scripts:
+  - type: afterResponse
+    language: text/javascript
+    code: |-
+      pm.test('Empty expected answer is rejected with status 400', function () {
+        pm.response.to.have.status(400);
+      });
+      pm.test('Response explains the required expected answer', function () {
+        pm.expect(pm.response.json()).to.have.property('detail', 'expectedAnswer is required and cannot be empty.');
+      });

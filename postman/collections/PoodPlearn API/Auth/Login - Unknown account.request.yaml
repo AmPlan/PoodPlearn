@@ -1,0 +1,32 @@
+$kind: http-request
+name: 'Login - Unknown account'
+description: Confirm an unknown account is rejected with the same generic error as a wrong password.
+method: POST
+url: '{{base_url}}/v1/auth/login'
+order: 1200
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "account": "__postman_unknown_account__",
+      "password": "__postman_test_password__"
+    }
+scripts:
+  - type: afterResponse
+    language: text/javascript
+    code: |-
+      pm.test('Unknown account is rejected', function () {
+        pm.expect(pm.response.code).to.be.oneOf([400, 401]);
+      });
+      pm.test('Response contains the generic credential error', function () {
+        pm.expect(pm.response.json()).to.have.property('error', 'บัญชีหรือรหัสผ่านไม่ถูกต้อง');
+      });
+      pm.test('Rejected login does not set a session cookie', function () {
+        const cookies = pm.response.headers.filter(h => h.key.toLowerCase() === 'set-cookie');
+        pm.expect(cookies).to.be.empty;
+      });
+      pm.test('Content-Type is application/json', function () {
+        pm.expect(pm.response.headers.get('Content-Type') || '').to.include('application/json');
+      });

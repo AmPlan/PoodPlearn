@@ -1,0 +1,24 @@
+$kind: http-request
+name: 'Create therapist - Invalid email'
+description: Confirm an invalid allow-list email is rejected before database access.
+method: POST
+url: '{{base_url}}/v1/auth/therapists'
+order: 4100
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "allowGoogleEmail": "not-an-email"
+    }
+scripts:
+  - type: afterResponse
+    language: text/javascript
+    code: |-
+      pm.test('Invalid therapist email is rejected with status 400', function () {
+        pm.response.to.have.status(400);
+      });
+      pm.test('Response identifies the invalid email', function () {
+        pm.expect(pm.response.json()).to.have.property('error', 'Invalid allowGoogleEmail.');
+      });

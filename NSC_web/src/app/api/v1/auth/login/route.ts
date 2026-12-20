@@ -13,9 +13,9 @@ type LoginBody = {
 // Log in Patient
 export const POST = withApiHandler(async (req: NextRequest) => {
   try {
-    const body = (await req.json()) as LoginBody;
-    const account = body.account;
-    const password = body.password;
+    const body = (await req.json()) as Partial<LoginBody> | null;
+    const account = typeof body?.account === 'string' ? body.account.trim().toLowerCase() : '';
+    const password = typeof body?.password === 'string' ? body.password : '';
 
     if (!account || !password) {
       return NextResponse.json(
@@ -41,6 +41,7 @@ export const POST = withApiHandler(async (req: NextRequest) => {
       | null;
 
     if (!authResponse.ok || !authData?.user?.id) {
+      console.log(authResponse);
       return NextResponse.json(
         { error: authResponse.status === 429 ? 'มีการเข้าสู่ระบบบ่อยเกินไป กรุณารอสักครู่แล้วลองใหม่' : 'บัญชีหรือรหัสผ่านไม่ถูกต้อง' },
         { status: authResponse.status || 401 }

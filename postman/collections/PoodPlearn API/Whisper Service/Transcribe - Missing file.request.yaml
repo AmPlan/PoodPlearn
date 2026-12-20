@@ -1,0 +1,25 @@
+$kind: http-request
+name: 'Transcribe - Missing file'
+description: Confirm transcription requires an uploaded file.
+method: POST
+url: '{{whisper_url}}/transcribe'
+order: 2100
+body:
+  type: formdata
+  content:
+    - key: prompt
+      type: text
+      value: ''
+auth:
+  type: noauth
+scripts:
+  - type: afterResponse
+    language: text/javascript
+    code: |-
+      pm.test('Missing audio file is rejected with status 422', function () {
+        pm.response.to.have.status(422);
+      });
+      pm.test('Response reports request validation details', function () {
+        const body = pm.response.json();
+        pm.expect(body).to.have.property('detail').that.is.an('array').and.not.empty;
+      });

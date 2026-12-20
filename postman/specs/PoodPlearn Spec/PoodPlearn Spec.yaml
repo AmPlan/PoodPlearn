@@ -1,0 +1,682 @@
+openapi: 3.0.0
+info:
+  title: PoodPlearn Spec
+  version: 1.0.0
+  description: |-
+    PoodPlearn REST API (Next.js, base path /api) plus the Whisper speech-to-text service.
+    Authentication uses a better-auth cookie session (cookie prefix "poodPlearn"). Run Auth / Login first;
+    its post-response script stores the session cookie in the session_cookie variable, which is sent
+    as a Cookie header on every request. Postman's cookie jar also persists the cookie automatically.
+servers:
+  - url: 'http://localhost:3000/api'
+  - url: 'http://127.0.0.1:8000'
+paths:
+  /v1/auth/login:
+    post:
+      summary: Login
+      responses: {}
+      tags:
+        - Auth
+      description: Log in a patient/therapist with account + password. Sets the better-auth session cookie.
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                account:
+                  type: string
+                password:
+                  type: string
+            example:
+              account: '{{account}}'
+              password: '{{password}}'
+  /v1/auth/logout:
+    post:
+      summary: Logout
+      responses: {}
+      tags:
+        - Auth
+      description: Log out and clear the session.
+  /v1/auth/me:
+    get:
+      summary: Get current session
+      responses: {}
+      tags:
+        - Auth
+      description: Get current session.
+  /v1/auth/therapists:
+    post:
+      summary: Create Therapist
+      responses: {}
+      tags:
+        - Auth
+      description: Allow-list a Google email as a therapist (admin).
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                allowGoogleEmail:
+                  type: string
+                  format: email
+            example:
+              allowGoogleEmail: therapist@example.com
+  /v1/health:
+    get:
+      summary: Health check
+      responses: {}
+      tags:
+        - Health
+  /v1/patients:
+    get:
+      summary: List patients
+      parameters:
+        - name: page
+          in: query
+          schema:
+            type: integer
+          example: 1
+        - name: pageSize
+          in: query
+          schema:
+            type: integer
+          example: 20
+        - name: search
+          in: query
+          schema:
+            type: string
+          example: Somchai
+      responses: {}
+      tags:
+        - Patients
+      description: Returns all patients (therapist-only).
+    post:
+      summary: Create patient
+      responses: {}
+      tags:
+        - Patients
+      description: Creates a new patient user (therapist-only).
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                account:
+                  type: string
+                password:
+                  type: string
+                patientFirstName:
+                  type: string
+                patientLastName:
+                  type: string
+                gender:
+                  type: string
+                dateOfBirth:
+                  type: string
+                  format: date
+                occupation:
+                  type: string
+                province:
+                  type: string
+                note:
+                  type: string
+                caregiverFirstName:
+                  type: string
+                caregiverLastName:
+                  type: string
+                caregiverRelationship:
+                  type: string
+                caregiverTelephone:
+                  type: string
+                  format: utc-millisec
+                familyStatus:
+                  type: string
+                householdMembersCount:
+                  type: integer
+                childrenCount:
+                  type: string
+                  format: utc-millisec
+                postcode:
+                  type: string
+                  format: utc-millisec
+            example:
+              account: HN000001
+              password: password123
+              patientFirstName: Somchai
+              patientLastName: Jaidee
+              gender: MALE
+              dateOfBirth: '1960-05-20'
+              occupation: Retired
+              province: Bangkok
+              note: Post-stroke aphasia
+              caregiverFirstName: Somying
+              caregiverLastName: Jaidee
+              caregiverRelationship: Spouse
+              caregiverTelephone: 0812345678
+              familyStatus: Married
+              householdMembersCount: 3
+              childrenCount: '2'
+              postcode: '10110'
+  /v1/patients/home:
+    get:
+      summary: Patient home
+      responses: {}
+      tags:
+        - Patients
+  '/v1/patients/{patientId}':
+    get:
+      summary: Get patient
+      responses: {}
+      tags:
+        - Patients
+    parameters:
+      - name: patientId
+        in: path
+        required: true
+        description: Numeric patient ID
+        schema:
+          type: string
+        example: '{{patient_id}}'
+    patch:
+      summary: Update patient
+      responses: {}
+      tags:
+        - Patients
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                patientFirstName:
+                  type: string
+                occupation:
+                  type: string
+                note:
+                  type: string
+                postcode:
+                  type: string
+                  format: utc-millisec
+            example:
+              patientFirstName: Somchai
+              occupation: Retired teacher
+              note: Updated note
+              postcode: '10110'
+    delete:
+      summary: Delete patient
+      responses: {}
+      tags:
+        - Patients
+  '/v1/patients/{patientId}/daily-plans':
+    get:
+      summary: Get daily plans
+      parameters:
+        - name: date
+          in: query
+          description: Local date YYYY-MM-DD (defaults to today)
+          schema:
+            type: string
+          example: '2026-12-05'
+      responses: {}
+      tags:
+        - Patients
+    parameters:
+      - name: patientId
+        in: path
+        required: true
+        description: Numeric patient ID
+        schema:
+          type: string
+        example: '{{patient_id}}'
+    post:
+      summary: Generate daily plan
+      responses: {}
+      tags:
+        - Patients
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                date:
+                  type: string
+                  format: date
+            example:
+              date: '2026-12-05'
+  '/v1/patients/{patientId}/last-session':
+    get:
+      summary: Get last session
+      responses: {}
+      tags:
+        - Patients
+    parameters:
+      - name: patientId
+        in: path
+        required: true
+        description: Numeric patient ID
+        schema:
+          type: string
+        example: '{{patient_id}}'
+  /v1/assessments:
+    get:
+      summary: List assessments
+      parameters:
+        - name: patientId
+          in: query
+          schema:
+            type: string
+          example: '{{patient_id}}'
+        - name: limit
+          in: query
+          schema:
+            type: integer
+          example: 10
+      responses: {}
+      tags:
+        - Assessments
+    post:
+      summary: Create assessment
+      responses: {}
+      tags:
+        - Assessments
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                patientId:
+                  type: integer
+                setId:
+                  type: integer
+            example:
+              patientId: 1
+              setId: 1
+  /v1/assessments/latest:
+    get:
+      summary: Get latest assessment
+      parameters:
+        - name: patientId
+          in: query
+          schema:
+            type: string
+          example: '{{patient_id}}'
+      responses: {}
+      tags:
+        - Assessments
+  '/v1/assessments/{id}/items':
+    post:
+      summary: Submit assessment item
+      responses: {}
+      tags:
+        - Assessments
+    parameters:
+      - name: id
+        in: path
+        required: true
+        description: Numeric ID
+        schema:
+          type: string
+        example: '{{assessment_id}}'
+  '/v1/assessments/{id}/complete':
+    post:
+      summary: Complete assessment
+      responses: {}
+      tags:
+        - Assessments
+    parameters:
+      - name: id
+        in: path
+        required: true
+        description: Numeric ID
+        schema:
+          type: string
+        example: '{{assessment_id}}'
+  '/v1/assessments/{id}/export':
+    get:
+      summary: Export assessment
+      responses: {}
+      tags:
+        - Assessments
+    parameters:
+      - name: id
+        in: path
+        required: true
+        description: Numeric ID
+        schema:
+          type: string
+        example: '{{assessment_id}}'
+  /v1/questions:
+    get:
+      summary: List questions
+      responses: {}
+      tags:
+        - Questions
+    post:
+      summary: Create question
+      responses: {}
+      tags:
+        - Questions
+      description: 'questionType: NAMING | COMPREHENSION | REPETITION | SPONTANEOUS | COMPREHENSION_IMAGE. Detail fields vary by type.'
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                questionType:
+                  type: string
+                difficultyId:
+                  type: integer
+                correctAnswer:
+                  type: string
+                correctAnswerVoiceUrl:
+                  type: string
+                  format: uri
+                imageUrl:
+                  type: string
+                  format: uri
+                hint1Text:
+                  type: string
+                hint1VoiceUrl:
+                  type: string
+                  format: uri
+                hint2Text:
+                  type: string
+                hint2VoiceUrl:
+                  type: string
+                  format: uri
+            example:
+              questionType: NAMING
+              difficultyId: 1
+              correctAnswer: แมว
+              correctAnswerVoiceUrl: 'https://example.com/audio/cat.mp3'
+              imageUrl: 'https://example.com/img/cat.png'
+              hint1Text: สัตว์เลี้ยงที่ร้องเหมียว
+              hint1VoiceUrl: 'https://example.com/audio/hint1.mp3'
+              hint2Text: ขึ้นต้นด้วย แ
+              hint2VoiceUrl: 'https://example.com/audio/hint2.mp3'
+    patch:
+      summary: Update question
+      parameters:
+        - name: questionId
+          in: query
+          schema:
+            type: string
+          example: '{{question_id}}'
+      responses: {}
+      tags:
+        - Questions
+      description: Partial update of the question and its type-specific details.
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                questionType:
+                  type: string
+                difficultyId:
+                  type: integer
+                hint1Text:
+                  type: string
+            example:
+              questionType: NAMING
+              difficultyId: 2
+              hint1Text: Updated hint
+  /v1/sessions:
+    get:
+      summary: List sessions
+      parameters:
+        - name: patientId
+          in: query
+          schema:
+            type: string
+          example: '{{patient_id}}'
+        - name: limit
+          in: query
+          schema:
+            type: integer
+          example: 10
+      responses: {}
+      tags:
+        - Sessions
+    post:
+      summary: Create session
+      responses: {}
+      tags:
+        - Sessions
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                patientId:
+                  type: integer
+                setId:
+                  type: integer
+                dailyPlanScheduleId:
+                  type: integer
+            example:
+              patientId: 1
+              setId: 1
+              dailyPlanScheduleId: 1
+  '/v1/sessions/{id}':
+    get:
+      summary: Get session
+      responses: {}
+      tags:
+        - Sessions
+    parameters:
+      - name: id
+        in: path
+        required: true
+        description: Numeric ID
+        schema:
+          type: string
+        example: '{{session_id}}'
+  '/v1/sessions/{id}/items':
+    post:
+      summary: Submit session item
+      responses: {}
+      tags:
+        - Sessions
+    parameters:
+      - name: id
+        in: path
+        required: true
+        description: Numeric ID
+        schema:
+          type: string
+        example: '{{session_id}}'
+  '/v1/sessions/{id}/complete':
+    post:
+      summary: Complete session
+      responses: {}
+      tags:
+        - Sessions
+    parameters:
+      - name: id
+        in: path
+        required: true
+        description: Numeric ID
+        schema:
+          type: string
+        example: '{{session_id}}'
+  '/v1/sessions/{id}/export':
+    get:
+      summary: Export session
+      responses: {}
+      tags:
+        - Sessions
+    parameters:
+      - name: id
+        in: path
+        required: true
+        description: Numeric ID
+        schema:
+          type: string
+        example: '{{session_id}}'
+  /v1/training-sets:
+    get:
+      summary: List training sets
+      responses: {}
+      tags:
+        - Training Sets
+      description: GET all active training sets
+    post:
+      summary: Create training set
+      responses: {}
+      tags:
+        - Training Sets
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                categoryId:
+                  type: integer
+                difficultyId:
+                  type: integer
+                title:
+                  type: string
+                isStandardAssessment:
+                  type: boolean
+                questions:
+                  type: array
+                  items:
+                    type: object
+                    properties:
+                      questionId:
+                        type: integer
+                      orderIndex:
+                        type: integer
+            example:
+              categoryId: 1
+              difficultyId: 1
+              title: Naming - Level 1
+              isStandardAssessment: false
+              questions:
+                - questionId: 1
+                  orderIndex: 1
+                - questionId: 2
+                  orderIndex: 2
+  '/v1/training-sets/{id}':
+    get:
+      summary: Get training set
+      responses: {}
+      tags:
+        - Training Sets
+    parameters:
+      - name: id
+        in: path
+        required: true
+        description: Numeric ID
+        schema:
+          type: string
+        example: '{{set_id}}'
+    patch:
+      summary: Update training set
+      responses: {}
+      tags:
+        - Training Sets
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                title:
+                  type: string
+                questions:
+                  type: array
+                  items:
+                    type: object
+                    properties:
+                      questionId:
+                        type: integer
+                      orderIndex:
+                        type: integer
+            example:
+              title: Naming - Level 1 (edited)
+              questions:
+                - questionId: 1
+                  orderIndex: 1
+    delete:
+      summary: Delete training set
+      responses: {}
+      tags:
+        - Training Sets
+      description: Soft delete
+  /v1/history/all-sessions:
+    get:
+      summary: All sessions history
+      parameters:
+        - name: patientId
+          in: query
+          schema:
+            type: string
+          example: '{{patient_id}}'
+        - name: limit
+          in: query
+          schema:
+            type: integer
+          example: 10
+      responses: {}
+      tags:
+        - History
+  /v1/therapist/daily-plan-progress:
+    get:
+      summary: Daily plan progress
+      parameters:
+        - name: patientIds
+          in: query
+          description: Comma-separated patient IDs
+          schema:
+            type: string
+          example: '1,2,3'
+      responses: {}
+      tags:
+        - Therapist
+  /health:
+    get:
+      summary: Whisper health
+      responses: {}
+      tags:
+        - Whisper Service
+  /transcribe:
+    post:
+      summary: Transcribe
+      responses: {}
+      tags:
+        - Whisper Service
+      description: 'Multipart upload. Allowed extensions: wav, mp3, m4a, flac, ogg, aac. Returns { text, duration_seconds }.'
+  /grade:
+    post:
+      summary: Grade
+      responses: {}
+      tags:
+        - Whisper Service
+      description: Fuzzy-match ASR text against the expected answer (Thai tokenization).
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                asrText:
+                  type: string
+                expectedAnswer:
+                  type: string
+                matchThreshold:
+                  type: number
+            example:
+              asrText: แมว
+              expectedAnswer: แมว
+              matchThreshold: 0.65

@@ -1,0 +1,18 @@
+$kind: http-request
+name: 'Get current session - Authenticated'
+description: Confirm a successful login establishes an authenticated session.
+method: GET
+url: '{{base_url}}/v1/auth/me'
+order: 1050
+scripts:
+  - type: afterResponse
+    language: text/javascript
+    code: |-
+      pm.test('Authenticated session returns status 200', function () {
+        pm.response.to.have.status(200);
+      });
+      pm.test('Session response is authenticated', function () {
+        const body = pm.response.json();
+        pm.expect(body).to.have.property('authenticated', true);
+        pm.expect(body).to.have.property('session').that.is.an('object');
+      });

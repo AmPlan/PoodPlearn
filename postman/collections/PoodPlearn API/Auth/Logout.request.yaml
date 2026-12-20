@@ -20,4 +20,5 @@ scripts:
         pm.test('Logout body has ok=true', function () {
           pm.expect(pm.response.json()).to.have.property('ok', true);
         });
+        pm.collectionVariables.set('session_cookie', '');
       }

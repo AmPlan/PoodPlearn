@@ -17,3 +17,4 @@ whisper-service/models/*
 **/pnpm-workspace.yaml
 **/uv.lock
 **/next-env.d.ts
+**/build/*

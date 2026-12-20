@@ -1,0 +1,24 @@
+$kind: http-request
+name: 'Create question - Invalid type'
+description: Run with a therapist session; confirm question creation rejects an unsupported question type.
+method: POST
+url: '{{base_url}}/v1/questions'
+order: 3100
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "questionType": "NOT_A_QUESTION_TYPE"
+    }
+scripts:
+  - type: afterResponse
+    language: text/javascript
+    code: |-
+      pm.test('Unsupported question type is rejected with status 400', function () {
+        pm.response.to.have.status(400);
+      });
+      pm.test('Response identifies the invalid question type', function () {
+        pm.expect(pm.response.json()).to.have.property('error', 'Invalid questionType.');
+      });

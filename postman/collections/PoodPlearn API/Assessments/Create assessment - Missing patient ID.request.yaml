@@ -1,0 +1,24 @@
+$kind: http-request
+name: 'Create assessment - Missing patient ID'
+description: Confirm assessment creation requires a positive patient ID.
+method: POST
+url: '{{base_url}}/v1/assessments'
+order: 2100
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "setId": 1
+    }
+scripts:
+  - type: afterResponse
+    language: text/javascript
+    code: |-
+      pm.test('Missing patient ID is rejected with status 400', function () {
+        pm.response.to.have.status(400);
+      });
+      pm.test('Response identifies the required patient ID', function () {
+        pm.expect(pm.response.json()).to.have.property('error', 'patientId is required and must be a number.');
+      });

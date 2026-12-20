@@ -4,4 +4,7 @@ workspace:
 
 localResources:
   specs:
-    - ../NSC_web/public/openapi.json
+    - ../postman/specs/PoodPlearn Spec/PoodPlearn Spec.yaml
+resourceNameMappings:
+  specs:
+    - ../postman/specs/PoodPlearn Spec/PoodPlearn Spec.yaml: PoodPlearn Spec

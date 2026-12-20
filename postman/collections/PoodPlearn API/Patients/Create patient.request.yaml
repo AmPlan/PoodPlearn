@@ -48,6 +48,8 @@ scripts:
           pm.expect(body.user).to.have.property('account').that.is.a('string');
           pm.expect(body.user).to.have.property('role');
           pm.expect(body).to.have.property('patient').that.is.an('object');
+          pm.expect(body.patient).to.have.property('patientId').that.is.a('number');
+          pm.collectionVariables.set('patient_id', String(body.patient.patientId));
         });
       } else {
         pm.test('Error body has error message', function () {

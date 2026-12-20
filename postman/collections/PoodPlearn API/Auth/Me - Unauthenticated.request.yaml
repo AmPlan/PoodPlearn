@@ -1,0 +1,16 @@
+$kind: http-request
+name: 'Get current session - Unauthenticated'
+description: Confirm logging out clears the session.
+method: GET
+url: '{{base_url}}/v1/auth/me'
+order: 2100
+scripts:
+  - type: afterResponse
+    language: text/javascript
+    code: |-
+      pm.test('Unauthenticated session returns status 401', function () {
+        pm.response.to.have.status(401);
+      });
+      pm.test('Session response is unauthenticated', function () {
+        pm.expect(pm.response.json()).to.have.property('authenticated', false);
+      });

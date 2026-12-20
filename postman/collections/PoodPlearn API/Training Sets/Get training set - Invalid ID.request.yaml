@@ -1,0 +1,16 @@
+$kind: http-request
+name: 'Get training set - Invalid ID'
+description: Confirm a non-numeric training set ID is rejected.
+method: GET
+url: '{{base_url}}/v1/training-sets/not-a-number'
+order: 2100
+scripts:
+  - type: afterResponse
+    language: text/javascript
+    code: |-
+      pm.test('Invalid training set ID is rejected with status 400', function () {
+        pm.response.to.have.status(400);
+      });
+      pm.test('Response identifies the invalid ID', function () {
+        pm.expect(pm.response.json()).to.have.property('error', 'Invalid ID format');
+      });
