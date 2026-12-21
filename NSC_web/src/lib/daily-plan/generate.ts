@@ -1,12 +1,12 @@
-import type { Prisma } from '../prisma';
+import type { Prisma } from "../prisma";
 
-import { addDays } from './date-utils';
+import { addDays } from "./date-utils";
 import {
   type CategoryCandidate,
   type GeneratedDailyPlan,
   REVIEW_PLAN_DAYS,
   REVIEW_PLAN_STATUS,
-} from './recommendation';
+} from "./recommendation";
 
 type GenerateParams = {
   patientId: number;
@@ -22,7 +22,7 @@ type GenerateParams = {
  */
 export async function regenerateReviewSchedule(
   tx: Prisma.TransactionClient,
-  { patientId, targetDate, categoryCandidates, recommendedDifficultyId }: GenerateParams
+  { patientId, targetDate, categoryCandidates, recommendedDifficultyId }: GenerateParams,
 ): Promise<GeneratedDailyPlan[]> {
   const reviewWindowEnd = addDays(targetDate, REVIEW_PLAN_DAYS);
 
@@ -30,7 +30,7 @@ export async function regenerateReviewSchedule(
     where: {
       trainingPlan: { patientId },
       scheduledDate: { gte: targetDate, lt: reviewWindowEnd },
-      status: { in: ['PENDING', REVIEW_PLAN_STATUS] },
+      status: { in: ["PENDING", REVIEW_PLAN_STATUS] },
     },
     select: { dailyPlanScheduleId: true, trainingPlanId: true },
   });
@@ -54,9 +54,9 @@ export async function regenerateReviewSchedule(
     const secondaryCategory =
       categoryCandidates[categoryCandidates.length - 1 - pairIndex] ?? mainCategory;
 
-    const slots: Array<{ planRole: 'MAIN' | 'SECONDARY'; category: CategoryCandidate }> = [
-      { planRole: 'MAIN', category: mainCategory },
-      { planRole: 'SECONDARY', category: secondaryCategory },
+    const slots: Array<{ planRole: "MAIN" | "SECONDARY"; category: CategoryCandidate }> = [
+      { planRole: "MAIN", category: mainCategory },
+      { planRole: "SECONDARY", category: secondaryCategory },
     ];
 
     for (const slot of slots) {
@@ -65,13 +65,14 @@ export async function regenerateReviewSchedule(
           categoryId: slot.category.categoryId,
           difficultyId: recommendedDifficultyId,
           deletedAt: null,
+          isStandardAssessment: false,
         },
         include: { category: true, difficultyLevel: true },
-        orderBy: { setId: 'asc' },
+        orderBy: { setId: "asc" },
       });
 
       if (!trainingSet) {
-        throw new Error('Unable to find a training set for the selected category and difficulty.');
+        throw new Error("Unable to find a training set for the selected category and difficulty.");
       }
 
       const trainingPlan = await tx.trainingPlan.create({

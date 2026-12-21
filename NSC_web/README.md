@@ -9,8 +9,7 @@ patient management and progress reports, and a REST API backed by PostgreSQL.
 - Node.js and npm
 - PostgreSQL
 - The separate ASR service for audio transcription and grading features
-
-Google OAuth credentials are needed only if Google sign-in is enabled.
+- Google OAuth credentials
 
 ## Local development
 
@@ -30,8 +29,8 @@ Configure `.env` before starting the application:
 | `BETTER_AUTH_SECRET` | Secret used by Better Auth to sign sessions |
 | `BETTER_AUTH_URL` | Base URL of this app, for example `http://localhost:3000` |
 | `ASR_SERVICE_URL` | Base URL of the ASR service; needed for speech features |
-| `GOOGLE_CLIENT_ID` | Google OAuth client ID; needed for Google sign-in |
-| `GOOGLE_CLIENT_SECRET` | Google OAuth client secret; needed for Google sign-in |
+| `GOOGLE_CLIENT_ID` | Google OAuth client ID |
+| `GOOGLE_CLIENT_SECRET` | Google OAuth client secret |
 
 Better Auth reads `BETTER_AUTH_SECRET`. If you copied the current template,
 rename its `AUTH_SECRET` entry to `BETTER_AUTH_SECRET` in `.env`. Keep this
@@ -52,8 +51,25 @@ database, then start Next.js:
 ```bash
 npx prisma generate
 npx prisma migrate dev
+npm run db:seed
 npm run dev
 ```
+
+The seed command creates the 30-question standard assessment and 36 training
+sets based on `แบบฝึกหัด2.xlsx`, with three variants for each category and
+difficulty represented in the workbook. Customize their questions, answers,
+and media paths in `prisma/seed/sets/` before running the command. Shared
+question types and content builders are in `prisma/seed/types.ts` and
+`prisma/seed/builders.ts`; `prisma/seed/index.ts` combines the sets. The content
+is a draft for development and is not clinically validated. Re-running the
+command updates the named seed sets while preserving questions already
+referenced by assessment or training results. It does not create user accounts
+or patient records. The workbook has no towel image, so that naming item has an
+empty image URL for you to replace when you add its media file.
+Keep each regular training set title stable so reruns update the same set;
+changing a title creates a new set. Empty audio URLs leave the prompt text-only.
+Put custom media under `public/` and use its URL path, such as
+`/training_images/example.png`.
 
 Open [http://localhost:3000](http://localhost:3000). To run a production build,
 use `npm run build`; it generates the Prisma client before building Next.js.
@@ -68,8 +84,8 @@ use `npm run build`; it generates the Prisma client before building Next.js.
 | `npm run lint` | Run Oxlint |
 | `npm run fmt` | Format files with Oxfmt |
 | `npm run test` | Run tests |
+| `npm run db:seed` | Seed assessment categories, assessment, and training sets |
 | `npm run auth:create-admin -- --email admin@example.com --password "<password>"` | Create the initial admin user |
-
 
 The command starts the local Next.js development server when one is not already
 running. The main sign-in, patient assessment/training, and therapist patient

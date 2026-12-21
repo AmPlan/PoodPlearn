@@ -1,22 +1,17 @@
-import { NextResponse } from 'next/server';
+import { NextResponse } from "next/server";
 import {
   calculateAssessmentCategoryScore,
   getAssessmentCategoryKey,
   resolveAssessmentCategories,
-} from '@/lib/assessmentCategories';
-import { prisma } from '@/lib/prisma';
-import { withAuth } from '@/server/auth';
-import { checkPatientPermission } from '@/server/utils/patientUtils';
-import { z } from 'zod';
+} from "@/lib/assessmentCategories";
+import { prisma } from "@/lib/prisma";
+import { withAuth } from "@/server/auth";
+import { checkPatientPermission } from "@/server/utils/patientUtils";
+import { z } from "zod";
 
 const createAssessmentBodySchema = z.object({
-  patientId: z.number({ error: 'patientId is required and must be a number.' })
-    .int()
-    .positive(),
-  setId: z.number({ error: 'setId must be a number when provided.' })
-    .int()
-    .positive()
-    .optional(),
+  patientId: z.number({ error: "patientId is required and must be a number." }).int().positive(),
+  setId: z.number({ error: "setId must be a number when provided." }).int().positive().optional(),
 });
 
 const getQuerySchema = z.object({
@@ -26,14 +21,12 @@ const getQuerySchema = z.object({
 
 export const GET = withAuth(["PATIENT", "THERAPIST"], async (req, session) => {
   try {
-    const parsed = getQuerySchema.safeParse(
-      Object.fromEntries(new URL(req.url).searchParams)
-    );
+    const parsed = getQuerySchema.safeParse(Object.fromEntries(new URL(req.url).searchParams));
 
     if (!parsed.success) {
       return NextResponse.json(
-        { error: parsed.error.issues[0]?.message ?? 'Invalid query parameters.' },
-        { status: 400 }
+        { error: parsed.error.issues[0]?.message ?? "Invalid query parameters." },
+        { status: 400 },
       );
     }
 
@@ -45,10 +38,7 @@ export const GET = withAuth(["PATIENT", "THERAPIST"], async (req, session) => {
         return permissionError;
       }
     } else if (!["THERAPIST", "ADMIN"].includes(session.user.role ?? "")) {
-      return NextResponse.json(
-        { error: 'patientId is required.' },
-        { status: 400 }
-      );
+      return NextResponse.json({ error: "patientId is required." }, { status: 400 });
     }
 
     const assessments = await prisma.assessmentResult.findMany({
@@ -72,20 +62,17 @@ export const GET = withAuth(["PATIENT", "THERAPIST"], async (req, session) => {
           },
         },
       },
-      orderBy: { endedAt: 'desc' },
+      orderBy: { endedAt: "desc" },
       take: limit,
     });
 
     return NextResponse.json(
-      { message: 'Assessments fetched successfully.', data: assessments },
-      { status: 200 }
+      { message: "Assessments fetched successfully.", data: assessments },
+      { status: 200 },
     );
   } catch (error) {
-    console.error('Failed to fetch assessments:', error);
-    return NextResponse.json(
-      { error: 'Unable to fetch assessments.' },
-      { status: 500 }
-    );
+    console.error("Failed to fetch assessments:", error);
+    return NextResponse.json({ error: "Unable to fetch assessments." }, { status: 500 });
   }
 });
 
@@ -94,8 +81,8 @@ export const POST = withAuth(["PATIENT", "THERAPIST"], async (req, session) => {
     const parsedBody = createAssessmentBodySchema.safeParse(await req.json());
     if (!parsedBody.success) {
       return NextResponse.json(
-        { error: parsedBody.error.issues[0]?.message ?? 'Invalid request body.' },
-        { status: 400 }
+        { error: parsedBody.error.issues[0]?.message ?? "Invalid request body." },
+        { status: 400 },
       );
     }
 
@@ -108,11 +95,24 @@ export const POST = withAuth(["PATIENT", "THERAPIST"], async (req, session) => {
 
     const result = await prisma.$transaction(async (tx) => {
       const categories = await resolveAssessmentCategories(tx);
+      const standardAssessmentSet =
+        setId === undefined
+          ? await tx.trainingSet.findFirst({
+              where: { isStandardAssessment: true, deletedAt: null },
+              orderBy: { setId: "asc" },
+              select: { setId: true },
+            })
+          : null;
+      const assessmentSetId = setId ?? standardAssessmentSet?.setId;
+
+      if (assessmentSetId === undefined) {
+        throw new Error("No standard assessment training set is configured.");
+      }
 
       const assessment = await tx.assessmentResult.create({
         data: {
           patientId,
-          ...(setId !== undefined ? { setId } : {}),
+          setId: assessmentSetId,
         },
       });
 
@@ -137,22 +137,20 @@ export const POST = withAuth(["PATIENT", "THERAPIST"], async (req, session) => {
         },
       });
       if (!trainingSet) {
-        throw new Error('Assessment training set not found.');
+        throw new Error("Assessment training set not found.");
       }
 
       const questionsByCategory = new Map(
         categories.map((category) => [
           category.key,
           [] as Array<{ difficultyLevel: number; isCorrect: boolean }>,
-        ])
+        ]),
       );
       for (const { question } of trainingSet.setQuestions) {
         const categoryKey = getAssessmentCategoryKey(question.questionType);
-        const categoryQuestions = categoryKey
-          ? questionsByCategory.get(categoryKey)
-          : undefined;
+        const categoryQuestions = categoryKey ? questionsByCategory.get(categoryKey) : undefined;
         if (!categoryQuestions) {
-          throw new Error('Unsupported assessment question type.');
+          throw new Error("Unsupported assessment question type.");
         }
 
         categoryQuestions.push({
@@ -168,9 +166,8 @@ export const POST = withAuth(["PATIENT", "THERAPIST"], async (req, session) => {
           assessmentResultId: assessment.assessmentResultId,
           categoryId: category.categoryId,
           totalScore: 0,
-          maxScore: calculateAssessmentCategoryScore(
-            questionsByCategory.get(category.key) ?? []
-          ).maxScore,
+          maxScore: calculateAssessmentCategoryScore(questionsByCategory.get(category.key) ?? [])
+            .maxScore,
           recommendedDifficultyId: null,
         })),
       });
@@ -178,7 +175,7 @@ export const POST = withAuth(["PATIENT", "THERAPIST"], async (req, session) => {
       const categoryResults = await tx.assessmentCategoryResult.findMany({
         where: { assessmentResultId: assessment.assessmentResultId },
         include: { category: true },
-        orderBy: { assessmentCategoryResultId: 'asc' },
+        orderBy: { assessmentCategoryResultId: "asc" },
       });
 
       return { assessment, categoryResults };
@@ -186,16 +183,13 @@ export const POST = withAuth(["PATIENT", "THERAPIST"], async (req, session) => {
 
     return NextResponse.json(
       {
-        message: 'Assessment started successfully.',
+        message: "Assessment started successfully.",
         data: result,
       },
-      { status: 201 }
+      { status: 201 },
     );
   } catch (error) {
-    console.error('Failed to create assessment:', error);
-    return NextResponse.json(
-      { error: 'Unable to create assessment.' },
-      { status: 500 }
-    );
+    console.error("Failed to create assessment:", error);
+    return NextResponse.json({ error: "Unable to create assessment." }, { status: 500 });
   }
-})
+});

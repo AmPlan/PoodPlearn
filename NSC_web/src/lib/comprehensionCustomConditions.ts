@@ -1,7 +1,7 @@
 import { prisma, Enums } from '@/lib/prisma';
 
 // Initialize Prisma Client
-export type CustomCondition = "isMale" | "isFromLampang";
+export type CustomCondition = "isMale" | "isFemale" | "isFromBangkok" | "isFromLampang";
 
 // Update the type to accept patientId and allow null returns if a patient isn't found
 type ResolverFunction = (patientId: number) => Promise<boolean | null>;
@@ -16,6 +16,26 @@ const conditionResolvers: Record<CustomCondition, ResolverFunction> = {
         return patient ? (patient.gender ? (patient.gender === Enums.Gender.MALE) : null) : null;
     },
 
+    isFemale: async (patientId: number) => {
+        const patient = await prisma.patient.findUnique({
+            where: { patientId },
+            select: { gender: true },
+        });
+        return patient ? (patient.gender ? (patient.gender === Enums.Gender.FEMALE) : null) : null;
+    },
+
+    isFromBangkok: async (patientId: number) => {
+        const patient = await prisma.patient.findUnique({
+            where: { patientId },
+            select: { province: true },
+        });
+        return patient
+            ? patient.province
+                ? ["กรุงเทพ", "กรุงเทพมหานคร"].includes(patient.province)
+                : null
+            : null;
+    },
+
     isFromLampang: async (patientId: number) => {
         const patient = await prisma.patient.findUnique({
             where: { patientId },
@@ -23,11 +43,10 @@ const conditionResolvers: Record<CustomCondition, ResolverFunction> = {
         });
         return patient ? (patient.province ? (patient.province === "ลำปาง") : null) : null;
     },
-
 };
 
 /**
- * Resolves a custom condition string into the expected correct answer 
+ * Resolves a custom condition string into the expected correct answer
  * by querying the database for a specific patient.
  * Returns null if the condition is not supported or patient is not found.
  */

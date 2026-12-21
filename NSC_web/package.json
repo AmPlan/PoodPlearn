@@ -8,6 +8,7 @@
     "build": "prisma generate && next build",
     "start": "next start",
     "test": "playwright test",
+    "db:seed": "prisma db seed",
     "auth:generate": "@better-auth/cli generate",
     "auth:create-admin": "auth create-admin --config src/lib/auth.ts",
     "lint": "oxlint",
@@ -37,6 +38,7 @@
     "oxlint": "^1.82.0",
     "prisma": "^7.10.0",
     "tailwindcss": "^4",
+    "tsx": "^4.23.16",
     "typescript": "^5"
   },
   "overrides": {

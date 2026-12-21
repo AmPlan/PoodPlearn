@@ -57,17 +57,17 @@ WITH item_scores AS (
     ON difficulty.difficulty_id = training_set.difficulty_id
   JOIN "Categories" AS category
     ON (
-      UPPER(question.question_type::TEXT) = 'NAMING'
+      UPPER(question."questionType"::TEXT) = 'NAMING'
       AND REGEXP_REPLACE(LOWER(category.category_name), '[^a-z0-9]', '', 'g') = 'naming'
     ) OR (
-      UPPER(question.question_type::TEXT) IN ('COMPREHENSION', 'COMPREHENSION_IMAGE')
+      UPPER(question."questionType"::TEXT) IN ('COMPREHENSION', 'COMPREHENSION_IMAGE')
       AND REGEXP_REPLACE(LOWER(category.category_name), '[^a-z0-9]', '', 'g')
         IN ('comprehension', 'imagecomprehension', 'comprehensionimage')
     ) OR (
-      UPPER(question.question_type::TEXT) = 'REPETITION'
+      UPPER(question."questionType"::TEXT) = 'REPETITION'
       AND REGEXP_REPLACE(LOWER(category.category_name), '[^a-z0-9]', '', 'g') = 'repetition'
     ) OR (
-      UPPER(question.question_type::TEXT) = 'SPONTANEOUS'
+      UPPER(question."questionType"::TEXT) = 'SPONTANEOUS'
       AND REGEXP_REPLACE(LOWER(category.category_name), '[^a-z0-9]', '', 'g') = 'spontaneous'
     )
   GROUP BY item.assessment_result_id, category.category_id
