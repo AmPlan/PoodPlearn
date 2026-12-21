@@ -1,6 +1,35 @@
 import { expect, test } from "@playwright/test";
 
 test.describe("sign-in and patient access", () => {
+  test("starts therapist Google sign-in through Better Auth", async ({ page }) => {
+    const googleAuthorizationUrl =
+      "https://accounts.google.com/o/oauth2/v2/auth?client_id=test";
+
+    await page.route("**/api/auth/sign-in/social", async (route) => {
+      await route.fulfill({
+        contentType: "application/json",
+        body: JSON.stringify({ url: googleAuthorizationUrl, redirect: false }),
+      });
+    });
+    await page.route("https://accounts.google.com/**", async (route) => {
+      await route.fulfill({ contentType: "text/html", body: "Google OAuth mock" });
+    });
+
+    await page.goto("/");
+    const signInRequest = page.waitForRequest((request) =>
+      request.url().endsWith("/api/auth/sign-in/social"),
+    );
+    await page.getByRole("button", { name: "เข้าสู่ระบบด้วย Google" }).click();
+
+    const request = await signInRequest;
+    expect(request.postDataJSON()).toEqual({
+      provider: "google",
+      callbackURL: "/therapist/dashboard",
+      disableRedirect: true,
+    });
+    await expect(page).toHaveURL(/accounts\.google\.com\/o\/oauth2\/v2\/auth/);
+  });
+
   test("shows a validation message when sign-in fields are empty", async ({ page }) => {
     await page.goto("/");
     await page.getByRole("button", { name: "เข้าสู่ระบบ", exact: true }).click();

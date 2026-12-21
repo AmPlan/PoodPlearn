@@ -85,7 +85,8 @@ use `npm run build`; it generates the Prisma client before building Next.js.
 | `npm run fmt` | Format files with Oxfmt |
 | `npm run test` | Run tests |
 | `npm run db:seed` | Seed assessment categories, assessment, and training sets |
-| `npm run auth:create-admin -- --email admin@example.com --password "<password>"` | Create the initial admin user |
+| `npm run auth:create-admin -- --email admin@example.com --password "<password>"` | Create an administrator |
+| `npm run auth:allow-therapist -- --email therapist@example.com` | Allow a therapist to sign in with Google |
 
 The command starts the local Next.js development server when one is not already
 running. The main sign-in, patient assessment/training, and therapist patient
@@ -104,8 +105,17 @@ HttpOnly, Secure, and SameSite=Lax attributes. Better Auth rate limits its
 email sign-in endpoint, including the app's compatibility login endpoint.
 
 Google sign-in is allowed only for addresses present and enabled in the
-`AllowedGoogleEmail` database table. An administrator can allow a therapist's
-Google account with an authenticated admin session:
+`AllowedGoogleEmail` database table. Allow a therapist with:
+
+```sh
+npm run auth:allow-therapist -- --email therapist@example.com
+```
+
+This only adds the email to the allowlist; it does not create a user or
+password. The user and therapist profile are created on their first Google
+sign-in. Allowlisted addresses cannot sign up or sign in with a password.
+An administrator can also allow a therapist's Google account with an
+authenticated admin session:
 
 ```http
 POST /api/v1/auth/google
@@ -116,7 +126,7 @@ Content-Type: application/json
 
 The endpoint adds the address to the allowlist; it does not create a user.
 When the allowed person signs up with Google, the app creates the user and
-linked therapist record. Email/password signup does not create a therapist.
+linked therapist record.
 
 ## Database backup
 

@@ -1,0 +1,340 @@
+[
+  {
+    "title": "Comprehension - Medium",
+    "categoryName": "Comprehension",
+    "difficultyLevel": 2,
+    "questions": [
+      {
+        "questionType": "COMPREHENSION",
+        "difficultyLevel": 2,
+        "comprehension": {
+          "customCondition": null,
+          "correctAnswer": null,
+          "questionText": "คุณชื่อ (สมหญิง) ใช่หรือไม่",
+          "questionVoiceUrl": "",
+          "//TODO": "//TODO: questionVoiceUrl - matching question recording is absent from public"
+        }
+      },
+      {
+        "questionType": "COMPREHENSION",
+        "difficultyLevel": 2,
+        "comprehension": {
+          "customCondition": "isMale",
+          "correctAnswer": null,
+          "questionText": "คุณเป็น ผู้ชาย ใช่หรือไม่",
+          "questionVoiceUrl": "/training_sounds/comprehension/normal/set1/comprehension-normal-1-002.wav"
+        }
+      },
+      {
+        "questionType": "COMPREHENSION",
+        "difficultyLevel": 2,
+        "comprehension": {
+          "customCondition": null,
+          "correctAnswer": null,
+          "questionText": "คุณเป็น หมอ ใช่หรือไม่",
+          "questionVoiceUrl": "",
+          "//TODO": "//TODO: questionVoiceUrl - matching question recording is absent from public"
+        }
+      },
+      {
+        "questionType": "COMPREHENSION",
+        "difficultyLevel": 2,
+        "comprehension": {
+          "customCondition": "isFromBangkok",
+          "correctAnswer": null,
+          "questionText": "บ้านของคุณอยู่ที่ กรุงเทพ ใช่หรือไม่",
+          "questionVoiceUrl": "",
+          "//TODO": "//TODO: questionVoiceUrl - matching question recording is absent from public"
+        }
+      },
+      {
+        "questionType": "COMPREHENSION",
+        "difficultyLevel": 2,
+        "comprehension": {
+          "customCondition": "isFromLampang",
+          "correctAnswer": null,
+          "questionText": "บ้านของคุณอยู่ที่ ลำปาง ใช่หรือไม่",
+          "questionVoiceUrl": "/training_sounds/comprehension/normal/set1/comprehension-normal-1-005.wav"
+        }
+      },
+      {
+        "questionType": "COMPREHENSION",
+        "difficultyLevel": 2,
+        "comprehension": {
+          "customCondition": null,
+          "correctAnswer": null,
+          "questionText": "ตอนนี้คุณกำลังลืมตา ใช่หรือไม่",
+          "questionVoiceUrl": "/training_sounds/comprehension-medium-1-6.wav"
+        }
+      },
+      {
+        "questionType": "COMPREHENSION",
+        "difficultyLevel": 2,
+        "comprehension": {
+          "customCondition": null,
+          "correctAnswer": true,
+          "questionText": "คุณกินข้าว เมื่อหิว ใช่หรือไม่",
+          "questionVoiceUrl": "/training_sounds/comprehension-medium-1-7.wav"
+        }
+      },
+      {
+        "questionType": "COMPREHENSION",
+        "difficultyLevel": 2,
+        "comprehension": {
+          "customCondition": null,
+          "correctAnswer": true,
+          "questionText": "สุนัขมี 4 ขา ใช่หรือไม่",
+          "questionVoiceUrl": "/training_sounds/comprehension-medium-1-8.wav"
+        }
+      },
+      {
+        "questionType": "COMPREHENSION",
+        "difficultyLevel": 2,
+        "comprehension": {
+          "customCondition": null,
+          "correctAnswer": true,
+          "questionText": "ไฟมีความร้อน ใช่หรือไม่",
+          "questionVoiceUrl": "/training_sounds/comprehension-medium-1-9.wav"
+        }
+      },
+      {
+        "questionType": "COMPREHENSION",
+        "difficultyLevel": 2,
+        "comprehension": {
+          "customCondition": null,
+          "correctAnswer": false,
+          "questionText": "แมวมีปีก ใช่หรือไม่",
+          "questionVoiceUrl": "/training_sounds/comprehension-medium-1-10.wav"
+        }
+      }
+    ],
+    "isStandardAssessment": false
+  },
+  {
+    "title": "Comprehension - Medium - Set 2",
+    "categoryName": "Comprehension",
+    "difficultyLevel": 2,
+    "questions": [
+      {
+        "questionType": "COMPREHENSION",
+        "difficultyLevel": 2,
+        "comprehension": {
+          "customCondition": null,
+          "correctAnswer": null,
+          "questionText": "คุณชื่อ (สมชาย) ใช่หรือไม่",
+          "questionVoiceUrl": "",
+          "//TODO": "//TODO: questionVoiceUrl - matching question recording is absent from public"
+        }
+      },
+      {
+        "questionType": "COMPREHENSION",
+        "difficultyLevel": 2,
+        "comprehension": {
+          "customCondition": "isFemale",
+          "correctAnswer": null,
+          "questionText": "คุณเป็น ผู้หญิง ใช่หรือไม่",
+          "questionVoiceUrl": "",
+          "//TODO": "//TODO: questionVoiceUrl - matching question recording is absent from public"
+        }
+      },
+      {
+        "questionType": "COMPREHENSION",
+        "difficultyLevel": 2,
+        "comprehension": {
+          "customCondition": null,
+          "correctAnswer": null,
+          "questionText": "คุณเป็น ตำรวจ ใช่หรือไม่",
+          "questionVoiceUrl": "",
+          "//TODO": "//TODO: questionVoiceUrl - matching question recording is absent from public"
+        }
+      },
+      {
+        "questionType": "COMPREHENSION",
+        "difficultyLevel": 2,
+        "comprehension": {
+          "customCondition": "isFromBangkok",
+          "correctAnswer": null,
+          "questionText": "บ้านของคุณอยู่ที่ กรุงเทพ ใช่หรือไม่",
+          "questionVoiceUrl": "",
+          "//TODO": "//TODO: questionVoiceUrl - matching question recording is absent from public"
+        }
+      },
+      {
+        "questionType": "COMPREHENSION",
+        "difficultyLevel": 2,
+        "comprehension": {
+          "customCondition": "isFromLampang",
+          "correctAnswer": null,
+          "questionText": "บ้านของคุณอยู่ที่ ลำปาง ใช่หรือไม่",
+          "questionVoiceUrl": "",
+          "//TODO": "//TODO: questionVoiceUrl - matching question recording is absent from public"
+        }
+      },
+      {
+        "questionType": "COMPREHENSION",
+        "difficultyLevel": 2,
+        "comprehension": {
+          "customCondition": null,
+          "correctAnswer": null,
+          "questionText": "ตอนนี้คุณกำลังหลับตา ใช่หรือไม่",
+          "questionVoiceUrl": "/training_sounds/comprehension-medium-2-6.wav"
+        }
+      },
+      {
+        "questionType": "COMPREHENSION",
+        "difficultyLevel": 2,
+        "comprehension": {
+          "customCondition": null,
+          "correctAnswer": true,
+          "questionText": "คุณนอนหลับ เมื่อง่วงนอน ใช่หรือไม่",
+          "questionVoiceUrl": "/training_sounds/comprehension-medium-2-7.wav"
+        }
+      },
+      {
+        "questionType": "COMPREHENSION",
+        "difficultyLevel": 2,
+        "comprehension": {
+          "customCondition": null,
+          "correctAnswer": true,
+          "questionText": "กล้วยสุกมีสีเหลือง ใช่หรือไม่",
+          "questionVoiceUrl": "/training_sounds/comprehension-medium-2-8.wav"
+        }
+      },
+      {
+        "questionType": "COMPREHENSION",
+        "difficultyLevel": 2,
+        "comprehension": {
+          "customCondition": null,
+          "correctAnswer": false,
+          "questionText": "มะนาวมีรสหวาน ใช่หรือไม่",
+          "questionVoiceUrl": "/training_sounds/comprehension-medium-2-9.wav"
+        }
+      },
+      {
+        "questionType": "COMPREHENSION",
+        "difficultyLevel": 2,
+        "comprehension": {
+          "customCondition": null,
+          "correctAnswer": true,
+          "questionText": "สุนัขหมายถึงหมา ใช่หรือไม่",
+          "questionVoiceUrl": "/training_sounds/comprehension-medium-2-10.wav"
+        }
+      }
+    ],
+    "isStandardAssessment": false
+  },
+  {
+    "title": "Comprehension - Medium - Set 3",
+    "categoryName": "Comprehension",
+    "difficultyLevel": 2,
+    "questions": [
+      {
+        "questionType": "COMPREHENSION",
+        "difficultyLevel": 2,
+        "comprehension": {
+          "customCondition": null,
+          "correctAnswer": null,
+          "questionText": "คุณชื่อ (สมหมาย) ใช่หรือไม่",
+          "questionVoiceUrl": "",
+          "//TODO": "//TODO: questionVoiceUrl - matching question recording is absent from public"
+        }
+      },
+      {
+        "questionType": "COMPREHENSION",
+        "difficultyLevel": 2,
+        "comprehension": {
+          "customCondition": "isMale",
+          "correctAnswer": null,
+          "questionText": "คุณเป็น ผู้ชาย ใช่หรือไม่",
+          "questionVoiceUrl": "",
+          "//TODO": "//TODO: questionVoiceUrl - matching question recording is absent from public"
+        }
+      },
+      {
+        "questionType": "COMPREHENSION",
+        "difficultyLevel": 2,
+        "comprehension": {
+          "customCondition": null,
+          "correctAnswer": null,
+          "questionText": "คุณเป็น ครู ใช่หรือไม่",
+          "questionVoiceUrl": "",
+          "//TODO": "//TODO: questionVoiceUrl - matching question recording is absent from public"
+        }
+      },
+      {
+        "questionType": "COMPREHENSION",
+        "difficultyLevel": 2,
+        "comprehension": {
+          "customCondition": "isFromBangkok",
+          "correctAnswer": null,
+          "questionText": "บ้านของคุณอยู่ที่ กรุงเทพ ใช่หรือไม่",
+          "questionVoiceUrl": "",
+          "//TODO": "//TODO: questionVoiceUrl - matching question recording is absent from public"
+        }
+      },
+      {
+        "questionType": "COMPREHENSION",
+        "difficultyLevel": 2,
+        "comprehension": {
+          "customCondition": "isFromLampang",
+          "correctAnswer": null,
+          "questionText": "บ้านของคุณอยู่ที่ ลำปาง ใช่หรือไม่",
+          "questionVoiceUrl": "",
+          "//TODO": "//TODO: questionVoiceUrl - matching question recording is absent from public"
+        }
+      },
+      {
+        "questionType": "COMPREHENSION",
+        "difficultyLevel": 2,
+        "comprehension": {
+          "customCondition": null,
+          "correctAnswer": null,
+          "questionText": "ตอนนี้คุณกำลังหลับตา ใช่หรือไม่",
+          "questionVoiceUrl": "",
+          "//TODO": "//TODO: questionVoiceUrl - matching question recording is absent from public"
+        }
+      },
+      {
+        "questionType": "COMPREHENSION",
+        "difficultyLevel": 2,
+        "comprehension": {
+          "customCondition": null,
+          "correctAnswer": false,
+          "questionText": "คุณนอนหลับ เมื่อหิว ใช่หรือไม่",
+          "questionVoiceUrl": "/training_sounds/comprehension-medium-3-7.wav"
+        }
+      },
+      {
+        "questionType": "COMPREHENSION",
+        "difficultyLevel": 2,
+        "comprehension": {
+          "customCondition": null,
+          "correctAnswer": true,
+          "questionText": "แมวร้อง เมี้ยวเมี้ยว ใช่หรือไม่",
+          "questionVoiceUrl": "/training_sounds/comprehension-medium-3-8.wav"
+        }
+      },
+      {
+        "questionType": "COMPREHENSION",
+        "difficultyLevel": 2,
+        "comprehension": {
+          "customCondition": null,
+          "correctAnswer": true,
+          "questionText": "น้ำแข็งมีความเย็น ใช่หรือไม่",
+          "questionVoiceUrl": "/training_sounds/comprehension-medium-3-9.wav"
+        }
+      },
+      {
+        "questionType": "COMPREHENSION",
+        "difficultyLevel": 2,
+        "comprehension": {
+          "customCondition": null,
+          "correctAnswer": false,
+          "questionText": "พริกมีรสเปรี้ยว ใช่หรือไม่",
+          "questionVoiceUrl": "/training_sounds/comprehension-medium-3-10.wav"
+        }
+      }
+    ],
+    "isStandardAssessment": false
+  }
+]

@@ -1,0 +1,386 @@
+[
+  {
+    "title": "Spontaneous - Medium",
+    "categoryName": "Spontaneous",
+    "difficultyLevel": 2,
+    "questions": [
+      {
+        "questionType": "SPONTANEOUS",
+        "difficultyLevel": 2,
+        "spontaneous": {
+          "correctAnswer": "เค็ม",
+          "correctAnswerVoiceUrl": "",
+          "questionText": "เกลือมีรส…",
+          "questionVoiceUrl": "",
+          "customCondition": null,
+          "//TODO": "//TODO: questionVoiceUrl - matching question recording is absent from public; //TODO: correctAnswerVoiceUrl - matching answer recording is absent from public"
+        }
+      },
+      {
+        "questionType": "SPONTANEOUS",
+        "difficultyLevel": 2,
+        "spontaneous": {
+          "correctAnswer": "เขียว",
+          "correctAnswerVoiceUrl": "",
+          "questionText": "ใบไม้มีสี…",
+          "questionVoiceUrl": "/training_sounds/spontaneous-medium-1-2.wav",
+          "customCondition": null,
+          "//TODO": "//TODO: correctAnswerVoiceUrl - matching answer recording is absent from public"
+        }
+      },
+      {
+        "questionType": "SPONTANEOUS",
+        "difficultyLevel": 2,
+        "spontaneous": {
+          "correctAnswer": "แดง",
+          "correctAnswerVoiceUrl": "",
+          "questionText": "แอปเปิ้ลเป็นผลไม้ที่มีสี…",
+          "questionVoiceUrl": "/training_sounds/spontaneous-medium-1-3.wav",
+          "customCondition": null,
+          "//TODO": "//TODO: correctAnswerVoiceUrl - matching answer recording is absent from public"
+        }
+      },
+      {
+        "questionType": "SPONTANEOUS",
+        "difficultyLevel": 2,
+        "spontaneous": {
+          "correctAnswer": "เช้า",
+          "correctAnswerVoiceUrl": "",
+          "questionText": "พระอาทิตย์ขึ้นตอน…",
+          "questionVoiceUrl": "/training_sounds/spontaneous-medium-1-4.wav",
+          "customCondition": null,
+          "//TODO": "//TODO: correctAnswerVoiceUrl - matching answer recording is absent from public"
+        }
+      },
+      {
+        "questionType": "SPONTANEOUS",
+        "difficultyLevel": 2,
+        "spontaneous": {
+          "correctAnswer": "เขียน",
+          "correctAnswerVoiceUrl": "",
+          "questionText": "ดินสอใช้สำหรับ…",
+          "questionVoiceUrl": "/training_sounds/spontaneous-medium-1-5.wav",
+          "customCondition": null,
+          "//TODO": "//TODO: correctAnswerVoiceUrl - matching answer recording is absent from public"
+        }
+      },
+      {
+        "questionType": "SPONTANEOUS",
+        "difficultyLevel": 2,
+        "spontaneous": {
+          "correctAnswer": "ฟ้า",
+          "correctAnswerVoiceUrl": "",
+          "questionText": "นกบินอยู่บน…",
+          "questionVoiceUrl": "/training_sounds/spontaneous-medium-1-6.wav",
+          "customCondition": null,
+          "//TODO": "//TODO: correctAnswerVoiceUrl - matching answer recording is absent from public"
+        }
+      },
+      {
+        "questionType": "SPONTANEOUS",
+        "difficultyLevel": 2,
+        "spontaneous": {
+          "correctAnswer": "ถนน",
+          "correctAnswerVoiceUrl": "",
+          "questionText": "รถวิ่งอยู่บน…",
+          "questionVoiceUrl": "/training_sounds/spontaneous-medium-1-7.wav",
+          "customCondition": null,
+          "//TODO": "//TODO: correctAnswerVoiceUrl - matching answer recording is absent from public"
+        }
+      },
+      {
+        "questionType": "SPONTANEOUS",
+        "difficultyLevel": 2,
+        "spontaneous": {
+          "correctAnswer": "ทีวี",
+          "correctAnswerVoiceUrl": "",
+          "questionText": "อยากดูละครต้องเปิด…",
+          "questionVoiceUrl": "/training_sounds/spontaneous-medium-1-8.wav",
+          "customCondition": null,
+          "//TODO": "//TODO: correctAnswerVoiceUrl - matching answer recording is absent from public"
+        }
+      },
+      {
+        "questionType": "SPONTANEOUS",
+        "difficultyLevel": 2,
+        "spontaneous": {
+          "correctAnswer": "นาฬิกา",
+          "correctAnswerVoiceUrl": "",
+          "questionText": "อยากรู้เวลาต้องดู…",
+          "questionVoiceUrl": "/training_sounds/spontaneous-medium-1-9.wav",
+          "customCondition": null,
+          "//TODO": "//TODO: correctAnswerVoiceUrl - matching answer recording is absent from public"
+        }
+      },
+      {
+        "questionType": "SPONTANEOUS",
+        "difficultyLevel": 2,
+        "spontaneous": {
+          "correctAnswer": "เตารีด",
+          "correctAnswerVoiceUrl": "",
+          "questionText": "เสื้อผ้ายับเราต้องใช้…",
+          "questionVoiceUrl": "/training_sounds/spontaneous-medium-1-10.wav",
+          "customCondition": null,
+          "//TODO": "//TODO: correctAnswerVoiceUrl - matching answer recording is absent from public"
+        }
+      }
+    ],
+    "isStandardAssessment": false
+  },
+  {
+    "title": "Spontaneous - Medium - Set 2",
+    "categoryName": "Spontaneous",
+    "difficultyLevel": 2,
+    "questions": [
+      {
+        "questionType": "SPONTANEOUS",
+        "difficultyLevel": 2,
+        "spontaneous": {
+          "correctAnswer": "หวาน",
+          "correctAnswerVoiceUrl": "",
+          "questionText": "น้ำตาลมีรส…",
+          "questionVoiceUrl": "/training_sounds/spontaneous-medium-2-1.wav",
+          "customCondition": null,
+          "//TODO": "//TODO: correctAnswerVoiceUrl - matching answer recording is absent from public"
+        }
+      },
+      {
+        "questionType": "SPONTANEOUS",
+        "difficultyLevel": 2,
+        "spontaneous": {
+          "correctAnswer": "เหลือง",
+          "correctAnswerVoiceUrl": "",
+          "questionText": "กล้วยเป็นผลไม้ที่มีสี…",
+          "questionVoiceUrl": "/training_sounds/spontaneous-medium-2-2.wav",
+          "customCondition": null,
+          "//TODO": "//TODO: correctAnswerVoiceUrl - matching answer recording is absent from public"
+        }
+      },
+      {
+        "questionType": "SPONTANEOUS",
+        "difficultyLevel": 2,
+        "spontaneous": {
+          "correctAnswer": "ขาว",
+          "correctAnswerVoiceUrl": "",
+          "questionText": "นมวัวมีสี…",
+          "questionVoiceUrl": "/training_sounds/spontaneous-medium-2-3.wav",
+          "customCondition": null,
+          "//TODO": "//TODO: correctAnswerVoiceUrl - matching answer recording is absent from public"
+        }
+      },
+      {
+        "questionType": "SPONTANEOUS",
+        "difficultyLevel": 2,
+        "spontaneous": {
+          "correctAnswer": "กลางคืน",
+          "correctAnswerVoiceUrl": "",
+          "questionText": "พระจันทร์ออกมาตอน…",
+          "questionVoiceUrl": "/training_sounds/spontaneous-medium-2-4.wav",
+          "customCondition": null,
+          "//TODO": "//TODO: correctAnswerVoiceUrl - matching answer recording is absent from public"
+        }
+      },
+      {
+        "questionType": "SPONTANEOUS",
+        "difficultyLevel": 2,
+        "spontaneous": {
+          "correctAnswer": "น้ำ",
+          "correctAnswerVoiceUrl": "",
+          "questionText": "น้ำแข็งทำมาจาก…",
+          "questionVoiceUrl": "/training_sounds/spontaneous-medium-2-5.wav",
+          "customCondition": null,
+          "//TODO": "//TODO: correctAnswerVoiceUrl - matching answer recording is absent from public"
+        }
+      },
+      {
+        "questionType": "SPONTANEOUS",
+        "difficultyLevel": 2,
+        "spontaneous": {
+          "correctAnswer": "ฟ้า",
+          "correctAnswerVoiceUrl": "",
+          "questionText": "ว่าวลอยอยู่บน…",
+          "questionVoiceUrl": "/training_sounds/spontaneous-medium-2-6.wav",
+          "customCondition": null,
+          "//TODO": "//TODO: correctAnswerVoiceUrl - matching answer recording is absent from public"
+        }
+      },
+      {
+        "questionType": "SPONTANEOUS",
+        "difficultyLevel": 2,
+        "spontaneous": {
+          "correctAnswer": "น้ำ",
+          "correctAnswerVoiceUrl": "",
+          "questionText": "เรือแล่นอยู่ใน…",
+          "questionVoiceUrl": "/training_sounds/spontaneous-medium-2-7.wav",
+          "customCondition": null,
+          "//TODO": "//TODO: correctAnswerVoiceUrl - matching answer recording is absent from public"
+        }
+      },
+      {
+        "questionType": "SPONTANEOUS",
+        "difficultyLevel": 2,
+        "spontaneous": {
+          "correctAnswer": "ไฟ",
+          "correctAnswerVoiceUrl": "",
+          "questionText": "มืดแล้วต้องเปิด…",
+          "questionVoiceUrl": "/training_sounds/spontaneous-medium-2-8.wav",
+          "customCondition": null,
+          "//TODO": "//TODO: correctAnswerVoiceUrl - matching answer recording is absent from public"
+        }
+      },
+      {
+        "questionType": "SPONTANEOUS",
+        "difficultyLevel": 2,
+        "spontaneous": {
+          "correctAnswer": "ปฏิทิน",
+          "correctAnswerVoiceUrl": "",
+          "questionText": "อยากรู้วันที่ต้องดู…",
+          "questionVoiceUrl": "/training_sounds/spontaneous-medium-2-9.wav",
+          "customCondition": null,
+          "//TODO": "//TODO: correctAnswerVoiceUrl - matching answer recording is absent from public"
+        }
+      },
+      {
+        "questionType": "SPONTANEOUS",
+        "difficultyLevel": 2,
+        "spontaneous": {
+          "correctAnswer": "หวี",
+          "correctAnswerVoiceUrl": "",
+          "questionText": "ผมยุ่งเราต้องใช้…",
+          "questionVoiceUrl": "/training_sounds/spontaneous-medium-2-10.wav",
+          "customCondition": null,
+          "//TODO": "//TODO: correctAnswerVoiceUrl - matching answer recording is absent from public"
+        }
+      }
+    ],
+    "isStandardAssessment": false
+  },
+  {
+    "title": "Spontaneous - Medium - Set 3",
+    "categoryName": "Spontaneous",
+    "difficultyLevel": 2,
+    "questions": [
+      {
+        "questionType": "SPONTANEOUS",
+        "difficultyLevel": 2,
+        "spontaneous": {
+          "correctAnswer": "เปรี้ยว",
+          "correctAnswerVoiceUrl": "",
+          "questionText": "มะนาวมีรส…",
+          "questionVoiceUrl": "/training_sounds/spontaneous-medium-3-1.wav",
+          "customCondition": null,
+          "//TODO": "//TODO: correctAnswerVoiceUrl - matching answer recording is absent from public"
+        }
+      },
+      {
+        "questionType": "SPONTANEOUS",
+        "difficultyLevel": 2,
+        "spontaneous": {
+          "correctAnswer": "ส้ม",
+          "correctAnswerVoiceUrl": "",
+          "questionText": "ส้มเป็นผลไม้ที่มีสี…",
+          "questionVoiceUrl": "/training_sounds/spontaneous-medium-3-2.wav",
+          "customCondition": null,
+          "//TODO": "//TODO: correctAnswerVoiceUrl - matching answer recording is absent from public"
+        }
+      },
+      {
+        "questionType": "SPONTANEOUS",
+        "difficultyLevel": 2,
+        "spontaneous": {
+          "correctAnswer": "น้ำ",
+          "correctAnswerVoiceUrl": "",
+          "questionText": "ปลาว่ายอยู่ใน…",
+          "questionVoiceUrl": "/training_sounds/spontaneous-medium-3-3.wav",
+          "customCondition": null,
+          "//TODO": "//TODO: correctAnswerVoiceUrl - matching answer recording is absent from public"
+        }
+      },
+      {
+        "questionType": "SPONTANEOUS",
+        "difficultyLevel": 2,
+        "spontaneous": {
+          "correctAnswer": "กลม",
+          "correctAnswerVoiceUrl": "",
+          "questionText": "ลูกบอลมีรูปร่าง…",
+          "questionVoiceUrl": "/training_sounds/spontaneous-medium-3-4.wav",
+          "customCondition": null,
+          "//TODO": "//TODO: correctAnswerVoiceUrl - matching answer recording is absent from public"
+        }
+      },
+      {
+        "questionType": "SPONTANEOUS",
+        "difficultyLevel": 2,
+        "spontaneous": {
+          "correctAnswer": "เปียก",
+          "correctAnswerVoiceUrl": "",
+          "questionText": "ฝนตกทำให้พื้น…",
+          "questionVoiceUrl": "/training_sounds/spontaneous-medium-3-5.wav",
+          "customCondition": null,
+          "//TODO": "//TODO: correctAnswerVoiceUrl - matching answer recording is absent from public"
+        }
+      },
+      {
+        "questionType": "SPONTANEOUS",
+        "difficultyLevel": 2,
+        "spontaneous": {
+          "correctAnswer": "อ่าน",
+          "correctAnswerVoiceUrl": "",
+          "questionText": "หนังสือใช้สำหรับ…",
+          "questionVoiceUrl": "/training_sounds/spontaneous-medium-3-6.wav",
+          "customCondition": null,
+          "//TODO": "//TODO: correctAnswerVoiceUrl - matching answer recording is absent from public"
+        }
+      },
+      {
+        "questionType": "SPONTANEOUS",
+        "difficultyLevel": 2,
+        "spontaneous": {
+          "correctAnswer": "ท้องฟ้า",
+          "correctAnswerVoiceUrl": "",
+          "questionText": "เครื่องบินอยู่บน…",
+          "questionVoiceUrl": "/training_sounds/spontaneous-medium-3-7.wav",
+          "customCondition": null,
+          "//TODO": "//TODO: correctAnswerVoiceUrl - matching answer recording is absent from public"
+        }
+      },
+      {
+        "questionType": "SPONTANEOUS",
+        "difficultyLevel": 2,
+        "spontaneous": {
+          "correctAnswer": "เก้าอี้",
+          "correctAnswerVoiceUrl": "",
+          "questionText": "เรานั่งอยู่บน…",
+          "questionVoiceUrl": "/training_sounds/spontaneous-medium-3-8.wav",
+          "customCondition": null,
+          "//TODO": "//TODO: correctAnswerVoiceUrl - matching answer recording is absent from public"
+        }
+      },
+      {
+        "questionType": "SPONTANEOUS",
+        "difficultyLevel": 2,
+        "spontaneous": {
+          "correctAnswer": "กระจก",
+          "correctAnswerVoiceUrl": "",
+          "questionText": "เวลาแต่งตัวต้องส่อง…",
+          "questionVoiceUrl": "/training_sounds/spontaneous-medium-3-9.wav",
+          "customCondition": null,
+          "//TODO": "//TODO: correctAnswerVoiceUrl - matching answer recording is absent from public"
+        }
+      },
+      {
+        "questionType": "SPONTANEOUS",
+        "difficultyLevel": 2,
+        "spontaneous": {
+          "correctAnswer": "แว่นตา",
+          "correctAnswerVoiceUrl": "",
+          "questionText": "ตามองเห็นไม่ชัดต้องใส่…",
+          "questionVoiceUrl": "/training_sounds/spontaneous-medium-3-10.wav",
+          "customCondition": null,
+          "//TODO": "//TODO: correctAnswerVoiceUrl - matching answer recording is absent from public"
+        }
+      }
+    ],
+    "isStandardAssessment": false
+  }
+]

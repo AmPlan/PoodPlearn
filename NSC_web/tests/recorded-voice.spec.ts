@@ -109,7 +109,7 @@ for (const scenario of randomize(voiceScenarios)) {
       await route.fulfill({
         contentType: "application/json",
         body: JSON.stringify({
-          data: { assessment: { assessmentResultId: 42, setId: 2 } },
+          data: { assessment: { assessmentResultId: 42, setId: 1 } },
         }),
       });
     });
@@ -117,7 +117,7 @@ for (const scenario of randomize(voiceScenarios)) {
       await route.fulfill({
         contentType: "application/json",
         body: JSON.stringify({
-          setId: 2,
+          setId: 1,
           title: "แบบทดสอบเสียง",
           setQuestions: [
             {

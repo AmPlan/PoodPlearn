@@ -1,4 +1,4 @@
-import 'server-only'
+//import 'server-only'
 
 import { betterAuth } from "better-auth/minimal";
 import { username, admin } from "better-auth/plugins";
@@ -20,36 +20,70 @@ export const auth = betterAuth({
             where: { email },
           });
 
-          if (!allowedEmail) {
+          if (!allowedEmail || allowedEmail.disabled) {
             return;
           }
 
-          await prisma.$transaction([
-            prisma.user.update({
+          await prisma.$transaction(async (tx) => {
+            await tx.user.update({
               where: { id: user.id },
               data: { role: "THERAPIST" },
-            }),
-            prisma.therapist.create({
-              data: { userId: user.id },
-            }),
-          ]);
+            });
+
+            await tx.therapist.upsert({
+              where: { userId: user.id },
+              create: { userId: user.id },
+              update: {},
+            });
+          });
+        },
+      },
+    },
+    session: {
+      create: {
+        before: async (session, context) => {
+          if (!context?.path.endsWith("/sign-in/email")) {
+            return;
+          }
+
+          const user = await prisma.user.findUnique({
+            where: { id: session.userId },
+            select: { email: true, role: true },
+          });
+
+          if (!user) {
+            return;
+          }
+
+          const allowedEmail = await prisma.allowedGoogleEmail.findUnique({
+            where: { email: user.email.trim().toLowerCase() },
+            select: { id: true },
+          });
+
+          if (user.role === "THERAPIST" || allowedEmail) {
+            return false;
+          }
         },
       },
     },
   },
   user: {
     validateUserInfo: async ({ user, source }) => {
-      if (source.method !== "oauth" || source.oauth?.providerId !== "google") {
-        return;
-      }
-
       const email = typeof user.email === "string" ? user.email.trim().toLowerCase() : "";
-
       const allowedEmail = await prisma.allowedGoogleEmail.findUnique({
         where: { email },
       });
 
-      if (!allowedEmail || allowedEmail?.disabled === true) {
+      const isGoogleOAuth = source.method === "oauth" && source.oauth?.providerId === "google";
+
+      if (allowedEmail && !isGoogleOAuth) {
+        return {
+          error: "google_sign_in_required",
+          errorDescription: "This account must sign in with Google.",
+        };
+      }
+
+      if (isGoogleOAuth && (!allowedEmail || allowedEmail.disabled)) {
         return {
           error: "google_account_not_allowed",
           errorDescription: "This Google account is not allowed to sign in.",
@@ -72,6 +106,7 @@ export const auth = betterAuth({
   },
   emailAndPassword: {
     enabled: true,
+    autoSignIn: false,
     minPasswordLength: 8,
     maxPasswordLength: 128,
   },

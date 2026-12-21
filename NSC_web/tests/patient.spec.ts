@@ -10,7 +10,7 @@ test("completes a one-question assessment using a skipped answer", async ({ page
     await route.fulfill({
       contentType: "application/json",
       body: JSON.stringify({
-        data: { assessment: { assessmentResultId: 42, setId: 2 } },
+        data: { assessment: { assessmentResultId: 42, setId: 1 } },
       }),
     });
   });
@@ -18,7 +18,7 @@ test("completes a one-question assessment using a skipped answer", async ({ page
     await route.fulfill({
       contentType: "application/json",
       body: JSON.stringify({
-        setId: 2,
+        setId: 1,
         title: "แบบทดสอบตัวอย่าง",
         setQuestions: [
           {

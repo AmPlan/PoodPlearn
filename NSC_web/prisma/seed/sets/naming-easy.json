@@ -1,0 +1,611 @@
+[
+  {
+    "title": "Animals - Easy",
+    "categoryName": "Naming",
+    "difficultyLevel": 1,
+    "questions": [
+      {
+        "questionType": "NAMING",
+        "difficultyLevel": 1,
+        "naming": {
+          "correctAnswer": "แมว",
+          "correctAnswerVoiceUrl": "/training_sounds/animals/set1/cat.wav",
+          "imageUrl": "/training_images/animals/set1/cat.png",
+          "hint1Text": "สัตว์เลี้ยงขนปุย ร้องเหมียวๆ และจับหนูเก่ง",
+          "hint1VoiceUrl": "/training_sounds/hints/animals/set1/cat_hint_1.wav",
+          "hint2Text": "ขึ้นต้นด้วยพยัญชนะ ม",
+          "hint2VoiceUrl": "/training_sounds/hints/animals/set1/cat_hint_2.wav"
+        }
+      },
+      {
+        "questionType": "NAMING",
+        "difficultyLevel": 1,
+        "naming": {
+          "correctAnswer": "เป็ด",
+          "correctAnswerVoiceUrl": "/training_sounds/animals/set1/duck.wav",
+          "imageUrl": "/training_images/animals/set1/duck.png",
+          "hint1Text": "มีปากแบนๆ ชอบว่ายน้ำ และร้องก้าบๆ",
+          "hint1VoiceUrl": "/training_sounds/hints/animals/set1/duck_hint_1.wav",
+          "hint2Text": "ขึ้นต้นด้วยพยัญชนะ ป",
+          "hint2VoiceUrl": "/training_sounds/hints/animals/set1/duck_hint_2.wav"
+        }
+      },
+      {
+        "questionType": "NAMING",
+        "difficultyLevel": 1,
+        "naming": {
+          "correctAnswer": "ช้าง",
+          "correctAnswerVoiceUrl": "/training_sounds/animals/set1/elephant.wav",
+          "imageUrl": "/training_images/animals/set1/elephant.png",
+          "hint1Text": "สัตว์บกตัวใหญ่ มีงวงและมีงา",
+          "hint1VoiceUrl": "/training_sounds/hints/animals/set1/elephant_hint_1.wav",
+          "hint2Text": "ขึ้นต้นด้วยพยัญชนะ ช",
+          "hint2VoiceUrl": "/training_sounds/hints/animals/set1/elephant_hint_2.wav"
+        }
+      },
+      {
+        "questionType": "NAMING",
+        "difficultyLevel": 1,
+        "naming": {
+          "correctAnswer": "ม้า",
+          "correctAnswerVoiceUrl": "/training_sounds/animals/set1/horse.wav",
+          "imageUrl": "/training_images/animals/set1/horse.png",
+          "hint1Text": "สัตว์ 4 ขาที่วิ่งเร็วมาก มีกีบเท้า ร้องฮี้ๆ และคนชอบขี่",
+          "hint1VoiceUrl": "/training_sounds/hints/animals/set1/horse_hint_1.wav",
+          "hint2Text": "ขึ้นต้นด้วยพยัญชนะ ม",
+          "hint2VoiceUrl": "/training_sounds/hints/animals/set1/horse_hint_2.wav"
+        }
+      },
+      {
+        "questionType": "NAMING",
+        "difficultyLevel": 1,
+        "naming": {
+          "correctAnswer": "แพะ",
+          "correctAnswerVoiceUrl": "/training_sounds/animals/set1/goat.wav",
+          "imageUrl": "/training_images/animals/set1/goat.png",
+          "hint1Text": "มีเขา มีเคราใต้คาง และชอบร้องแบะๆ",
+          "hint1VoiceUrl": "/training_sounds/hints/animals/set1/goat_hint_1.wav",
+          "hint2Text": "ขึ้นต้นด้วยพยัญชนะ พ",
+          "hint2VoiceUrl": "/training_sounds/hints/animals/set1/goat_hint_2.wav"
+        }
+      },
+      {
+        "questionType": "NAMING",
+        "difficultyLevel": 1,
+        "naming": {
+          "correctAnswer": "กระต่าย",
+          "correctAnswerVoiceUrl": "/training_sounds/animals/set1/rabbit.wav",
+          "imageUrl": "/training_images/animals/set1/rabbit.png",
+          "hint1Text": "หูยาว ฟันหน้าคู่ใหญ่ กระโดดเก่ง และชอบกินแครอท",
+          "hint1VoiceUrl": "/training_sounds/hints/animals/set1/rabbit_hint_1.wav",
+          "hint2Text": "ขึ้นต้นด้วยคำว่า \"กระ\"",
+          "hint2VoiceUrl": "/training_sounds/hints/animals/set1/rabbit_hint_2.wav"
+        }
+      },
+      {
+        "questionType": "NAMING",
+        "difficultyLevel": 1,
+        "naming": {
+          "correctAnswer": "ฮิปโป",
+          "correctAnswerVoiceUrl": "/training_sounds/animals/set1/hippo.wav",
+          "imageUrl": "/training_images/animals/set1/hippo.png",
+          "hint1Text": "สัตว์ตัวอ้วนใหญ่ ปากกว้างมาก และชอบแช่อยู่ในน้ำ",
+          "hint1VoiceUrl": "/training_sounds/hints/animals/set1/hippo_hint_1.wav",
+          "hint2Text": "ขึ้นต้นด้วยคำว่า \"ฮิป\"",
+          "hint2VoiceUrl": "/training_sounds/hints/animals/set1/hippo_hint_2.wav"
+        }
+      },
+      {
+        "questionType": "NAMING",
+        "difficultyLevel": 1,
+        "naming": {
+          "correctAnswer": "ฉลาม",
+          "correctAnswerVoiceUrl": "/training_sounds/animals/set1/shark.wav",
+          "imageUrl": "/training_images/animals/set1/shark.png",
+          "hint1Text": "สัตว์น้ำนักล่า ฟันแหลมคม ชอบโผล่ครีบหลังพ้นน้ำ",
+          "hint1VoiceUrl": "/training_sounds/hints/animals/set1/shark_hint_1.wav",
+          "hint2Text": "ขึ้นต้นด้วยพยัญชนะ ฉ",
+          "hint2VoiceUrl": "/training_sounds/hints/animals/set1/shark_hint_2.wav"
+        }
+      },
+      {
+        "questionType": "NAMING",
+        "difficultyLevel": 1,
+        "naming": {
+          "correctAnswer": "โลมา",
+          "correctAnswerVoiceUrl": "/training_sounds/animals/set1/dolphin.wav",
+          "imageUrl": "/training_images/animals/set1/dolphin.png",
+          "hint1Text": "สัตว์น้ำแสนรู้ เป็นมิตรกับคน และชอบกระโดดเหนือน้ำ",
+          "hint1VoiceUrl": "/training_sounds/hints/animals/set1/dolphin_hint_1.wav",
+          "hint2Text": "ขึ้นต้นด้วยคำว่า \"โล\"",
+          "hint2VoiceUrl": "/training_sounds/hints/animals/set1/dolphin_hint_2.wav"
+        }
+      },
+      {
+        "questionType": "NAMING",
+        "difficultyLevel": 1,
+        "naming": {
+          "correctAnswer": "กบ",
+          "correctAnswerVoiceUrl": "/training_sounds/animals/set1/frog.wav",
+          "imageUrl": "/training_images/animals/set1/frog.png",
+          "hint1Text": "สัตว์ครึ่งบกครึ่งน้ำ ตาโต ร้องอ๊บๆ และกระโดดไกล",
+          "hint1VoiceUrl": "/training_sounds/hints/animals/set1/frog_hint_1.wav",
+          "hint2Text": "ขึ้นต้นด้วยพยัญชนะ ก",
+          "hint2VoiceUrl": "/training_sounds/hints/animals/set1/frog_hint_2.wav"
+        }
+      },
+      {
+        "questionType": "NAMING",
+        "difficultyLevel": 1,
+        "naming": {
+          "correctAnswer": "ปู",
+          "correctAnswerVoiceUrl": "/training_sounds/animals/set1/crab.wav",
+          "imageUrl": "/training_images/animals/set1/crab.png",
+          "hint1Text": "มี 8 ขา มีก้ามใหญ่ 2 ข้าง และเดินไปด้านข้าง",
+          "hint1VoiceUrl": "/training_sounds/hints/animals/set1/crab_hint_1.wav",
+          "hint2Text": "ขึ้นต้นด้วยพยัญชนะ ป",
+          "hint2VoiceUrl": "/training_sounds/hints/animals/set1/crab_hint_2.wav"
+        }
+      },
+      {
+        "questionType": "NAMING",
+        "difficultyLevel": 1,
+        "naming": {
+          "correctAnswer": "หอย",
+          "correctAnswerVoiceUrl": "/training_sounds/animals/set1/shellfish.wav",
+          "imageUrl": "/training_images/animals/set1/shellfish.png",
+          "hint1Text": "สัตว์ไม่มีขา มีเปลือกแข็งหุ้มตัว และเคลื่อนที่ช้าๆ",
+          "hint1VoiceUrl": "/training_sounds/hints/animals/set1/shellfish_hint_1.wav",
+          "hint2Text": "ขึ้นต้นด้วยพยัญชนะ ห",
+          "hint2VoiceUrl": "/training_sounds/hints/animals/set1/shellfish_hint_2.wav"
+        }
+      },
+      {
+        "questionType": "NAMING",
+        "difficultyLevel": 1,
+        "naming": {
+          "correctAnswer": "นกยูง",
+          "correctAnswerVoiceUrl": "/training_sounds/animals/set1/peacock.wav",
+          "imageUrl": "/training_images/animals/set1/peacock.png",
+          "hint1Text": "รำแพนหางได้สวยงามมาก มีลวดลายคล้ายดวงตาที่หาง",
+          "hint1VoiceUrl": "/training_sounds/hints/animals/set1/peacock_hint_1.wav",
+          "hint2Text": "ขึ้นต้นด้วยคำว่า \"นก\"",
+          "hint2VoiceUrl": "/training_sounds/hints/animals/set1/peacock_hint_2.wav"
+        }
+      },
+      {
+        "questionType": "NAMING",
+        "difficultyLevel": 1,
+        "naming": {
+          "correctAnswer": "มด",
+          "correctAnswerVoiceUrl": "/training_sounds/animals/set1/ant.wav",
+          "imageUrl": "/training_images/animals/set1/ant.png",
+          "hint1Text": "สัตว์ตัวเล็กจิ๋ว ขยันทำงาน ชอบของหวาน และอยู่กันเป็นฝูง",
+          "hint1VoiceUrl": "/training_sounds/hints/animals/set1/ant_hint_1.wav",
+          "hint2Text": "ขึ้นต้นด้วยพยัญชนะ ม",
+          "hint2VoiceUrl": "/training_sounds/hints/animals/set1/ant_hint_2.wav"
+        }
+      },
+      {
+        "questionType": "NAMING",
+        "difficultyLevel": 1,
+        "naming": {
+          "correctAnswer": "ผีเสื้อ",
+          "correctAnswerVoiceUrl": "/training_sounds/animals/set1/butterfly.wav",
+          "imageUrl": "/training_images/animals/set1/butterfly.png",
+          "hint1Text": "มีปีกสวยงามหลากสีสัน ชอบบินดูดน้ำหวานจากดอกไม้",
+          "hint1VoiceUrl": "/training_sounds/hints/animals/set1/butterfly_hint_1.wav",
+          "hint2Text": "ขึ้นต้นด้วยคำว่า \"ผี\"",
+          "hint2VoiceUrl": "/training_sounds/hints/animals/set1/butterfly_hint_2.wav"
+        }
+      }
+    ],
+    "isStandardAssessment": false
+  },
+  {
+    "title": "Animals - Easy - Set 2",
+    "categoryName": "Naming",
+    "difficultyLevel": 1,
+    "questions": [
+      {
+        "questionType": "NAMING",
+        "difficultyLevel": 1,
+        "naming": {
+          "correctAnswer": "ค้างคาว",
+          "correctAnswerVoiceUrl": "/training_sounds/animals/set2/bat.wav",
+          "imageUrl": "/training_images/animals/set2/bat.png",
+          "hint1Text": "สัตว์เลี้ยงลูกด้วยนมที่บินได้ ชอบห้อยหัวลงและหากินตอนกลางคืน",
+          "hint1VoiceUrl": "/training_sounds/hints/animals/set2/bat_hint_1.wav",
+          "hint2Text": "ขึ้นต้นด้วยคำว่า \"ค้าง\"",
+          "hint2VoiceUrl": "/training_sounds/hints/animals/set2/bat_hint_2.wav"
+        }
+      },
+      {
+        "questionType": "NAMING",
+        "difficultyLevel": 1,
+        "naming": {
+          "correctAnswer": "ผึ้ง",
+          "correctAnswerVoiceUrl": "/training_sounds/animals/set2/bee.wav",
+          "imageUrl": "/training_images/animals/set2/bee.png",
+          "hint1Text": "แมลงที่ชอบดูดน้ำหวานจากดอกไม้ และทำรังมีน้ำหวานอร่อยๆ",
+          "hint1VoiceUrl": "/training_sounds/hints/animals/set2/bee_hint_1.wav",
+          "hint2Text": "ขึ้นต้นด้วยพยัญชนะ ผ",
+          "hint2VoiceUrl": "/training_sounds/hints/animals/set2/bee_hint_2.wav"
+        }
+      },
+      {
+        "questionType": "NAMING",
+        "difficultyLevel": 1,
+        "naming": {
+          "correctAnswer": "นก",
+          "correctAnswerVoiceUrl": "/training_sounds/animals/set2/bird.wav",
+          "imageUrl": "/training_images/animals/set2/bird.png",
+          "hint1Text": "สัตว์มีปีก มีขนเป็นแผง บินได้บนท้องฟ้า และออกลูกเป็นไข่",
+          "hint1VoiceUrl": "/training_sounds/hints/animals/set2/bird_hint_1.wav",
+          "hint2Text": "ขึ้นต้นด้วยพยัญชนะ น",
+          "hint2VoiceUrl": "/training_sounds/hints/animals/set2/bird_hint_2.wav"
+        }
+      },
+      {
+        "questionType": "NAMING",
+        "difficultyLevel": 1,
+        "naming": {
+          "correctAnswer": "ควาย",
+          "correctAnswerVoiceUrl": "/training_sounds/animals/set2/buffalo.wav",
+          "imageUrl": "/training_images/animals/set2/buffalo.png",
+          "hint1Text": "สัตว์ตัวใหญ่สีดำ มีเขาโค้งยาว สมัยก่อนใช้ไถนา",
+          "hint1VoiceUrl": "/training_sounds/hints/animals/set2/buffalo_hint_1.wav",
+          "hint2Text": "ขึ้นต้นด้วยพยัญชนะ ค",
+          "hint2VoiceUrl": "/training_sounds/hints/animals/set2/buffalo_hint_2.wav"
+        }
+      },
+      {
+        "questionType": "NAMING",
+        "difficultyLevel": 1,
+        "naming": {
+          "correctAnswer": "วัว",
+          "correctAnswerVoiceUrl": "/training_sounds/animals/set2/cow.wav",
+          "imageUrl": "/training_images/animals/set2/cow.png",
+          "hint1Text": "สัตว์ที่ชอบกินหญ้า ร้องมอๆ และให้นมเราดื่ม",
+          "hint1VoiceUrl": "/training_sounds/hints/animals/set2/cow_hint_1.wav",
+          "hint2Text": "ขึ้นต้นด้วยพยัญชนะ ว",
+          "hint2VoiceUrl": "/training_sounds/hints/animals/set2/cow_hint_2.wav"
+        }
+      },
+      {
+        "questionType": "NAMING",
+        "difficultyLevel": 1,
+        "naming": {
+          "correctAnswer": "จระเข้",
+          "correctAnswerVoiceUrl": "/training_sounds/animals/set2/crocodile.wav",
+          "imageUrl": "/training_images/animals/set2/crocodile.png",
+          "hint1Text": "สัตว์เลื้อยคลานตัวใหญ่ ผิวหนังขรุขระ ปากยาวและฟันดุร้าย",
+          "hint1VoiceUrl": "/training_sounds/hints/animals/set2/crocodile_hint_1.wav",
+          "hint2Text": "ขึ้นต้นด้วยพยัญชนะ จ",
+          "hint2VoiceUrl": "/training_sounds/hints/animals/set2/crocodile_hint_2.wav"
+        }
+      },
+      {
+        "questionType": "NAMING",
+        "difficultyLevel": 1,
+        "naming": {
+          "correctAnswer": "หมา",
+          "correctAnswerVoiceUrl": "/training_sounds/animals/set2/dog.wav",
+          "imageUrl": "/training_images/animals/set2/dog.png",
+          "hint1Text": "สัตว์เลี้ยงที่ซื่อสัตย์ ชอบเฝ้าบ้าน และร้องโฮ่งๆ",
+          "hint1VoiceUrl": "/training_sounds/hints/animals/set2/dog_hint_1.wav",
+          "hint2Text": "ขึ้นต้นด้วยพยัญชนะ ห",
+          "hint2VoiceUrl": "/training_sounds/hints/animals/set2/dog_hint_2.wav"
+        }
+      },
+      {
+        "questionType": "NAMING",
+        "difficultyLevel": 1,
+        "naming": {
+          "correctAnswer": "ลา",
+          "correctAnswerVoiceUrl": "/training_sounds/animals/set2/donkey.wav",
+          "imageUrl": "/training_images/animals/set2/donkey.png",
+          "hint1Text": "สัตว์ที่หน้าตาคล้ายม้าแต่ตัวเล็กกว่า และมีหูยาว",
+          "hint1VoiceUrl": "/training_sounds/hints/animals/set2/donkey_hint_1.wav",
+          "hint2Text": "ขึ้นต้นด้วยพยัญชนะ ล",
+          "hint2VoiceUrl": "/training_sounds/hints/animals/set2/donkey_hint_2.wav"
+        }
+      },
+      {
+        "questionType": "NAMING",
+        "difficultyLevel": 1,
+        "naming": {
+          "correctAnswer": "แมลงวัน",
+          "correctAnswerVoiceUrl": "/training_sounds/animals/set2/housefly.wav",
+          "imageUrl": "/training_images/animals/set2/housefly.png",
+          "hint1Text": "แมลงมีปีกตัวเล็ก ชอบบินตอมอาหารและของบูดเน่า",
+          "hint1VoiceUrl": "/training_sounds/hints/animals/set2/housefly_hint_1.wav",
+          "hint2Text": "ขึ้นต้นด้วยคำว่า \"แมลง\"",
+          "hint2VoiceUrl": "/training_sounds/hints/animals/set2/housefly_hint_2.wav"
+        }
+      },
+      {
+        "questionType": "NAMING",
+        "difficultyLevel": 1,
+        "naming": {
+          "correctAnswer": "ยุง",
+          "correctAnswerVoiceUrl": "/training_sounds/animals/set2/mosquito.wav",
+          "imageUrl": "/training_images/animals/set2/mosquito.png",
+          "hint1Text": "แมลงตัวเล็กที่ชอบกัดและดูดเลือด ทำให้เป็นไข้เลือดออก",
+          "hint1VoiceUrl": "/training_sounds/hints/animals/set2/mosquito_hint_1.wav",
+          "hint2Text": "ขึ้นต้นด้วยพยัญชนะ ย",
+          "hint2VoiceUrl": "/training_sounds/hints/animals/set2/mosquito_hint_2.wav"
+        }
+      },
+      {
+        "questionType": "NAMING",
+        "difficultyLevel": 1,
+        "naming": {
+          "correctAnswer": "แรด",
+          "correctAnswerVoiceUrl": "/training_sounds/animals/set2/rhinoceros.wav",
+          "imageUrl": "/training_images/animals/set2/rhinoceros.png",
+          "hint1Text": "สัตว์บกตัวใหญ่ ผิวหนังหนามาก และมีนออยู่ที่จมูก",
+          "hint1VoiceUrl": "/training_sounds/hints/animals/set2/rhinoceros_hint_1.wav",
+          "hint2Text": "ขึ้นต้นด้วยพยัญชนะ ร",
+          "hint2VoiceUrl": "/training_sounds/hints/animals/set2/rhinoceros_hint_2.wav"
+        }
+      },
+      {
+        "questionType": "NAMING",
+        "difficultyLevel": 1,
+        "naming": {
+          "correctAnswer": "งู",
+          "correctAnswerVoiceUrl": "/training_sounds/animals/set2/snake.wav",
+          "imageUrl": "/training_images/animals/set2/snake.png",
+          "hint1Text": "สัตว์เลื้อยคลานลำตัวยาว ไม่มีขา บางชนิดมีพิษร้ายแรง",
+          "hint1VoiceUrl": "/training_sounds/hints/animals/set2/snake_hint_1.wav",
+          "hint2Text": "ขึ้นต้นด้วยพยัญชนะ ง",
+          "hint2VoiceUrl": "/training_sounds/hints/animals/set2/snake_hint_2.wav"
+        }
+      },
+      {
+        "questionType": "NAMING",
+        "difficultyLevel": 1,
+        "naming": {
+          "correctAnswer": "แมงมุม",
+          "correctAnswerVoiceUrl": "/training_sounds/animals/set2/spider.wav",
+          "imageUrl": "/training_images/animals/set2/spider.png",
+          "hint1Text": "สัตว์ที่มี 8 ขา และชอบชักใยเพื่อดักจับแมลงเป็นอาหาร",
+          "hint1VoiceUrl": "/training_sounds/hints/animals/set2/spider_hint_1.wav",
+          "hint2Text": "ขึ้นต้นด้วยคำว่า \"แมง\"",
+          "hint2VoiceUrl": "/training_sounds/hints/animals/set2/spider_hint_2.wav"
+        }
+      },
+      {
+        "questionType": "NAMING",
+        "difficultyLevel": 1,
+        "naming": {
+          "correctAnswer": "ปลาหมึก",
+          "correctAnswerVoiceUrl": "/training_sounds/animals/set2/squid.wav",
+          "imageUrl": "/training_images/animals/set2/squid.png",
+          "hint1Text": "สัตว์ทะเลตัวนิ่ม มีหนวดหลายเส้น และพ่นหมึกสีดำได้",
+          "hint1VoiceUrl": "/training_sounds/hints/animals/set2/squid_hint_1.wav",
+          "hint2Text": "ขึ้นต้นด้วยคำว่า \"ปลา\"",
+          "hint2VoiceUrl": "/training_sounds/hints/animals/set2/squid_hint_2.wav"
+        }
+      },
+      {
+        "questionType": "NAMING",
+        "difficultyLevel": 1,
+        "naming": {
+          "correctAnswer": "เต่า",
+          "correctAnswerVoiceUrl": "/training_sounds/animals/set2/turtle.wav",
+          "imageUrl": "/training_images/animals/set2/turtle.png",
+          "hint1Text": "สัตว์ที่มีกระดองแข็งหุ้มตัว เดินช้าๆ และอายุยืนมาก",
+          "hint1VoiceUrl": "/training_sounds/hints/animals/set2/turtle_hint_1.wav",
+          "hint2Text": "ขึ้นต้นด้วยพยัญชนะ ต",
+          "hint2VoiceUrl": "/training_sounds/hints/animals/set2/turtle_hint_2.wav"
+        }
+      }
+    ],
+    "isStandardAssessment": false
+  },
+  {
+    "title": "Animals - Easy - Set 3",
+    "categoryName": "Naming",
+    "difficultyLevel": 1,
+    "questions": [
+      {
+        "questionType": "NAMING",
+        "difficultyLevel": 1,
+        "naming": {
+          "correctAnswer": "หมี",
+          "correctAnswerVoiceUrl": "/training_sounds/animals/set3/bear.wav",
+          "imageUrl": "/training_images/animals/set3/bear.png",
+          "hint1Text": "สัตว์ป่าตัวใหญ่ ขนหนา เดินสี่ขาและชอบกินน้ำผึ้ง",
+          "hint1VoiceUrl": "/training_sounds/hints/animals/set3/bear_hint_1.wav",
+          "hint2Text": "ขึ้นต้นด้วยพยัญชนะ ห",
+          "hint2VoiceUrl": "/training_sounds/hints/animals/set3/bear_hint_2.wav"
+        }
+      },
+      {
+        "questionType": "NAMING",
+        "difficultyLevel": 1,
+        "naming": {
+          "correctAnswer": "อูฐ",
+          "correctAnswerVoiceUrl": "/training_sounds/animals/set3/camel.wav",
+          "imageUrl": "/training_images/animals/set3/camel.png",
+          "hint1Text": "สัตว์ที่อยู่ในทะเลทราย มีโหนกบนหลังเพื่อเก็บไขมัน",
+          "hint1VoiceUrl": "/training_sounds/hints/animals/set3/camel_hint_1.wav",
+          "hint2Text": "ขึ้นต้นด้วยพยัญชนะ อ",
+          "hint2VoiceUrl": "/training_sounds/hints/animals/set3/camel_hint_2.wav"
+        }
+      },
+      {
+        "questionType": "NAMING",
+        "difficultyLevel": 1,
+        "naming": {
+          "correctAnswer": "ไก่",
+          "correctAnswerVoiceUrl": "/training_sounds/animals/set3/chicken.wav",
+          "imageUrl": "/training_images/animals/set3/chicken.png",
+          "hint1Text": "สัตว์ปีกที่ชอบขันตอนเช้า ออกลูกเป็นไข่ให้เรากิน",
+          "hint1VoiceUrl": "/training_sounds/hints/animals/set3/chicken_hint_1.wav",
+          "hint2Text": "ขึ้นต้นด้วยพยัญชนะ ก",
+          "hint2VoiceUrl": "/training_sounds/hints/animals/set3/chicken_hint_2.wav"
+        }
+      },
+      {
+        "questionType": "NAMING",
+        "difficultyLevel": 1,
+        "naming": {
+          "correctAnswer": "กวาง",
+          "correctAnswerVoiceUrl": "/training_sounds/animals/set3/deer.wav",
+          "imageUrl": "/training_images/animals/set3/deer.png",
+          "hint1Text": "สัตว์ป่าที่มีเขาสวยงามแตกกิ่งก้าน และวิ่งได้เร็ว",
+          "hint1VoiceUrl": "/training_sounds/hints/animals/set3/deer_hint_1.wav",
+          "hint2Text": "ขึ้นต้นด้วยพยัญชนะ ก",
+          "hint2VoiceUrl": "/training_sounds/hints/animals/set3/deer_hint_2.wav"
+        }
+      },
+      {
+        "questionType": "NAMING",
+        "difficultyLevel": 1,
+        "naming": {
+          "correctAnswer": "ปลา",
+          "correctAnswerVoiceUrl": "/training_sounds/animals/set3/fish.wav",
+          "imageUrl": "/training_images/animals/set3/fish.png",
+          "hint1Text": "สัตว์น้ำ มีเกล็ด มีครีบ หายใจด้วยเหงือกและว่ายน้ำเก่ง",
+          "hint1VoiceUrl": "/training_sounds/hints/animals/set3/fish_hint_1.wav",
+          "hint2Text": "ขึ้นต้นด้วยพยัญชนะ ป",
+          "hint2VoiceUrl": "/training_sounds/hints/animals/set3/fish_hint_2.wav"
+        }
+      },
+      {
+        "questionType": "NAMING",
+        "difficultyLevel": 1,
+        "naming": {
+          "correctAnswer": "ยีราฟ",
+          "correctAnswerVoiceUrl": "/training_sounds/animals/set3/giraffe.wav",
+          "imageUrl": "/training_images/animals/set3/giraffe.png",
+          "hint1Text": "สัตว์บกที่คอยาวที่สุด ชอบกินใบไม้จากต้นไม้สูงๆ",
+          "hint1VoiceUrl": "/training_sounds/hints/animals/set3/giraffe_hint_1.wav",
+          "hint2Text": "ขึ้นต้นด้วยพยัญชนะ ย",
+          "hint2VoiceUrl": "/training_sounds/hints/animals/set3/giraffe_hint_2.wav"
+        }
+      },
+      {
+        "questionType": "NAMING",
+        "difficultyLevel": 1,
+        "naming": {
+          "correctAnswer": "จิ้งจก",
+          "correctAnswerVoiceUrl": "/training_sounds/animals/set3/houseLizard.wav",
+          "imageUrl": "/training_images/animals/set3/houseLizard.png",
+          "hint1Text": "สัตว์ตัวเล็กที่ชอบเกาะตามเพดานบ้าน และร้องจุ๊ๆ",
+          "hint1VoiceUrl": "/training_sounds/hints/animals/set3/houseLizard_hint_1.wav",
+          "hint2Text": "ขึ้นต้นด้วยคำว่า \"จิ้ง\"",
+          "hint2VoiceUrl": "/training_sounds/hints/animals/set3/houseLizard_hint_2.wav"
+        }
+      },
+      {
+        "questionType": "NAMING",
+        "difficultyLevel": 1,
+        "naming": {
+          "correctAnswer": "สิงโต",
+          "correctAnswerVoiceUrl": "/training_sounds/animals/set3/lion.wav",
+          "imageUrl": "/training_images/animals/set3/lion.png",
+          "hint1Text": "เจ้าป่าที่มีแผงคอฟูฟ่อง ร้องคำรามเสียงดังน่ากลัว",
+          "hint1VoiceUrl": "/training_sounds/hints/animals/set3/lion_hint_1.wav",
+          "hint2Text": "ขึ้นต้นด้วยคำว่า \"สิง\"",
+          "hint2VoiceUrl": "/training_sounds/hints/animals/set3/lion_hint_2.wav"
+        }
+      },
+      {
+        "questionType": "NAMING",
+        "difficultyLevel": 1,
+        "naming": {
+          "correctAnswer": "ลิง",
+          "correctAnswerVoiceUrl": "/training_sounds/animals/set3/monkey.wav",
+          "imageUrl": "/training_images/animals/set3/monkey.png",
+          "hint1Text": "สัตว์แสนซน ชอบปีนป่ายต้นไม้ ร้องเจี๊ยกๆ และชอบกินกล้วย",
+          "hint1VoiceUrl": "/training_sounds/hints/animals/set3/monkey_hint_1.wav",
+          "hint2Text": "ขึ้นต้นด้วยพยัญชนะ ล",
+          "hint2VoiceUrl": "/training_sounds/hints/animals/set3/monkey_hint_2.wav"
+        }
+      },
+      {
+        "questionType": "NAMING",
+        "difficultyLevel": 1,
+        "naming": {
+          "correctAnswer": "หมู",
+          "correctAnswerVoiceUrl": "/training_sounds/animals/set3/pig.wav",
+          "imageUrl": "/training_images/animals/set3/pig.png",
+          "hint1Text": "สัตว์ตัวอ้วนกลม ร้องอู๊ดๆ และมีจมูกยื่นออกมา",
+          "hint1VoiceUrl": "/training_sounds/hints/animals/set3/pig_hint_1.wav",
+          "hint2Text": "ขึ้นต้นด้วยพยัญชนะ ห",
+          "hint2VoiceUrl": "/training_sounds/hints/animals/set3/pig_hint_2.wav"
+        }
+      },
+      {
+        "questionType": "NAMING",
+        "difficultyLevel": 1,
+        "naming": {
+          "correctAnswer": "หนู",
+          "correctAnswerVoiceUrl": "/training_sounds/animals/set3/rat.wav",
+          "imageUrl": "/training_images/animals/set3/rat.png",
+          "hint1Text": "สัตว์ฟันแทะตัวเล็ก หางยาว ชอบวิ่งซ่อนตัวตามซอกมุม",
+          "hint1VoiceUrl": "/training_sounds/hints/animals/set3/rat_hint_1.wav",
+          "hint2Text": "ขึ้นต้นด้วยพยัญชนะ ห",
+          "hint2VoiceUrl": "/training_sounds/hints/animals/set3/rat_hint_2.wav"
+        }
+      },
+      {
+        "questionType": "NAMING",
+        "difficultyLevel": 1,
+        "naming": {
+          "correctAnswer": "แกะ",
+          "correctAnswerVoiceUrl": "/training_sounds/animals/set3/sheep.wav",
+          "imageUrl": "/training_images/animals/set3/sheep.png",
+          "hint1Text": "สัตว์ที่มีขนหนาฟูสีขาว คนนำขนมาทำเป็นเสื้อกันหนาว",
+          "hint1VoiceUrl": "/training_sounds/hints/animals/set3/sheep_hint_1.wav",
+          "hint2Text": "ขึ้นต้นด้วยพยัญชนะ ก",
+          "hint2VoiceUrl": "/training_sounds/hints/animals/set3/sheep_hint_2.wav"
+        }
+      },
+      {
+        "questionType": "NAMING",
+        "difficultyLevel": 1,
+        "naming": {
+          "correctAnswer": "กระรอก",
+          "correctAnswerVoiceUrl": "/training_sounds/animals/set3/squirrel.wav",
+          "imageUrl": "/training_images/animals/set3/squirrel.png",
+          "hint1Text": "สัตว์ตัวเล็กหางเป็นพวง ปีนต้นไม้เก่ง และชอบกินถั่ว",
+          "hint1VoiceUrl": "/training_sounds/hints/animals/set3/squirrel_hint_1.wav",
+          "hint2Text": "ขึ้นต้นด้วยคำว่า \"กระ\"",
+          "hint2VoiceUrl": "/training_sounds/hints/animals/set3/squirrel_hint_2.wav"
+        }
+      },
+      {
+        "questionType": "NAMING",
+        "difficultyLevel": 1,
+        "naming": {
+          "correctAnswer": "เสือ",
+          "correctAnswerVoiceUrl": "/training_sounds/animals/set3/tiger.wav",
+          "imageUrl": "/training_images/animals/set3/tiger.png",
+          "hint1Text": "สัตว์นักล่าหน้าตาคล้ายแมวตัวใหญ่ มีลายพาดกลอน",
+          "hint1VoiceUrl": "/training_sounds/hints/animals/set3/tiger_hint_1.wav",
+          "hint2Text": "ขึ้นต้นด้วยพยัญชนะ ส",
+          "hint2VoiceUrl": "/training_sounds/hints/animals/set3/tiger_hint_2.wav"
+        }
+      },
+      {
+        "questionType": "NAMING",
+        "difficultyLevel": 1,
+        "naming": {
+          "correctAnswer": "ม้าลาย",
+          "correctAnswerVoiceUrl": "/training_sounds/animals/set3/zebra.wav",
+          "imageUrl": "/training_images/animals/set3/zebra.png",
+          "hint1Text": "สัตว์หน้าตาเหมือนม้า แต่มีลายสีขาวสลับดำทั้งตัว",
+          "hint1VoiceUrl": "/training_sounds/hints/animals/set3/zebra_hint_1.wav",
+          "hint2Text": "ขึ้นต้นด้วยคำว่า \"ม้า\"",
+          "hint2VoiceUrl": "/training_sounds/hints/animals/set3/zebra_hint_2.wav"
+        }
+      }
+    ],
+    "isStandardAssessment": false
+  }
+]

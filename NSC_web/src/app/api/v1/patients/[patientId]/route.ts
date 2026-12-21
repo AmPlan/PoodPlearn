@@ -104,7 +104,7 @@ function toPatientResponse<T extends { user: { id: string; email: string; role: 
     ...patientData,
     user: {
       userId: user.id,
-      account: user.email.replace(/@local\.internal$/, ''),
+      account: user.email.replace(/@local\.internal$/, '').toLowerCase(),
       role: user.role,
       createdAt: user.createdAt,
       updatedAt: user.updatedAt,

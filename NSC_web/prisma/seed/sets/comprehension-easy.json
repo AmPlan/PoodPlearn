@@ -1,0 +1,360 @@
+[
+  {
+    "title": "Comprehension - Easy",
+    "categoryName": "Comprehension",
+    "difficultyLevel": 1,
+    "questions": [
+      {
+        "questionType": "COMPREHENSION_IMAGE",
+        "difficultyLevel": 1,
+        "comprehensionImage": {
+          "questionText": "ชี้รูป หมา",
+          "questionVoiceUrl": "/training_sounds/comprehension-easy-1-1.wav",
+          "correctImageUrl": "/training_images/animals/set2/dog.png",
+          "wrongImageUrl1": "/training_images/animals/set3/fish.png",
+          "wrongImageUrl2": "/training_images/animals/set3/pig.png"
+        }
+      },
+      {
+        "questionType": "COMPREHENSION_IMAGE",
+        "difficultyLevel": 1,
+        "comprehensionImage": {
+          "questionText": "ชี้รูป ปลา",
+          "questionVoiceUrl": "/training_sounds/comprehension-easy-1-2.wav",
+          "correctImageUrl": "/training_images/animals/set3/fish.png",
+          "wrongImageUrl1": "/training_images/animals/set3/pig.png",
+          "wrongImageUrl2": "/training_images/equipments/set2/shirt.png"
+        }
+      },
+      {
+        "questionType": "COMPREHENSION_IMAGE",
+        "difficultyLevel": 1,
+        "comprehensionImage": {
+          "questionText": "ชี้รูป หมู",
+          "questionVoiceUrl": "/training_sounds/comprehension-easy-1-3.wav",
+          "correctImageUrl": "/training_images/animals/set3/pig.png",
+          "wrongImageUrl1": "/training_images/equipments/set2/shirt.png",
+          "wrongImageUrl2": "/training_images/equipments/set1/pen.png"
+        }
+      },
+      {
+        "questionType": "COMPREHENSION_IMAGE",
+        "difficultyLevel": 1,
+        "comprehensionImage": {
+          "questionText": "ชี้รูป เสื้อ",
+          "questionVoiceUrl": "/training_sounds/comprehension-easy-1-4.wav",
+          "correctImageUrl": "/training_images/equipments/set2/shirt.png",
+          "wrongImageUrl1": "/training_images/equipments/set1/pen.png",
+          "wrongImageUrl2": "/training_images/equipments/set3/chair.png"
+        }
+      },
+      {
+        "questionType": "COMPREHENSION_IMAGE",
+        "difficultyLevel": 1,
+        "comprehensionImage": {
+          "questionText": "ชี้รูป ปากกา",
+          "questionVoiceUrl": "/training_sounds/comprehension-easy-1-5.wav",
+          "correctImageUrl": "/training_images/equipments/set1/pen.png",
+          "wrongImageUrl1": "/training_images/equipments/set3/chair.png",
+          "wrongImageUrl2": "/training_images/equipments/set3/comb.png"
+        }
+      },
+      {
+        "questionType": "COMPREHENSION_IMAGE",
+        "difficultyLevel": 1,
+        "comprehensionImage": {
+          "questionText": "ชี้รูป เก้าอี้",
+          "questionVoiceUrl": "",
+          "correctImageUrl": "/training_images/equipments/set3/chair.png",
+          "wrongImageUrl1": "/training_images/equipments/set3/comb.png",
+          "wrongImageUrl2": "/training_images/foods/set1/banana.png",
+          "//TODO": "//TODO: questionVoiceUrl - matching question recording is absent from public"
+        }
+      },
+      {
+        "questionType": "COMPREHENSION_IMAGE",
+        "difficultyLevel": 1,
+        "comprehensionImage": {
+          "questionText": "ชี้รูป หวี",
+          "questionVoiceUrl": "/training_sounds/comprehension-easy-1-7.wav",
+          "correctImageUrl": "/training_images/equipments/set3/comb.png",
+          "wrongImageUrl1": "/training_images/foods/set1/banana.png",
+          "wrongImageUrl2": "/training_images/foods/set3/grape.png"
+        }
+      },
+      {
+        "questionType": "COMPREHENSION_IMAGE",
+        "difficultyLevel": 1,
+        "comprehensionImage": {
+          "questionText": "ชี้รูป กล้วย",
+          "questionVoiceUrl": "",
+          "correctImageUrl": "/training_images/foods/set1/banana.png",
+          "wrongImageUrl1": "/training_images/foods/set3/grape.png",
+          "wrongImageUrl2": "/training_images/foods/set3/boiled_egg.png",
+          "//TODO": "//TODO: questionVoiceUrl - matching question recording is absent from public"
+        }
+      },
+      {
+        "questionType": "COMPREHENSION_IMAGE",
+        "difficultyLevel": 1,
+        "comprehensionImage": {
+          "questionText": "ชี้รูป องุ่น",
+          "questionVoiceUrl": "/training_sounds/comprehension-easy-1-9.wav",
+          "correctImageUrl": "/training_images/foods/set3/grape.png",
+          "wrongImageUrl1": "/training_images/foods/set3/boiled_egg.png",
+          "wrongImageUrl2": "/training_images/animals/set2/dog.png"
+        }
+      },
+      {
+        "questionType": "COMPREHENSION_IMAGE",
+        "difficultyLevel": 1,
+        "comprehensionImage": {
+          "questionText": "ชี้รูป ไข่ต้ม",
+          "questionVoiceUrl": "/training_sounds/comprehension-easy-1-10.wav",
+          "correctImageUrl": "/training_images/foods/set3/boiled_egg.png",
+          "wrongImageUrl1": "/training_images/animals/set2/dog.png",
+          "wrongImageUrl2": "/training_images/animals/set3/fish.png"
+        }
+      }
+    ],
+    "isStandardAssessment": false
+  },
+  {
+    "title": "Comprehension - Easy - Set 2",
+    "categoryName": "Comprehension",
+    "difficultyLevel": 1,
+    "questions": [
+      {
+        "questionType": "COMPREHENSION_IMAGE",
+        "difficultyLevel": 1,
+        "comprehensionImage": {
+          "questionText": "ชี้รูป แมว",
+          "questionVoiceUrl": "",
+          "correctImageUrl": "/training_images/animals/set1/cat.png",
+          "wrongImageUrl1": "/training_images/animals/set3/chicken.png",
+          "wrongImageUrl2": "/training_images/animals/set2/cow.png",
+          "//TODO": "//TODO: questionVoiceUrl - matching question recording is absent from public"
+        }
+      },
+      {
+        "questionType": "COMPREHENSION_IMAGE",
+        "difficultyLevel": 1,
+        "comprehensionImage": {
+          "questionText": "ชี้รูป ไก่",
+          "questionVoiceUrl": "/training_sounds/comprehension-easy-2-2.wav",
+          "correctImageUrl": "/training_images/animals/set3/chicken.png",
+          "wrongImageUrl1": "/training_images/animals/set2/cow.png",
+          "wrongImageUrl2": "/training_images/equipments/set3/table.png"
+        }
+      },
+      {
+        "questionType": "COMPREHENSION_IMAGE",
+        "difficultyLevel": 1,
+        "comprehensionImage": {
+          "questionText": "ชี้รูป วัว",
+          "questionVoiceUrl": "/training_sounds/comprehension-easy-2-3.wav",
+          "correctImageUrl": "/training_images/animals/set2/cow.png",
+          "wrongImageUrl1": "/training_images/equipments/set3/table.png",
+          "wrongImageUrl2": "/training_images/equipments/set1/pant.png"
+        }
+      },
+      {
+        "questionType": "COMPREHENSION_IMAGE",
+        "difficultyLevel": 1,
+        "comprehensionImage": {
+          "questionText": "ชี้รูป โต๊ะ",
+          "questionVoiceUrl": "/training_sounds/comprehension-easy-2-4.wav",
+          "correctImageUrl": "/training_images/equipments/set3/table.png",
+          "wrongImageUrl1": "/training_images/equipments/set1/pant.png",
+          "wrongImageUrl2": "/training_images/equipments/set1/car.png"
+        }
+      },
+      {
+        "questionType": "COMPREHENSION_IMAGE",
+        "difficultyLevel": 1,
+        "comprehensionImage": {
+          "questionText": "ชี้รูป กางเกง",
+          "questionVoiceUrl": "/training_sounds/comprehension-easy-2-5.wav",
+          "correctImageUrl": "/training_images/equipments/set1/pant.png",
+          "wrongImageUrl1": "/training_images/equipments/set1/car.png",
+          "wrongImageUrl2": "/training_images/equipments/set1/toothbrush.png"
+        }
+      },
+      {
+        "questionType": "COMPREHENSION_IMAGE",
+        "difficultyLevel": 1,
+        "comprehensionImage": {
+          "questionText": "ชี้รูป รถยนต์",
+          "questionVoiceUrl": "/training_sounds/comprehension-easy-2-6.wav",
+          "correctImageUrl": "/training_images/equipments/set1/car.png",
+          "wrongImageUrl1": "/training_images/equipments/set1/toothbrush.png",
+          "wrongImageUrl2": "/training_images/foods/set1/orange.png"
+        }
+      },
+      {
+        "questionType": "COMPREHENSION_IMAGE",
+        "difficultyLevel": 1,
+        "comprehensionImage": {
+          "questionText": "ชี้รูป แปรงสีฟัน",
+          "questionVoiceUrl": "/training_sounds/comprehension-easy-2-7.wav",
+          "correctImageUrl": "/training_images/equipments/set1/toothbrush.png",
+          "wrongImageUrl1": "/training_images/foods/set1/orange.png",
+          "wrongImageUrl2": "/training_images/foods/set3/pineapple.png"
+        }
+      },
+      {
+        "questionType": "COMPREHENSION_IMAGE",
+        "difficultyLevel": 1,
+        "comprehensionImage": {
+          "questionText": "ชี้รูป ส้ม",
+          "questionVoiceUrl": "/training_sounds/comprehension-easy-2-8.wav",
+          "correctImageUrl": "/training_images/foods/set1/orange.png",
+          "wrongImageUrl1": "/training_images/foods/set3/pineapple.png",
+          "wrongImageUrl2": "/training_images/foods/set1/ice-cream.png"
+        }
+      },
+      {
+        "questionType": "COMPREHENSION_IMAGE",
+        "difficultyLevel": 1,
+        "comprehensionImage": {
+          "questionText": "ชี้รูป สับปะรด",
+          "questionVoiceUrl": "/training_sounds/comprehension-easy-2-9.wav",
+          "correctImageUrl": "/training_images/foods/set3/pineapple.png",
+          "wrongImageUrl1": "/training_images/foods/set1/ice-cream.png",
+          "wrongImageUrl2": "/training_images/animals/set1/cat.png"
+        }
+      },
+      {
+        "questionType": "COMPREHENSION_IMAGE",
+        "difficultyLevel": 1,
+        "comprehensionImage": {
+          "questionText": "ชี้รูป ไอศกรีม",
+          "questionVoiceUrl": "/training_sounds/comprehension-easy-2-10.wav",
+          "correctImageUrl": "/training_images/foods/set1/ice-cream.png",
+          "wrongImageUrl1": "/training_images/animals/set1/cat.png",
+          "wrongImageUrl2": "/training_images/animals/set3/chicken.png"
+        }
+      }
+    ],
+    "isStandardAssessment": false
+  },
+  {
+    "title": "Comprehension - Easy - Set 3",
+    "categoryName": "Comprehension",
+    "difficultyLevel": 1,
+    "questions": [
+      {
+        "questionType": "COMPREHENSION_IMAGE",
+        "difficultyLevel": 1,
+        "comprehensionImage": {
+          "questionText": "ชี้รูป จระเข้",
+          "questionVoiceUrl": "/training_sounds/comprehension-easy-3-1.wav",
+          "correctImageUrl": "/training_images/animals/set2/crocodile.png",
+          "wrongImageUrl1": "/training_images/animals/set1/duck.png",
+          "wrongImageUrl2": "/training_images/animals/set1/elephant.png"
+        }
+      },
+      {
+        "questionType": "COMPREHENSION_IMAGE",
+        "difficultyLevel": 1,
+        "comprehensionImage": {
+          "questionText": "ชี้รูป เป็ด",
+          "questionVoiceUrl": "/training_sounds/comprehension-easy-3-2.wav",
+          "correctImageUrl": "/training_images/animals/set1/duck.png",
+          "wrongImageUrl1": "/training_images/animals/set1/elephant.png",
+          "wrongImageUrl2": "/training_images/equipments/set3/glass.png"
+        }
+      },
+      {
+        "questionType": "COMPREHENSION_IMAGE",
+        "difficultyLevel": 1,
+        "comprehensionImage": {
+          "questionText": "ชี้รูป ช้าง",
+          "questionVoiceUrl": "/training_sounds/comprehension-easy-3-3.wav",
+          "correctImageUrl": "/training_images/animals/set1/elephant.png",
+          "wrongImageUrl1": "/training_images/equipments/set3/glass.png",
+          "wrongImageUrl2": "/training_images/equipments/set3/fan.png"
+        }
+      },
+      {
+        "questionType": "COMPREHENSION_IMAGE",
+        "difficultyLevel": 1,
+        "comprehensionImage": {
+          "questionText": "ชี้รูป แก้วน้ำ",
+          "questionVoiceUrl": "/training_sounds/comprehension-easy-3-4.wav",
+          "correctImageUrl": "/training_images/equipments/set3/glass.png",
+          "wrongImageUrl1": "/training_images/equipments/set3/fan.png",
+          "wrongImageUrl2": "/training_images/equipments/set1/shoes.png"
+        }
+      },
+      {
+        "questionType": "COMPREHENSION_IMAGE",
+        "difficultyLevel": 1,
+        "comprehensionImage": {
+          "questionText": "ชี้รูป พัดลม",
+          "questionVoiceUrl": "",
+          "correctImageUrl": "/training_images/equipments/set3/fan.png",
+          "wrongImageUrl1": "/training_images/equipments/set1/shoes.png",
+          "wrongImageUrl2": "/training_images/equipments/set2/bed.png",
+          "//TODO": "//TODO: questionVoiceUrl - matching question recording is absent from public"
+        }
+      },
+      {
+        "questionType": "COMPREHENSION_IMAGE",
+        "difficultyLevel": 1,
+        "comprehensionImage": {
+          "questionText": "ชี้รูป รองเท้า",
+          "questionVoiceUrl": "/training_sounds/comprehension-easy-3-6.wav",
+          "correctImageUrl": "/training_images/equipments/set1/shoes.png",
+          "wrongImageUrl1": "/training_images/equipments/set2/bed.png",
+          "wrongImageUrl2": "/training_images/foods/set1/apple.png"
+        }
+      },
+      {
+        "questionType": "COMPREHENSION_IMAGE",
+        "difficultyLevel": 1,
+        "comprehensionImage": {
+          "questionText": "ชี้รูป เตียง",
+          "questionVoiceUrl": "/training_sounds/comprehension-easy-3-7.wav",
+          "correctImageUrl": "/training_images/equipments/set2/bed.png",
+          "wrongImageUrl1": "/training_images/foods/set1/apple.png",
+          "wrongImageUrl2": "/training_images/foods/set1/papaya.png"
+        }
+      },
+      {
+        "questionType": "COMPREHENSION_IMAGE",
+        "difficultyLevel": 1,
+        "comprehensionImage": {
+          "questionText": "ชี้รูป แอปเปิ้ล",
+          "questionVoiceUrl": "/training_sounds/comprehension-easy-3-8.wav",
+          "correctImageUrl": "/training_images/foods/set1/apple.png",
+          "wrongImageUrl1": "/training_images/foods/set1/papaya.png",
+          "wrongImageUrl2": "/training_images/foods/set3/orange-juice.png"
+        }
+      },
+      {
+        "questionType": "COMPREHENSION_IMAGE",
+        "difficultyLevel": 1,
+        "comprehensionImage": {
+          "questionText": "ชี้รูป มะละกอ",
+          "questionVoiceUrl": "/training_sounds/comprehension-easy-3-9.wav",
+          "correctImageUrl": "/training_images/foods/set1/papaya.png",
+          "wrongImageUrl1": "/training_images/foods/set3/orange-juice.png",
+          "wrongImageUrl2": "/training_images/animals/set2/crocodile.png"
+        }
+      },
+      {
+        "questionType": "COMPREHENSION_IMAGE",
+        "difficultyLevel": 1,
+        "comprehensionImage": {
+          "questionText": "ชี้รูป น้ำส้ม",
+          "questionVoiceUrl": "/training_sounds/comprehension-easy-3-10.wav",
+          "correctImageUrl": "/training_images/foods/set3/orange-juice.png",
+          "wrongImageUrl1": "/training_images/animals/set2/crocodile.png",
+          "wrongImageUrl2": "/training_images/animals/set1/duck.png"
+        }
+      }
+    ],
+    "isStandardAssessment": false
+  }
+]

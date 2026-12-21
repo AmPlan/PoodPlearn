@@ -28,15 +28,15 @@ export async function loginPatient(
   }
 }
 
-// Backend integration contract: POST returns { authorizationUrl } for Google OAuth.
-// Backend must allow only verified @gmail.com accounts with therapist permission,
-// create the authenticated session, then redirect to /therapist/dashboard.
-// No client-side role selection or email check grants access.
 export async function startTherapistGoogleLogin(): Promise<string> {
-  const response = await fetch("/api/v1/auth/google", {
+  const response = await fetch("/api/auth/sign-in/social", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ returnTo: "/therapist/dashboard" }),
+    body: JSON.stringify({
+      provider: "google",
+      callbackURL: "/therapist/dashboard",
+      disableRedirect: true,
+    }),
     signal: AbortSignal.timeout(15000),
   });
   if (!response.ok) {
@@ -44,8 +44,11 @@ export async function startTherapistGoogleLogin(): Promise<string> {
       ? "ระบบเข้าสู่ระบบด้วย Google ยังไม่พร้อม กรุณาติดต่อผู้ดูแลระบบ"
       : "เข้าสู่ระบบด้วย Google ไม่สำเร็จ กรุณาลองอีกครั้ง");
   }
-  const data = await response.json();
-  const url = new URL(data.authorizationUrl);
+  const data = (await response.json()) as { url?: unknown };
+  if (typeof data.url !== "string") {
+    throw new Error("ระบบเข้าสู่ระบบด้วย Google ยังไม่พร้อม กรุณาติดต่อผู้ดูแลระบบ");
+  }
+  const url = new URL(data.url);
   if (url.protocol !== "https:" || url.hostname !== "accounts.google.com") {
     throw new Error("ระบบเข้าสู่ระบบด้วย Google ยังไม่พร้อม กรุณาติดต่อผู้ดูแลระบบ");
   }

@@ -1,6 +1,6 @@
-export type DifficultyLevelValue = 1 | 2 | 3;
+export type DifficultyLevelValue = 0 | 1 | 2 | 3;
 
-export type SeedCategoryName = "Naming" | "Comprehension" | "Repetition" | "Spontaneous";
+export type SeedCategoryName = "Mixed" | "Naming" | "Comprehension" | "Repetition" | "Spontaneous";
 
 export type NamingQuestionSeed = {
   questionType: "NAMING";
@@ -53,7 +53,7 @@ export type SpontaneousQuestionSeed = {
   difficultyLevel: DifficultyLevelValue;
   spontaneous: {
     correctAnswer: string | null;
-    correctAnswerVoiceUrl: string | null;
+    correctAnswerVoiceUrl: string;
     questionText: string;
     questionVoiceUrl: string;
     customCondition: string | null;

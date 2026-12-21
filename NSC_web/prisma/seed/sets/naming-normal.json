@@ -1,0 +1,613 @@
+[
+  {
+    "title": "Household Items - Medium",
+    "categoryName": "Naming",
+    "difficultyLevel": 2,
+    "questions": [
+      {
+        "questionType": "NAMING",
+        "difficultyLevel": 2,
+        "naming": {
+          "correctAnswer": "กระเป๋า",
+          "correctAnswerVoiceUrl": "/training_sounds/equipments/set1/bag.wav",
+          "imageUrl": "/training_images/equipments/set1/bag.png",
+          "hint1Text": "ของใช้สำหรับใส่สิ่งของต่างๆ มีสายสะพายหรือหูหิ้ว",
+          "hint1VoiceUrl": "/training_sounds/hints/equipments/set1/bag_hint_1.wav",
+          "hint2Text": "ขึ้นต้นด้วยคำว่า \"กระ\"",
+          "hint2VoiceUrl": "/training_sounds/hints/equipments/set1/bag_hint_2.wav"
+        }
+      },
+      {
+        "questionType": "NAMING",
+        "difficultyLevel": 2,
+        "naming": {
+          "correctAnswer": "รถ",
+          "correctAnswerVoiceUrl": "/training_sounds/equipments/set1/car.wav",
+          "imageUrl": "/training_images/equipments/set1/car.png",
+          "hint1Text": "ยานพาหนะมี 4 ล้อ ใช้ขับขี่เดินทางไปที่ต่างๆ",
+          "hint1VoiceUrl": "/training_sounds/hints/equipments/set1/car_hint_1.wav",
+          "hint2Text": "ขึ้นต้นด้วยพยัญชนะ ร",
+          "hint2VoiceUrl": "/training_sounds/hints/equipments/set1/car_hint_2.wav"
+        }
+      },
+      {
+        "questionType": "NAMING",
+        "difficultyLevel": 2,
+        "naming": {
+          "correctAnswer": "ส้อม",
+          "correctAnswerVoiceUrl": "/training_sounds/equipments/set1/fork.wav",
+          "imageUrl": "/training_images/equipments/set1/fork.png",
+          "hint1Text": "ของใช้สำหรับจิ้มอาหาร มักใช้คู่กับช้อน",
+          "hint1VoiceUrl": "/training_sounds/hints/equipments/set1/fork_hint_1.wav",
+          "hint2Text": "ขึ้นต้นด้วยพยัญชนะ ส",
+          "hint2VoiceUrl": "/training_sounds/hints/equipments/set1/fork_hint_2.wav"
+        }
+      },
+      {
+        "questionType": "NAMING",
+        "difficultyLevel": 2,
+        "naming": {
+          "correctAnswer": "กระทะ",
+          "correctAnswerVoiceUrl": "/training_sounds/equipments/set1/frying_pan.wav",
+          "imageUrl": "/training_images/equipments/set1/frying_pan.png",
+          "hint1Text": "เครื่องครัวก้นตื้น ใช้สำหรับผัดหรือทอดอาหาร",
+          "hint1VoiceUrl": "/training_sounds/hints/equipments/set1/frying_pan_hint_1.wav",
+          "hint2Text": "ขึ้นต้นด้วยคำว่า \"กระ\"",
+          "hint2VoiceUrl": "/training_sounds/hints/equipments/set1/frying_pan_hint_2.wav"
+        }
+      },
+      {
+        "questionType": "NAMING",
+        "difficultyLevel": 2,
+        "naming": {
+          "correctAnswer": "กาน้ำร้อน",
+          "correctAnswerVoiceUrl": "/training_sounds/equipments/set1/kettle.wav",
+          "imageUrl": "/training_images/equipments/set1/kettle.png",
+          "hint1Text": "เครื่องใช้ไฟฟ้าหรือภาชนะ สำหรับต้มน้ำให้เดือด",
+          "hint1VoiceUrl": "/training_sounds/hints/equipments/set1/kettle_hint_1.wav",
+          "hint2Text": "ขึ้นต้นด้วยคำว่า \"กา\"",
+          "hint2VoiceUrl": "/training_sounds/hints/equipments/set1/kettle_hint_2.wav"
+        }
+      },
+      {
+        "questionType": "NAMING",
+        "difficultyLevel": 2,
+        "naming": {
+          "correctAnswer": "มีด",
+          "correctAnswerVoiceUrl": "/training_sounds/equipments/set1/knife.wav",
+          "imageUrl": "/training_images/equipments/set1/knife.png",
+          "hint1Text": "ของมีคม มีด้ามจับ ใช้สำหรับหั่นหรือปอกสิ่งของ",
+          "hint1VoiceUrl": "/training_sounds/hints/equipments/set1/knife_hint_1.wav",
+          "hint2Text": "ขึ้นต้นด้วยพยัญชนะ ม",
+          "hint2VoiceUrl": "/training_sounds/hints/equipments/set1/knife_hint_2.wav"
+        }
+      },
+      {
+        "questionType": "NAMING",
+        "difficultyLevel": 2,
+        "naming": {
+          "correctAnswer": "ไมโครเวฟ",
+          "correctAnswerVoiceUrl": "/training_sounds/equipments/set1/microwave.wav",
+          "imageUrl": "/training_images/equipments/set1/microwave.png",
+          "hint1Text": "ตู้สี่เหลี่ยม ใช้สำหรับอุ่นอาหารให้ร้อนอย่างรวดเร็ว",
+          "hint1VoiceUrl": "/training_sounds/hints/equipments/set1/microwave_hint_1.wav",
+          "hint2Text": "ขึ้นต้นด้วยคำว่า \"ไม\"",
+          "hint2VoiceUrl": "/training_sounds/hints/equipments/set1/microwave_hint_2.wav"
+        }
+      },
+      {
+        "questionType": "NAMING",
+        "difficultyLevel": 2,
+        "naming": {
+          "correctAnswer": "กางเกง",
+          "correctAnswerVoiceUrl": "/training_sounds/equipments/set1/pant.wav",
+          "imageUrl": "/training_images/equipments/set1/pant.png",
+          "hint1Text": "เครื่องแต่งกายท่อนล่าง มีทั้งขาสั้นและขายาว",
+          "hint1VoiceUrl": "/training_sounds/hints/equipments/set1/pant_hint_1.wav",
+          "hint2Text": "ขึ้นต้นด้วยคำว่า \"กาง\"",
+          "hint2VoiceUrl": "/training_sounds/hints/equipments/set1/pant_hint_2.wav"
+        }
+      },
+      {
+        "questionType": "NAMING",
+        "difficultyLevel": 2,
+        "naming": {
+          "correctAnswer": "ปากกา",
+          "correctAnswerVoiceUrl": "/training_sounds/equipments/set1/pen.wav",
+          "imageUrl": "/training_images/equipments/set1/pen.png",
+          "hint1Text": "เครื่องเขียนที่มีน้ำหมึกอยู่ข้างใน ใช้ขีดเขียนตัวหนังสือ",
+          "hint1VoiceUrl": "/training_sounds/hints/equipments/set1/pen_hint_1.wav",
+          "hint2Text": "ขึ้นต้นด้วยคำว่า \"ปาก\"",
+          "hint2VoiceUrl": "/training_sounds/hints/equipments/set1/pen_hint_2.wav"
+        }
+      },
+      {
+        "questionType": "NAMING",
+        "difficultyLevel": 2,
+        "naming": {
+          "correctAnswer": "ตู้เย็น",
+          "correctAnswerVoiceUrl": "/training_sounds/equipments/set1/refrigerator.wav",
+          "imageUrl": "/training_images/equipments/set1/refrigerator.png",
+          "hint1Text": "เครื่องใช้ไฟฟ้าที่ทำความเย็น ช่วยเก็บรักษาอาหารไม่ให้เสีย",
+          "hint1VoiceUrl": "/training_sounds/hints/equipments/set1/refrigerator_hint_1.wav",
+          "hint2Text": "ขึ้นต้นด้วยคำว่า \"ตู้\"",
+          "hint2VoiceUrl": "/training_sounds/hints/equipments/set1/refrigerator_hint_2.wav"
+        }
+      },
+      {
+        "questionType": "NAMING",
+        "difficultyLevel": 2,
+        "naming": {
+          "correctAnswer": "รองเท้า",
+          "correctAnswerVoiceUrl": "/training_sounds/equipments/set1/shoes.wav",
+          "imageUrl": "/training_images/equipments/set1/shoes.png",
+          "hint1Text": "ของใช้สำหรับสวมใส่ที่เท้า เพื่อป้องกันอันตรายเวลาเดิน",
+          "hint1VoiceUrl": "/training_sounds/hints/equipments/set1/shoes_hint_1.wav",
+          "hint2Text": "ขึ้นต้นด้วยคำว่า \"รอง\"",
+          "hint2VoiceUrl": "/training_sounds/hints/equipments/set1/shoes_hint_2.wav"
+        }
+      },
+      {
+        "questionType": "NAMING",
+        "difficultyLevel": 2,
+        "naming": {
+          "correctAnswer": "ถุงเท้า",
+          "correctAnswerVoiceUrl": "/training_sounds/equipments/set1/socks.wav",
+          "imageUrl": "/training_images/equipments/set1/socks.png",
+          "hint1Text": "สิ่งที่ทำจากผ้า ใช้สวมใส่ที่เท้าก่อนใส่รองเท้า",
+          "hint1VoiceUrl": "/training_sounds/hints/equipments/set1/socks_hint_1.wav",
+          "hint2Text": "ขึ้นต้นด้วยคำว่า \"ถุง\"",
+          "hint2VoiceUrl": "/training_sounds/hints/equipments/set1/socks_hint_2.wav"
+        }
+      },
+      {
+        "questionType": "NAMING",
+        "difficultyLevel": 2,
+        "naming": {
+          "correctAnswer": "แปรงสีฟัน",
+          "correctAnswerVoiceUrl": "/training_sounds/equipments/set1/toothbrush.wav",
+          "imageUrl": "/training_images/equipments/set1/toothbrush.png",
+          "hint1Text": "ของใช้ส่วนตัวที่มีขนแปรง ใช้ทำความสะอาดช่องปาก",
+          "hint1VoiceUrl": "/training_sounds/hints/equipments/set1/toothbrush_hint_1.wav",
+          "hint2Text": "ขึ้นต้นด้วยคำว่า \"แปรง\"",
+          "hint2VoiceUrl": "/training_sounds/hints/equipments/set1/toothbrush_hint_2.wav"
+        }
+      },
+      {
+        "questionType": "NAMING",
+        "difficultyLevel": 2,
+        "naming": {
+          "correctAnswer": "ยาสีฟัน",
+          "correctAnswerVoiceUrl": "/training_sounds/equipments/set1/toothpaste.wav",
+          "imageUrl": "/training_images/equipments/set1/toothpaste.png",
+          "hint1Text": "สิ่งที่เราบีบลงบนแปรง เพื่อใช้ทำความสะอาดฟันให้หอมสดชื่น",
+          "hint1VoiceUrl": "/training_sounds/hints/equipments/set1/toothpaste_hint_1.wav",
+          "hint2Text": "ขึ้นต้นด้วยคำว่า \"ยา\"",
+          "hint2VoiceUrl": "/training_sounds/hints/equipments/set1/toothpaste_hint_2.wav"
+        }
+      },
+      {
+        "questionType": "NAMING",
+        "difficultyLevel": 2,
+        "naming": {
+          "correctAnswer": "ร่ม",
+          "correctAnswerVoiceUrl": "/training_sounds/equipments/set1/umbrella.wav",
+          "imageUrl": "/training_images/equipments/set1/umbrella.png",
+          "hint1Text": "ของใช้ที่มีด้ามจับและกางออกได้ ใช้สำหรับกันแดดและกันฝน",
+          "hint1VoiceUrl": "/training_sounds/hints/equipments/set1/umbrella_hint_1.wav",
+          "hint2Text": "ขึ้นต้นด้วยพยัญชนะ ร",
+          "hint2VoiceUrl": "/training_sounds/hints/equipments/set1/umbrella_hint_2.wav"
+        }
+      }
+    ],
+    "isStandardAssessment": false
+  },
+  {
+    "title": "Household Items - Medium - Set 2",
+    "categoryName": "Naming",
+    "difficultyLevel": 2,
+    "questions": [
+      {
+        "questionType": "NAMING",
+        "difficultyLevel": 2,
+        "naming": {
+          "correctAnswer": "ถ้วย",
+          "correctAnswerVoiceUrl": "/training_sounds/equipments/set2/bowl.wav",
+          "imageUrl": "/training_images/equipments/set2/bowl.png",
+          "hint1Text": "",
+          "hint1VoiceUrl": "",
+          "hint2Text": "",
+          "hint2VoiceUrl": ""
+        }
+      },
+      {
+        "questionType": "NAMING",
+        "difficultyLevel": 2,
+        "naming": {
+          "correctAnswer": "ขันน้ำ",
+          "correctAnswerVoiceUrl": "/training_sounds/equipments/set2/water-basin.wav",
+          "imageUrl": "/training_images/equipments/set2/water-basin.png",
+          "hint1Text": "",
+          "hint1VoiceUrl": "",
+          "hint2Text": "",
+          "hint2VoiceUrl": ""
+        }
+      },
+      {
+        "questionType": "NAMING",
+        "difficultyLevel": 2,
+        "naming": {
+          "correctAnswer": "ถังขยะ",
+          "correctAnswerVoiceUrl": "/training_sounds/equipments/set2/trash.wav",
+          "imageUrl": "/training_images/equipments/set2/trash.png",
+          "hint1Text": "",
+          "hint1VoiceUrl": "",
+          "hint2Text": "",
+          "hint2VoiceUrl": ""
+        }
+      },
+      {
+        "questionType": "NAMING",
+        "difficultyLevel": 2,
+        "naming": {
+          "correctAnswer": "ฝักบัว",
+          "correctAnswerVoiceUrl": "/training_sounds/equipments/set2/shower.wav",
+          "imageUrl": "/training_images/equipments/set2/shower.png",
+          "hint1Text": "",
+          "hint1VoiceUrl": "",
+          "hint2Text": "",
+          "hint2VoiceUrl": ""
+        }
+      },
+      {
+        "questionType": "NAMING",
+        "difficultyLevel": 2,
+        "naming": {
+          "correctAnswer": "กระดาษทิชชู่",
+          "correctAnswerVoiceUrl": "/training_sounds/equipments/set2/tissue.wav",
+          "imageUrl": "/training_images/equipments/set2/tissue.png",
+          "hint1Text": "",
+          "hint1VoiceUrl": "",
+          "hint2Text": "",
+          "hint2VoiceUrl": ""
+        }
+      },
+      {
+        "questionType": "NAMING",
+        "difficultyLevel": 2,
+        "naming": {
+          "correctAnswer": "ชักโครก",
+          "correctAnswerVoiceUrl": "/training_sounds/equipments/set2/toilet.wav",
+          "imageUrl": "/training_images/equipments/set2/toilet.png",
+          "hint1Text": "",
+          "hint1VoiceUrl": "",
+          "hint2Text": "",
+          "hint2VoiceUrl": ""
+        }
+      },
+      {
+        "questionType": "NAMING",
+        "difficultyLevel": 2,
+        "naming": {
+          "correctAnswer": "เตียง",
+          "correctAnswerVoiceUrl": "/training_sounds/equipments/set2/bed.wav",
+          "imageUrl": "/training_images/equipments/set2/bed.png",
+          "hint1Text": "",
+          "hint1VoiceUrl": "",
+          "hint2Text": "",
+          "hint2VoiceUrl": ""
+        }
+      },
+      {
+        "questionType": "NAMING",
+        "difficultyLevel": 2,
+        "naming": {
+          "correctAnswer": "แว่นตา",
+          "correctAnswerVoiceUrl": "/training_sounds/equipments/set2/glasses.wav",
+          "imageUrl": "/training_images/equipments/set2/glasses.png",
+          "hint1Text": "",
+          "hint1VoiceUrl": "",
+          "hint2Text": "",
+          "hint2VoiceUrl": ""
+        }
+      },
+      {
+        "questionType": "NAMING",
+        "difficultyLevel": 2,
+        "naming": {
+          "correctAnswer": "ผ้าห่ม",
+          "correctAnswerVoiceUrl": "/training_sounds/equipments/set2/blanket.wav",
+          "imageUrl": "/training_images/equipments/set2/blanket.png",
+          "hint1Text": "",
+          "hint1VoiceUrl": "",
+          "hint2Text": "",
+          "hint2VoiceUrl": ""
+        }
+      },
+      {
+        "questionType": "NAMING",
+        "difficultyLevel": 2,
+        "naming": {
+          "correctAnswer": "โคมไฟ",
+          "correctAnswerVoiceUrl": "/training_sounds/equipments/set2/lamp.wav",
+          "imageUrl": "/training_images/equipments/set2/lamp.png",
+          "hint1Text": "",
+          "hint1VoiceUrl": "",
+          "hint2Text": "",
+          "hint2VoiceUrl": ""
+        }
+      },
+      {
+        "questionType": "NAMING",
+        "difficultyLevel": 2,
+        "naming": {
+          "correctAnswer": "ไม้กวาด",
+          "correctAnswerVoiceUrl": "/training_sounds/equipments/set2/broom.wav",
+          "imageUrl": "/training_images/equipments/set2/broom.png",
+          "hint1Text": "",
+          "hint1VoiceUrl": "",
+          "hint2Text": "",
+          "hint2VoiceUrl": ""
+        }
+      },
+      {
+        "questionType": "NAMING",
+        "difficultyLevel": 2,
+        "naming": {
+          "correctAnswer": "ตู้เสื้อผ้า",
+          "correctAnswerVoiceUrl": "/training_sounds/equipments/set2/wardrobe.wav",
+          "imageUrl": "/training_images/equipments/set2/wardrobe.png",
+          "hint1Text": "",
+          "hint1VoiceUrl": "",
+          "hint2Text": "",
+          "hint2VoiceUrl": ""
+        }
+      },
+      {
+        "questionType": "NAMING",
+        "difficultyLevel": 2,
+        "naming": {
+          "correctAnswer": "กุญแจ",
+          "correctAnswerVoiceUrl": "/training_sounds/equipments/set2/key.wav",
+          "imageUrl": "/training_images/equipments/set2/key.png",
+          "hint1Text": "",
+          "hint1VoiceUrl": "",
+          "hint2Text": "",
+          "hint2VoiceUrl": ""
+        }
+      },
+      {
+        "questionType": "NAMING",
+        "difficultyLevel": 2,
+        "naming": {
+          "correctAnswer": "เสื้อ",
+          "correctAnswerVoiceUrl": "/training_sounds/equipments/set2/shirt.wav",
+          "imageUrl": "/training_images/equipments/set2/shirt.png",
+          "hint1Text": "",
+          "hint1VoiceUrl": "",
+          "hint2Text": "",
+          "hint2VoiceUrl": ""
+        }
+      },
+      {
+        "questionType": "NAMING",
+        "difficultyLevel": 2,
+        "naming": {
+          "correctAnswer": "ผ้าเช็ดตัว",
+          "correctAnswerVoiceUrl": "",
+          "imageUrl": "",
+          "hint1Text": "",
+          "hint1VoiceUrl": "",
+          "hint2Text": "",
+          "hint2VoiceUrl": "",
+          "//TODO": "//TODO: imageUrl - matching image is absent from public; //TODO: correctAnswerVoiceUrl - matching answer recording is absent from public"
+        }
+      }
+    ],
+    "isStandardAssessment": false
+  },
+  {
+    "title": "Household Items - Medium - Set 3",
+    "categoryName": "Naming",
+    "difficultyLevel": 2,
+    "questions": [
+      {
+        "questionType": "NAMING",
+        "difficultyLevel": 2,
+        "naming": {
+          "correctAnswer": "ผ้าเช็ดตัว",
+          "correctAnswerVoiceUrl": "",
+          "imageUrl": "",
+          "hint1Text": "",
+          "hint1VoiceUrl": "",
+          "hint2Text": "",
+          "hint2VoiceUrl": "",
+          "//TODO": "//TODO: imageUrl - matching image is absent from public; //TODO: correctAnswerVoiceUrl - matching answer recording is absent from public"
+        }
+      },
+      {
+        "questionType": "NAMING",
+        "difficultyLevel": 2,
+        "naming": {
+          "correctAnswer": "หวี",
+          "correctAnswerVoiceUrl": "/training_sounds/equipments/set3/comb.wav",
+          "imageUrl": "/training_images/equipments/set3/comb.png",
+          "hint1Text": "",
+          "hint1VoiceUrl": "",
+          "hint2Text": "",
+          "hint2VoiceUrl": ""
+        }
+      },
+      {
+        "questionType": "NAMING",
+        "difficultyLevel": 2,
+        "naming": {
+          "correctAnswer": "สบู่",
+          "correctAnswerVoiceUrl": "/training_sounds/equipments/set3/soap.wav",
+          "imageUrl": "/training_images/equipments/set3/soap.png",
+          "hint1Text": "",
+          "hint1VoiceUrl": "",
+          "hint2Text": "",
+          "hint2VoiceUrl": ""
+        }
+      },
+      {
+        "questionType": "NAMING",
+        "difficultyLevel": 2,
+        "naming": {
+          "correctAnswer": "กระจก",
+          "correctAnswerVoiceUrl": "/training_sounds/equipments/set3/mirror.wav",
+          "imageUrl": "/training_images/equipments/set3/mirror.png",
+          "hint1Text": "",
+          "hint1VoiceUrl": "",
+          "hint2Text": "",
+          "hint2VoiceUrl": ""
+        }
+      },
+      {
+        "questionType": "NAMING",
+        "difficultyLevel": 2,
+        "naming": {
+          "correctAnswer": "โต๊ะ",
+          "correctAnswerVoiceUrl": "/training_sounds/equipments/set3/table.wav",
+          "imageUrl": "/training_images/equipments/set3/table.png",
+          "hint1Text": "",
+          "hint1VoiceUrl": "",
+          "hint2Text": "",
+          "hint2VoiceUrl": ""
+        }
+      },
+      {
+        "questionType": "NAMING",
+        "difficultyLevel": 2,
+        "naming": {
+          "correctAnswer": "เก้าอี้",
+          "correctAnswerVoiceUrl": "/training_sounds/equipments/set3/chair.wav",
+          "imageUrl": "/training_images/equipments/set3/chair.png",
+          "hint1Text": "",
+          "hint1VoiceUrl": "",
+          "hint2Text": "",
+          "hint2VoiceUrl": ""
+        }
+      },
+      {
+        "questionType": "NAMING",
+        "difficultyLevel": 2,
+        "naming": {
+          "correctAnswer": "หมอน",
+          "correctAnswerVoiceUrl": "/training_sounds/equipments/set3/pillow.wav",
+          "imageUrl": "/training_images/equipments/set3/pillow.png",
+          "hint1Text": "",
+          "hint1VoiceUrl": "",
+          "hint2Text": "",
+          "hint2VoiceUrl": ""
+        }
+      },
+      {
+        "questionType": "NAMING",
+        "difficultyLevel": 2,
+        "naming": {
+          "correctAnswer": "พัดลม",
+          "correctAnswerVoiceUrl": "/training_sounds/equipments/set3/fan.wav",
+          "imageUrl": "/training_images/equipments/set3/fan.png",
+          "hint1Text": "",
+          "hint1VoiceUrl": "",
+          "hint2Text": "",
+          "hint2VoiceUrl": ""
+        }
+      },
+      {
+        "questionType": "NAMING",
+        "difficultyLevel": 2,
+        "naming": {
+          "correctAnswer": "โทรทัศน์",
+          "correctAnswerVoiceUrl": "/training_sounds/equipments/set3/television.wav",
+          "imageUrl": "/training_images/equipments/set3/television.png",
+          "hint1Text": "",
+          "hint1VoiceUrl": "",
+          "hint2Text": "",
+          "hint2VoiceUrl": ""
+        }
+      },
+      {
+        "questionType": "NAMING",
+        "difficultyLevel": 2,
+        "naming": {
+          "correctAnswer": "โทรศัพท์",
+          "correctAnswerVoiceUrl": "/training_sounds/equipments/set3/telephone.wav",
+          "imageUrl": "/training_images/equipments/set3/telephone.png",
+          "hint1Text": "",
+          "hint1VoiceUrl": "",
+          "hint2Text": "",
+          "hint2VoiceUrl": ""
+        }
+      },
+      {
+        "questionType": "NAMING",
+        "difficultyLevel": 2,
+        "naming": {
+          "correctAnswer": "นาฬิกา",
+          "correctAnswerVoiceUrl": "/training_sounds/equipments/set3/watch.wav",
+          "imageUrl": "/training_images/equipments/set3/watch.png",
+          "hint1Text": "",
+          "hint1VoiceUrl": "",
+          "hint2Text": "",
+          "hint2VoiceUrl": ""
+        }
+      },
+      {
+        "questionType": "NAMING",
+        "difficultyLevel": 2,
+        "naming": {
+          "correctAnswer": "ช้อน",
+          "correctAnswerVoiceUrl": "/training_sounds/equipments/set3/spoon.wav",
+          "imageUrl": "/training_images/equipments/set3/spoon.png",
+          "hint1Text": "",
+          "hint1VoiceUrl": "",
+          "hint2Text": "",
+          "hint2VoiceUrl": ""
+        }
+      },
+      {
+        "questionType": "NAMING",
+        "difficultyLevel": 2,
+        "naming": {
+          "correctAnswer": "แก้วน้ำ",
+          "correctAnswerVoiceUrl": "/training_sounds/equipments/set3/glass.wav",
+          "imageUrl": "/training_images/equipments/set3/glass.png",
+          "hint1Text": "",
+          "hint1VoiceUrl": "",
+          "hint2Text": "",
+          "hint2VoiceUrl": ""
+        }
+      },
+      {
+        "questionType": "NAMING",
+        "difficultyLevel": 2,
+        "naming": {
+          "correctAnswer": "จาน",
+          "correctAnswerVoiceUrl": "/training_sounds/equipments/set3/plate.wav",
+          "imageUrl": "/training_images/equipments/set3/plate.png",
+          "hint1Text": "",
+          "hint1VoiceUrl": "",
+          "hint2Text": "",
+          "hint2VoiceUrl": ""
+        }
+      },
+      {
+        "questionType": "NAMING",
+        "difficultyLevel": 2,
+        "naming": {
+          "correctAnswer": "ยา",
+          "correctAnswerVoiceUrl": "/training_sounds/equipments/set3/medicine.wav",
+          "imageUrl": "/training_images/equipments/set3/medicine.png",
+          "hint1Text": "",
+          "hint1VoiceUrl": "",
+          "hint2Text": "",
+          "hint2VoiceUrl": ""
+        }
+      }
+    ],
+    "isStandardAssessment": false
+  }
+]

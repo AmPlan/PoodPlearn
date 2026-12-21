@@ -1,0 +1,325 @@
+{
+  "title": "Standard Assessment - Workbook",
+  "categoryName": "Mixed",
+  "difficultyLevel": 0,
+  "isStandardAssessment": true,
+  "questions": [
+    {
+      "questionType": "SPONTANEOUS",
+      "difficultyLevel": 1,
+      "spontaneous": {
+        "correctAnswer": null,
+        "correctAnswerVoiceUrl": "",
+        "questionText": "คุณชื่ออะไร",
+        "questionVoiceUrl": "/training_sounds/spontaneous/questions/yourself/spontaneous-yourself-1-001.wav",
+        "customCondition": "patientName"
+      }
+    },
+    {
+      "questionType": "SPONTANEOUS",
+      "difficultyLevel": 1,
+      "spontaneous": {
+        "correctAnswer": null,
+        "correctAnswerVoiceUrl": "",
+        "questionText": "คุณนามสกุลอะไร",
+        "questionVoiceUrl": "/training_sounds/spontaneous/questions/yourself/spontaneous-yourself-1-002.wav",
+        "customCondition": "patientLastName"
+      }
+    },
+    {
+      "questionType": "SPONTANEOUS",
+      "difficultyLevel": 1,
+      "spontaneous": {
+        "correctAnswer": null,
+        "correctAnswerVoiceUrl": "",
+        "questionText": "บ้านของคุณอยู่ที่จังหวัดอะไร",
+        "questionVoiceUrl": "/training_sounds/spontaneous/questions/yourself/spontaneous-yourself-1-003.wav",
+        "customCondition": "patientProvince"
+      }
+    },
+    {
+      "questionType": "SPONTANEOUS",
+      "difficultyLevel": 1,
+      "spontaneous": {
+        "correctAnswer": "เจ็ด",
+        "correctAnswerVoiceUrl": "/training_sounds/spontaneous/answers/yourself/spontaneous-answer-yourself-1-009.wav",
+        "questionText": "หนึ่งสัปดาห์มีกี่วัน",
+        "questionVoiceUrl": "/training_sounds/spontaneous/questions/yourself/spontaneous-yourself-1-009.wav",
+        "customCondition": null
+      }
+    },
+    {
+      "questionType": "SPONTANEOUS",
+      "difficultyLevel": 2,
+      "spontaneous": {
+        "correctAnswer": "เค็ม",
+        "correctAnswerVoiceUrl": "/training_sounds/spontaneous/answers/fill/spontaneous-answer-fill-1-001.wav",
+        "questionText": "เกลือมีรส…",
+        "questionVoiceUrl": "/training_sounds/spontaneous/questions/fill/spontaneous-fill-1-001.wav",
+        "customCondition": null
+      }
+    },
+    {
+      "questionType": "SPONTANEOUS",
+      "difficultyLevel": 3,
+      "spontaneous": {
+        "correctAnswer": "กิน",
+        "correctAnswerVoiceUrl": "/training_sounds/spontaneous/answers/question/spontaneous-answer-question-1-003.wav",
+        "questionText": "คุณทำอะไรเมื่อหิวข้าว",
+        "questionVoiceUrl": "/training_sounds/spontaneous/questions/question/spontaneous-question-1-003.wav",
+        "customCondition": null
+      }
+    },
+    {
+      "questionType": "COMPREHENSION_IMAGE",
+      "difficultyLevel": 1,
+      "comprehensionImage": {
+        "questionText": "กล้วย",
+        "questionVoiceUrl": "/training_sounds/foods/set1/banana.wav",
+        "correctImageUrl": "/training_images/foods/set1/banana.png",
+        "wrongImageUrl1": "/training_images/foods/set1/orange.png",
+        "wrongImageUrl2": "/training_images/foods/set1/strawberry.png"
+      }
+    },
+    {
+      "questionType": "COMPREHENSION_IMAGE",
+      "difficultyLevel": 1,
+      "comprehensionImage": {
+        "questionText": "เก้าอี้",
+        "questionVoiceUrl": "/training_sounds/equipments/set3/chair.wav",
+        "correctImageUrl": "/training_images/equipments/set3/chair.png",
+        "wrongImageUrl1": "/training_images/equipments/set3/spoon.png",
+        "wrongImageUrl2": "/training_images/equipments/set3/plate.png"
+      }
+    },
+    {
+      "questionType": "COMPREHENSION_IMAGE",
+      "difficultyLevel": 1,
+      "comprehensionImage": {
+        "questionText": "แมว",
+        "questionVoiceUrl": "/training_sounds/animals/set1/cat.wav",
+        "correctImageUrl": "/training_images/animals/set1/cat.png",
+        "wrongImageUrl1": "/training_images/animals/set3/sheep.png",
+        "wrongImageUrl2": "/training_images/animals/set1/elephant.png"
+      }
+    },
+    {
+      "questionType": "COMPREHENSION_IMAGE",
+      "difficultyLevel": 1,
+      "comprehensionImage": {
+        "questionText": "พัดลม",
+        "questionVoiceUrl": "/training_sounds/equipments/set3/fan.wav",
+        "correctImageUrl": "/training_images/equipments/set3/fan.png",
+        "wrongImageUrl1": "/training_images/equipments/set2/scissor.png",
+        "wrongImageUrl2": "/training_images/equipments/set3/comb.png"
+      }
+    },
+    {
+      "questionType": "COMPREHENSION",
+      "difficultyLevel": 3,
+      "comprehension": {
+        "customCondition": null,
+        "correctAnswer": false,
+        "questionText": "ช้างตัวเล็กกว่ามด ใช่หรือไม่",
+        "questionVoiceUrl": "/training_sounds/comprehension/hard/set1/comprehension-hard-1-001.wav"
+      }
+    },
+    {
+      "questionType": "COMPREHENSION",
+      "difficultyLevel": 3,
+      "comprehension": {
+        "customCondition": null,
+        "correctAnswer": false,
+        "questionText": "เดือนพฤษภาคมมาก่อนเดือนมีนาคม ใช่หรือไม่",
+        "questionVoiceUrl": "/training_sounds/comprehension/hard/set2/comprehension-hard-2-010.wav"
+      }
+    },
+    {
+      "questionType": "COMPREHENSION",
+      "difficultyLevel": 3,
+      "comprehension": {
+        "customCondition": null,
+        "correctAnswer": false,
+        "questionText": "คุณกินส้มโดยไม่ปลอกเปลือก ใช่หรือไม่",
+        "questionVoiceUrl": "/training_sounds/comprehension/hard/set3/comprehension-hard-3-009.wav"
+      }
+    },
+    {
+      "questionType": "COMPREHENSION",
+      "difficultyLevel": 3,
+      "comprehension": {
+        "customCondition": null,
+        "correctAnswer": false,
+        "questionText": "อากาศร้อนมากในช่วงเดือนธันวาคม ใช่หรือไม่",
+        "questionVoiceUrl": "/training_sounds/comprehension/hard/set3/comprehension-hard-3-010.wav"
+      }
+    },
+    {
+      "questionType": "COMPREHENSION",
+      "difficultyLevel": 2,
+      "comprehension": {
+        "customCondition": "isMale",
+        "correctAnswer": null,
+        "questionText": "คุณเป็น ผู้ชาย ใช่หรือไม่",
+        "questionVoiceUrl": "/training_sounds/comprehension/normal/set1/comprehension-normal-1-002.wav"
+      }
+    },
+    {
+      "questionType": "COMPREHENSION",
+      "difficultyLevel": 2,
+      "comprehension": {
+        "customCondition": "isFromLampang",
+        "correctAnswer": null,
+        "questionText": "บ้านของคุณอยู่ที่ ลำปาง ใช่หรือไม่",
+        "questionVoiceUrl": "/training_sounds/comprehension/normal/set1/comprehension-normal-1-005.wav"
+      }
+    },
+    {
+      "questionType": "REPETITION",
+      "difficultyLevel": 1,
+      "repetition": {
+        "text": "เตียง",
+        "textVoiceUrl": "/training_sounds/equipments/set2/bed.wav"
+      }
+    },
+    {
+      "questionType": "REPETITION",
+      "difficultyLevel": 1,
+      "repetition": {
+        "text": "แตงโม",
+        "textVoiceUrl": "/training_sounds/foods/set2/watermelon.wav"
+      }
+    },
+    {
+      "questionType": "REPETITION",
+      "difficultyLevel": 1,
+      "repetition": {
+        "text": "โทรศัพท์",
+        "textVoiceUrl": "/training_sounds/equipments/set3/phone.wav"
+      }
+    },
+    {
+      "questionType": "REPETITION",
+      "difficultyLevel": 2,
+      "repetition": {
+        "text": "รถติดบนถนน",
+        "textVoiceUrl": "/training_sounds/repetition/phrases/set3/phrase-3-010.wav"
+      }
+    },
+    {
+      "questionType": "REPETITION",
+      "difficultyLevel": 3,
+      "repetition": {
+        "text": "เมื่อคืนฝนตกหนักมาก",
+        "textVoiceUrl": "/training_sounds/repetition/sentences/set3/sentence-3-002.wav"
+      }
+    },
+    {
+      "questionType": "REPETITION",
+      "difficultyLevel": 3,
+      "repetition": {
+        "text": "แม่ไปซื้อกับข้าวที่ตลาด",
+        "textVoiceUrl": "/training_sounds/repetition/sentences/set2/sentence-2-006.wav"
+      }
+    },
+    {
+      "questionType": "REPETITION",
+      "difficultyLevel": 3,
+      "repetition": {
+        "text": "การฝึกพูดทุกวันช่วยให้พูดเก่งขึ้น",
+        "textVoiceUrl": "/training_sounds/repetition/sentences/set3/sentence-3-010.wav"
+      }
+    },
+    {
+      "questionType": "NAMING",
+      "difficultyLevel": 1,
+      "naming": {
+        "correctAnswer": "แมว",
+        "correctAnswerVoiceUrl": "/training_sounds/animals/set1/cat.wav",
+        "imageUrl": "/training_images/animals/set1/cat.png",
+        "hint1Text": "สัตว์เลี้ยงขนปุย ร้องเหมียวๆ และจับหนูเก่ง",
+        "hint1VoiceUrl": "/training_sounds/hints/animals/set1/cat_hint_1.wav",
+        "hint2Text": "ขึ้นต้นด้วยพยัญชนะ ม",
+        "hint2VoiceUrl": "/training_sounds/hints/animals/set1/cat_hint_2.wav"
+      }
+    },
+    {
+      "questionType": "NAMING",
+      "difficultyLevel": 1,
+      "naming": {
+        "correctAnswer": "จระเข้",
+        "correctAnswerVoiceUrl": "/training_sounds/animals/set2/crocodile.wav",
+        "imageUrl": "/training_images/animals/set2/crocodile.png",
+        "hint1Text": "สัตว์เลื้อยคลานครึ่งบกครึ่งน้ำตัวใหญ่ หนังหนาและขรุขระ ปากยาว ฟันแหลมคม",
+        "hint1VoiceUrl": "/training_sounds/hints/animals/set2/crocodile_hint_1.wav",
+        "hint2Text": "ขึ้นต้นด้วยคำว่า \"จระ\"",
+        "hint2VoiceUrl": "/training_sounds/hints/animals/set2/crocodile_hint_2.wav"
+      }
+    },
+    {
+      "questionType": "NAMING",
+      "difficultyLevel": 2,
+      "naming": {
+        "correctAnswer": "กางเกง",
+        "correctAnswerVoiceUrl": "/training_sounds/equipments/set1/pant.wav",
+        "imageUrl": "/training_images/equipments/set1/pant.png",
+        "hint1Text": "เครื่องแต่งกายสำหรับสวมใส่ท่อนล่าง มีสองขา",
+        "hint1VoiceUrl": "/training_sounds/hints/equipments/set1/pant_hint_1.wav",
+        "hint2Text": "ขึ้นต้นด้วยคำว่า \"กาง\"",
+        "hint2VoiceUrl": "/training_sounds/hints/equipments/set1/pant_hint_2.wav"
+      }
+    },
+    {
+      "questionType": "NAMING",
+      "difficultyLevel": 2,
+      "naming": {
+        "correctAnswer": "หวี",
+        "correctAnswerVoiceUrl": "/training_sounds/equipments/set3/comb.wav",
+        "imageUrl": "/training_images/equipments/set3/comb.png",
+        "hint1Text": "ของใช้ที่มีซี่ถี่ๆ เรียงกัน ใช้สำหรับสางผมหรือจัดทรงผมให้เรียบร้อย",
+        "hint1VoiceUrl": "/training_sounds/hints/equipments/set3/comb_hint_1.wav",
+        "hint2Text": "ขึ้นต้นด้วยพยัญชนะ ห",
+        "hint2VoiceUrl": "/training_sounds/hints/equipments/set3/comb_hint_2.wav"
+      }
+    },
+    {
+      "questionType": "NAMING",
+      "difficultyLevel": 2,
+      "naming": {
+        "correctAnswer": "โทรศัพท์",
+        "correctAnswerVoiceUrl": "/training_sounds/equipments/set3/phone.wav",
+        "imageUrl": "/training_images/equipments/set3/phone.png",
+        "hint1Text": "อุปกรณ์สื่อสารที่ใช้พูดคุยติดต่อกันจากระยะไกล และในปัจจุบันใช้เล่นอินเทอร์เน็ตได้ด้วย",
+        "hint1VoiceUrl": "/training_sounds/hints/equipments/set3/phone_hint_1.wav",
+        "hint2Text": "ขึ้นต้นด้วยคำว่า \"โทร\"",
+        "hint2VoiceUrl": "/training_sounds/hints/equipments/set3/phone_hint_2.wav"
+      }
+    },
+    {
+      "questionType": "NAMING",
+      "difficultyLevel": 3,
+      "naming": {
+        "correctAnswer": "แอปเปิ้ล",
+        "correctAnswerVoiceUrl": "/training_sounds/foods/set1/apple.wav",
+        "imageUrl": "/training_images/foods/set1/apple.png",
+        "hint1Text": "ผลไม้เมืองหนาวทรงกลม เปลือกมักมีสีแดงหรือสีเขียว เนื้อด้านในกรอบอร่อย",
+        "hint1VoiceUrl": "/training_sounds/hints/foods/set1/apple_hint_1.wav",
+        "hint2Text": "ขึ้นต้นด้วยคำว่า \"แอป\"",
+        "hint2VoiceUrl": "/training_sounds/hints/foods/set1/apple_hint_2.wav"
+      }
+    },
+    {
+      "questionType": "NAMING",
+      "difficultyLevel": 3,
+      "naming": {
+        "correctAnswer": "ไข่",
+        "correctAnswerVoiceUrl": "/training_sounds/foods/set3/boiled_egg.wav",
+        "imageUrl": "/training_images/foods/set3/boiled_egg.png",
+        "hint1Text": "เมนูอาหารที่ทำโดยการนำไข่ทั้งฟองไปต้มในน้ำร้อนจนสุก ต้องเคาะและปอกเปลือกก่อนกิน",
+        "hint1VoiceUrl": "/training_sounds/hints/foods/set3/boiled_egg_hint_1.wav",
+        "hint2Text": "ขึ้นต้นด้วยคำว่า \"ไข่\"",
+        "hint2VoiceUrl": "/training_sounds/hints/foods/set3/boiled_egg_hint_2.wav"
+      }
+    }
+  ]
+}

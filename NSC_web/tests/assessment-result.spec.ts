@@ -10,7 +10,7 @@ test("shows the saved summary when the assessment is already completed", async (
     await route.fulfill({
       contentType: "application/json",
       body: JSON.stringify({
-        data: { assessment: { assessmentResultId: 42, setId: 2 } },
+        data: { assessment: { assessmentResultId: 42, setId: 1 } },
       }),
     });
   });
@@ -28,10 +28,10 @@ test("shows the saved summary when the assessment is already completed", async (
         assessment: {
           assessmentResultId: 42,
           patientId: 1,
-          setId: 2,
+          setId: 1,
           endedAt: "2026-12-05T00:00:00.000Z",
           trainingSet: {
-            setId: 2,
+            setId: 1,
             title: "แบบทดสอบตัวอย่าง",
             isStandardAssessment: true,
           },

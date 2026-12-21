@@ -1,0 +1,379 @@
+[
+  {
+    "title": "Spontaneous - Easy",
+    "categoryName": "Spontaneous",
+    "difficultyLevel": 1,
+    "questions": [
+      {
+        "questionType": "SPONTANEOUS",
+        "difficultyLevel": 1,
+        "spontaneous": {
+          "correctAnswer": null,
+          "correctAnswerVoiceUrl": "",
+          "questionText": "คุณชื่ออะไร",
+          "questionVoiceUrl": "",
+          "customCondition": "patientName",
+          "//TODO": "//TODO: questionVoiceUrl - matching question recording is absent from public"
+        }
+      },
+      {
+        "questionType": "SPONTANEOUS",
+        "difficultyLevel": 1,
+        "spontaneous": {
+          "correctAnswer": null,
+          "correctAnswerVoiceUrl": "",
+          "questionText": "คุณนามสกุลอะไร",
+          "questionVoiceUrl": "",
+          "customCondition": "patientLastName",
+          "//TODO": "//TODO: questionVoiceUrl - matching question recording is absent from public"
+        }
+      },
+      {
+        "questionType": "SPONTANEOUS",
+        "difficultyLevel": 1,
+        "spontaneous": {
+          "correctAnswer": null,
+          "correctAnswerVoiceUrl": "",
+          "questionText": "บ้านของคุณอยู่ที่จังหวัดอะไร",
+          "questionVoiceUrl": "",
+          "customCondition": "patientProvince",
+          "//TODO": "//TODO: questionVoiceUrl - matching question recording is absent from public"
+        }
+      },
+      {
+        "questionType": "SPONTANEOUS",
+        "difficultyLevel": 1,
+        "spontaneous": {
+          "correctAnswer": null,
+          "correctAnswerVoiceUrl": "",
+          "questionText": "คุณเป็นผู้หญิงหรือผู้ชาย",
+          "questionVoiceUrl": "/training_sounds/spontaneous-easy-1-4.wav",
+          "customCondition": null
+        }
+      },
+      {
+        "questionType": "SPONTANEOUS",
+        "difficultyLevel": 1,
+        "spontaneous": {
+          "correctAnswer": null,
+          "correctAnswerVoiceUrl": "",
+          "questionText": "คุณมีอาชีพอะไร",
+          "questionVoiceUrl": "/training_sounds/spontaneous-easy-1-5.wav",
+          "customCondition": null
+        }
+      },
+      {
+        "questionType": "SPONTANEOUS",
+        "difficultyLevel": 1,
+        "spontaneous": {
+          "correctAnswer": null,
+          "correctAnswerVoiceUrl": "",
+          "questionText": "คุณเกิดวันที่เท่าไหร่",
+          "questionVoiceUrl": "/training_sounds/spontaneous-easy-1-6.wav",
+          "customCondition": null
+        }
+      },
+      {
+        "questionType": "SPONTANEOUS",
+        "difficultyLevel": 1,
+        "spontaneous": {
+          "correctAnswer": null,
+          "correctAnswerVoiceUrl": "",
+          "questionText": "คุณเกิดเดือนอะไร",
+          "questionVoiceUrl": "/training_sounds/spontaneous-easy-1-7.wav",
+          "customCondition": null
+        }
+      },
+      {
+        "questionType": "SPONTANEOUS",
+        "difficultyLevel": 1,
+        "spontaneous": {
+          "correctAnswer": null,
+          "correctAnswerVoiceUrl": "",
+          "questionText": "คุณเกิดปีพ.ศ.อะไร",
+          "questionVoiceUrl": "/training_sounds/spontaneous-easy-1-8.wav",
+          "customCondition": null
+        }
+      },
+      {
+        "questionType": "SPONTANEOUS",
+        "difficultyLevel": 1,
+        "spontaneous": {
+          "correctAnswer": "เจ็ดวัน",
+          "correctAnswerVoiceUrl": "/training_sounds/spontaneous/answers/fill/spontaneous-answer-fill-1-001.wav",
+          "questionText": "หนึ่งสัปดาห์มีกี่วัน",
+          "questionVoiceUrl": "",
+          "customCondition": null,
+          "//TODO": "//TODO: questionVoiceUrl - matching question recording is absent from public"
+        }
+      },
+      {
+        "questionType": "SPONTANEOUS",
+        "difficultyLevel": 1,
+        "spontaneous": {
+          "correctAnswer": "สิบสองเดือน",
+          "correctAnswerVoiceUrl": "",
+          "questionText": "หนึ่งปีมีกี่เดือน",
+          "questionVoiceUrl": "/training_sounds/spontaneous-easy-1-10.wav",
+          "customCondition": null,
+          "//TODO": "//TODO: correctAnswerVoiceUrl - matching answer recording is absent from public"
+        }
+      }
+    ],
+    "isStandardAssessment": false
+  },
+  {
+    "title": "Spontaneous - Easy - Set 2",
+    "categoryName": "Spontaneous",
+    "difficultyLevel": 1,
+    "questions": [
+      {
+        "questionType": "SPONTANEOUS",
+        "difficultyLevel": 1,
+        "spontaneous": {
+          "correctAnswer": null,
+          "correctAnswerVoiceUrl": "",
+          "questionText": "คุณชื่ออะไร",
+          "questionVoiceUrl": "",
+          "customCondition": "patientName",
+          "//TODO": "//TODO: questionVoiceUrl - matching question recording is absent from public"
+        }
+      },
+      {
+        "questionType": "SPONTANEOUS",
+        "difficultyLevel": 1,
+        "spontaneous": {
+          "correctAnswer": null,
+          "correctAnswerVoiceUrl": "",
+          "questionText": "คุณนามสกุลอะไร",
+          "questionVoiceUrl": "",
+          "customCondition": "patientLastName",
+          "//TODO": "//TODO: questionVoiceUrl - matching question recording is absent from public"
+        }
+      },
+      {
+        "questionType": "SPONTANEOUS",
+        "difficultyLevel": 1,
+        "spontaneous": {
+          "correctAnswer": null,
+          "correctAnswerVoiceUrl": "",
+          "questionText": "บ้านของคุณอยู่ที่จังหวัดอะไร",
+          "questionVoiceUrl": "",
+          "customCondition": "patientProvince",
+          "//TODO": "//TODO: questionVoiceUrl - matching question recording is absent from public"
+        }
+      },
+      {
+        "questionType": "SPONTANEOUS",
+        "difficultyLevel": 1,
+        "spontaneous": {
+          "correctAnswer": null,
+          "correctAnswerVoiceUrl": "",
+          "questionText": "คุณเป็นผู้ชายหรือผู้หญิง",
+          "questionVoiceUrl": "/training_sounds/spontaneous-easy-2-4.wav",
+          "customCondition": null
+        }
+      },
+      {
+        "questionType": "SPONTANEOUS",
+        "difficultyLevel": 1,
+        "spontaneous": {
+          "correctAnswer": null,
+          "correctAnswerVoiceUrl": "",
+          "questionText": "คุณมีอาชีพอะไร",
+          "questionVoiceUrl": "",
+          "customCondition": null,
+          "//TODO": "//TODO: questionVoiceUrl - matching question recording is absent from public"
+        }
+      },
+      {
+        "questionType": "SPONTANEOUS",
+        "difficultyLevel": 1,
+        "spontaneous": {
+          "correctAnswer": null,
+          "correctAnswerVoiceUrl": "",
+          "questionText": "คุณเกิดวันที่เท่าไหร่",
+          "questionVoiceUrl": "",
+          "customCondition": null,
+          "//TODO": "//TODO: questionVoiceUrl - matching question recording is absent from public"
+        }
+      },
+      {
+        "questionType": "SPONTANEOUS",
+        "difficultyLevel": 1,
+        "spontaneous": {
+          "correctAnswer": null,
+          "correctAnswerVoiceUrl": "",
+          "questionText": "คุณเกิดเดือนอะไร",
+          "questionVoiceUrl": "",
+          "customCondition": null,
+          "//TODO": "//TODO: questionVoiceUrl - matching question recording is absent from public"
+        }
+      },
+      {
+        "questionType": "SPONTANEOUS",
+        "difficultyLevel": 1,
+        "spontaneous": {
+          "correctAnswer": null,
+          "correctAnswerVoiceUrl": "",
+          "questionText": "คุณเกิดปีพ.ศ.อะไร",
+          "questionVoiceUrl": "",
+          "customCondition": null,
+          "//TODO": "//TODO: questionVoiceUrl - matching question recording is absent from public"
+        }
+      },
+      {
+        "questionType": "SPONTANEOUS",
+        "difficultyLevel": 1,
+        "spontaneous": {
+          "correctAnswer": "เจ็ดวัน",
+          "correctAnswerVoiceUrl": "/training_sounds/spontaneous/answers/fill/spontaneous-answer-fill-1-001.wav",
+          "questionText": "หนึ่งสัปดาห์มีกี่วัน",
+          "questionVoiceUrl": "",
+          "customCondition": null,
+          "//TODO": "//TODO: questionVoiceUrl - matching question recording is absent from public"
+        }
+      },
+      {
+        "questionType": "SPONTANEOUS",
+        "difficultyLevel": 1,
+        "spontaneous": {
+          "correctAnswer": "สิบสองเดือน",
+          "correctAnswerVoiceUrl": "",
+          "questionText": "หนึ่งปีมีกี่เดือน",
+          "questionVoiceUrl": "",
+          "customCondition": null,
+          "//TODO": "//TODO: questionVoiceUrl - matching question recording is absent from public; //TODO: correctAnswerVoiceUrl - matching answer recording is absent from public"
+        }
+      }
+    ],
+    "isStandardAssessment": false
+  },
+  {
+    "title": "Spontaneous - Easy - Set 3",
+    "categoryName": "Spontaneous",
+    "difficultyLevel": 1,
+    "questions": [
+      {
+        "questionType": "SPONTANEOUS",
+        "difficultyLevel": 1,
+        "spontaneous": {
+          "correctAnswer": null,
+          "correctAnswerVoiceUrl": "",
+          "questionText": "คุณชื่ออะไร",
+          "questionVoiceUrl": "",
+          "customCondition": "patientName",
+          "//TODO": "//TODO: questionVoiceUrl - matching question recording is absent from public"
+        }
+      },
+      {
+        "questionType": "SPONTANEOUS",
+        "difficultyLevel": 1,
+        "spontaneous": {
+          "correctAnswer": null,
+          "correctAnswerVoiceUrl": "",
+          "questionText": "คุณนามสกุลอะไร",
+          "questionVoiceUrl": "",
+          "customCondition": "patientLastName",
+          "//TODO": "//TODO: questionVoiceUrl - matching question recording is absent from public"
+        }
+      },
+      {
+        "questionType": "SPONTANEOUS",
+        "difficultyLevel": 1,
+        "spontaneous": {
+          "correctAnswer": null,
+          "correctAnswerVoiceUrl": "",
+          "questionText": "บ้านของคุณอยู่ที่จังหวัดอะไร",
+          "questionVoiceUrl": "",
+          "customCondition": "patientProvince",
+          "//TODO": "//TODO: questionVoiceUrl - matching question recording is absent from public"
+        }
+      },
+      {
+        "questionType": "SPONTANEOUS",
+        "difficultyLevel": 1,
+        "spontaneous": {
+          "correctAnswer": null,
+          "correctAnswerVoiceUrl": "",
+          "questionText": "คุณเป็นเพศอะไร",
+          "questionVoiceUrl": "/training_sounds/spontaneous-easy-3-4.wav",
+          "customCondition": null
+        }
+      },
+      {
+        "questionType": "SPONTANEOUS",
+        "difficultyLevel": 1,
+        "spontaneous": {
+          "correctAnswer": null,
+          "correctAnswerVoiceUrl": "",
+          "questionText": "คุณมีอาชีพอะไร",
+          "questionVoiceUrl": "",
+          "customCondition": null,
+          "//TODO": "//TODO: questionVoiceUrl - matching question recording is absent from public"
+        }
+      },
+      {
+        "questionType": "SPONTANEOUS",
+        "difficultyLevel": 1,
+        "spontaneous": {
+          "correctAnswer": null,
+          "correctAnswerVoiceUrl": "",
+          "questionText": "คุณเกิดวันที่เท่าไหร่",
+          "questionVoiceUrl": "",
+          "customCondition": null,
+          "//TODO": "//TODO: questionVoiceUrl - matching question recording is absent from public"
+        }
+      },
+      {
+        "questionType": "SPONTANEOUS",
+        "difficultyLevel": 1,
+        "spontaneous": {
+          "correctAnswer": null,
+          "correctAnswerVoiceUrl": "",
+          "questionText": "คุณเกิดเดือนอะไร",
+          "questionVoiceUrl": "",
+          "customCondition": null,
+          "//TODO": "//TODO: questionVoiceUrl - matching question recording is absent from public"
+        }
+      },
+      {
+        "questionType": "SPONTANEOUS",
+        "difficultyLevel": 1,
+        "spontaneous": {
+          "correctAnswer": null,
+          "correctAnswerVoiceUrl": "",
+          "questionText": "คุณเกิดปีพ.ศ.อะไร",
+          "questionVoiceUrl": "",
+          "customCondition": null,
+          "//TODO": "//TODO: questionVoiceUrl - matching question recording is absent from public"
+        }
+      },
+      {
+        "questionType": "SPONTANEOUS",
+        "difficultyLevel": 1,
+        "spontaneous": {
+          "correctAnswer": "เจ็ดวัน",
+          "correctAnswerVoiceUrl": "/training_sounds/spontaneous/answers/fill/spontaneous-answer-fill-1-001.wav",
+          "questionText": "หนึ่งสัปดาห์มีกี่วัน",
+          "questionVoiceUrl": "",
+          "customCondition": null,
+          "//TODO": "//TODO: questionVoiceUrl - matching question recording is absent from public"
+        }
+      },
+      {
+        "questionType": "SPONTANEOUS",
+        "difficultyLevel": 1,
+        "spontaneous": {
+          "correctAnswer": "สิบสองเดือน",
+          "correctAnswerVoiceUrl": "",
+          "questionText": "หนึ่งปีมีกี่เดือน",
+          "questionVoiceUrl": "",
+          "customCondition": null,
+          "//TODO": "//TODO: questionVoiceUrl - matching question recording is absent from public; //TODO: correctAnswerVoiceUrl - matching answer recording is absent from public"
+        }
+      }
+    ],
+    "isStandardAssessment": false
+  }
+]

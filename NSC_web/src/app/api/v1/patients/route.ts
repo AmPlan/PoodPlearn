@@ -11,21 +11,21 @@ import { ACCOUNT_REGEX, isValidGender } from '@/lib/shared/utils/patientDataUtil
 // ---------------------------------------------------------------------------
 
 type CreatePatientBody = {
-  account?: string;
-  password?: string;
-  patientFirstName?: string;
-  patientLastName?: string;
-  gender?: 'MALE' | 'FEMALE' | 'OTHER';
-  dateOfBirth?: string;
-  occupation?: string;
-  province?: string;
+  account: string;
+  password: string;
+  patientFirstName: string;
+  patientLastName: string;
+  gender: 'MALE' | 'FEMALE' | 'OTHER';
+  dateOfBirth: string;
+  occupation: string;
+  province: string;
   note?: string;
-  caregiverFirstName?: string;
-  caregiverLastName?: string;
-  caregiverRelationship?: string;
-  caregiverTelephone?: string;
+  caregiverFirstName: string;
+  caregiverLastName: string;
+  caregiverRelationship: string;
+  caregiverTelephone: string;
   familyStatus: string;
-  householdMembersCount?: number | string;
+  householdMembersCount: number | string;
   childrenCount: string;
   postcode: string;
 };
@@ -170,7 +170,7 @@ function toPatientResponse(patient: Prisma.PatientGetPayload<{ select: typeof PA
     ...rest,
     user: {
       ...user,
-      account: user.email.replace(emailDomain, ''),
+      account: user.email.toLowerCase().replace(emailDomain, ''),
     },
     recentSessions: sessionResults
       .filter((result) => result.sessionCategoryResult !== null)
@@ -318,7 +318,7 @@ export const POST = withAuth(["THERAPIST", "ADMIN"], async(req, _session) => {
     if (validationError) return validationError;
 
     const existingUser = await prisma.user.findFirst({
-      where: { email: getEmail(patientInput.account) },
+      where: { email: getEmail(patientInput.account.toLowerCase()) },
     });
 
     if (existingUser) {
@@ -330,8 +330,8 @@ export const POST = withAuth(["THERAPIST", "ADMIN"], async(req, _session) => {
 
     const userResult = await auth.api.signUpEmail({
       body: {
-        name: patientInput.account,
-        email: getEmail(patientInput.account),
+        name: patientInput.account.toLowerCase(),
+        email: getEmail(patientInput.account.toLowerCase()),
         password: patientInput.password,
       },
       headers: await headers(),

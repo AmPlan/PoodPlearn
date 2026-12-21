@@ -1,45 +1,47 @@
-import { trainingSets as namingEasy } from "./sets/naming-easy";
-import { trainingSets as namingNormal } from "./sets/naming-normal";
-import { trainingSets as namingHard } from "./sets/naming-hard";
-import { trainingSets as comprehensionEasy } from "./sets/comprehension-easy";
-import { trainingSets as comprehensionNormal } from "./sets/comprehension-normal";
-import { trainingSets as comprehensionHard } from "./sets/comprehension-hard";
-import { trainingSets as spontaneousEasy } from "./sets/spontaneous-easy";
-import { trainingSets as spontaneousNormal } from "./sets/spontaneous-normal";
-import { trainingSets as spontaneousHard } from "./sets/spontaneous-hard";
-import { trainingSets as repetitionEasy } from "./sets/repetition-easy";
-import { trainingSets as repetitionNormal } from "./sets/repetition-normal";
-import { trainingSets as repetitionHard } from "./sets/repetition-hard";
-import { standardAssessmentSeed } from "./sets/assessment01";
+import namingEasyData from "./sets/naming-easy.json";
+import namingNormalData from "./sets/naming-normal.json";
+import namingHardData from "./sets/naming-hard.json";
+import comprehensionEasyData from "./sets/comprehension-easy.json";
+import comprehensionNormalData from "./sets/comprehension-normal.json";
+import comprehensionHardData from "./sets/comprehension-hard.json";
+import spontaneousEasyData from "./sets/spontaneous-easy.json";
+import spontaneousNormalData from "./sets/spontaneous-normal.json";
+import spontaneousHardData from "./sets/spontaneous-hard.json";
+import repetitionEasyData from "./sets/repetition-easy.json";
+import repetitionNormalData from "./sets/repetition-normal.json";
+import repetitionHardData from "./sets/repetition-hard.json";
+import standardAssessmentData from "./sets/assessment01.json";
+import { buildTrainingSetFromJson, buildTrainingSetsFromJson } from "./builders";
 export type { SeedQuestion, SeedTrainingSet } from "./types";
 
 export const seedCategories = [
+  "Mixed",
   "Naming",
   "Repetition",
   "Comprehension",
   "Spontaneous",
-  "Mixed",
 ] as const;
 
 export const seedDifficultyLevels = [
+  { difficultyLevel: 0, difficultyName: "Mixed" },
   { difficultyLevel: 1, difficultyName: "Easy" },
   { difficultyLevel: 2, difficultyName: "Medium" },
   { difficultyLevel: 3, difficultyName: "Hard" },
 ] as const;
 
-export { standardAssessmentSeed };
+export const standardAssessmentSeed = buildTrainingSetFromJson(standardAssessmentData);
 
-export const trainingSetSeeds = [
-  ...namingEasy,
-  ...namingNormal,
-  ...namingHard,
-  ...comprehensionEasy,
-  ...comprehensionNormal,
-  ...comprehensionHard,
-  ...spontaneousEasy,
-  ...spontaneousNormal,
-  ...spontaneousHard,
-  ...repetitionEasy,
-  ...repetitionNormal,
-  ...repetitionHard,
-];
+export const trainingSetSeeds = buildTrainingSetsFromJson([
+  ...namingEasyData,
+  ...namingNormalData,
+  ...namingHardData,
+  ...comprehensionEasyData,
+  ...comprehensionNormalData,
+  ...comprehensionHardData,
+  ...spontaneousEasyData,
+  ...spontaneousNormalData,
+  ...spontaneousHardData,
+  ...repetitionEasyData,
+  ...repetitionNormalData,
+  ...repetitionHardData,
+]);

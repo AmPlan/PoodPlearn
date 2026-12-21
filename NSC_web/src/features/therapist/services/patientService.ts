@@ -214,11 +214,12 @@ export async function createPatient(
 
 export async function updatePatientProfile(
   patientId: string,
-  patientProfile: PatientProfile
+  patientProfile: PatientProfile,
+  password?: string,
 ): Promise<TherapistServiceResult<TherapistPatientDetail>> {
   const payload = {
     account: patientProfile.patientCode,
-    password: patientProfile.patientCode,
+    ...(password?.trim() ? { password: password.trim() } : {}),
     patientFirstName: patientProfile.firstName,
     patientLastName: patientProfile.lastName,
     gender:

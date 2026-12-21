@@ -1,0 +1,386 @@
+[
+  {
+    "title": "Spontaneous - Hard",
+    "categoryName": "Spontaneous",
+    "difficultyLevel": 3,
+    "questions": [
+      {
+        "questionType": "SPONTANEOUS",
+        "difficultyLevel": 3,
+        "spontaneous": {
+          "correctAnswer": "แต่ง",
+          "correctAnswerVoiceUrl": "",
+          "questionText": "ไก่งามเพราะขน คนงามเพราะ…",
+          "questionVoiceUrl": "/training_sounds/spontaneous-hard-1-1.wav",
+          "customCondition": null,
+          "//TODO": "//TODO: correctAnswerVoiceUrl - matching answer recording is absent from public"
+        }
+      },
+      {
+        "questionType": "SPONTANEOUS",
+        "difficultyLevel": 3,
+        "spontaneous": {
+          "correctAnswer": "เสื่อ",
+          "correctAnswerVoiceUrl": "",
+          "questionText": "คนรักเท่าผืนหนัง คนชังเท่าผืน…",
+          "questionVoiceUrl": "/training_sounds/spontaneous-hard-1-2.wav",
+          "customCondition": null,
+          "//TODO": "//TODO: correctAnswerVoiceUrl - matching answer recording is absent from public"
+        }
+      },
+      {
+        "questionType": "SPONTANEOUS",
+        "difficultyLevel": 3,
+        "spontaneous": {
+          "correctAnswer": "กินข้าว",
+          "correctAnswerVoiceUrl": "",
+          "questionText": "คุณทำอะไรเมื่อหิวข้าว",
+          "questionVoiceUrl": "",
+          "customCondition": null,
+          "//TODO": "//TODO: questionVoiceUrl - matching question recording is absent from public; //TODO: correctAnswerVoiceUrl - matching answer recording is absent from public"
+        }
+      },
+      {
+        "questionType": "SPONTANEOUS",
+        "difficultyLevel": 3,
+        "spontaneous": {
+          "correctAnswer": "ทิศตะวันออก",
+          "correctAnswerVoiceUrl": "",
+          "questionText": "ดวงอาทิตย์ขึ้นทางทิศไหน",
+          "questionVoiceUrl": "/training_sounds/spontaneous-hard-1-4.wav",
+          "customCondition": null,
+          "//TODO": "//TODO: correctAnswerVoiceUrl - matching answer recording is absent from public"
+        }
+      },
+      {
+        "questionType": "SPONTANEOUS",
+        "difficultyLevel": 3,
+        "spontaneous": {
+          "correctAnswer": "สิบนิ้ว",
+          "correctAnswerVoiceUrl": "",
+          "questionText": "เรามีนิ้วมือทั้งหมดกี่นิ้ว",
+          "questionVoiceUrl": "/training_sounds/spontaneous-hard-1-5.wav",
+          "customCondition": null,
+          "//TODO": "//TODO: correctAnswerVoiceUrl - matching answer recording is absent from public"
+        }
+      },
+      {
+        "questionType": "SPONTANEOUS",
+        "difficultyLevel": 3,
+        "spontaneous": {
+          "correctAnswer": "แปรงสีฟัน",
+          "correctAnswerVoiceUrl": "",
+          "questionText": "คุณใช้อะไรแปรงฟัน",
+          "questionVoiceUrl": "/training_sounds/spontaneous-hard-1-6.wav",
+          "customCondition": null,
+          "//TODO": "//TODO: correctAnswerVoiceUrl - matching answer recording is absent from public"
+        }
+      },
+      {
+        "questionType": "SPONTANEOUS",
+        "difficultyLevel": 3,
+        "spontaneous": {
+          "correctAnswer": "ยี่สิบสี่ชั่วโมง",
+          "correctAnswerVoiceUrl": "",
+          "questionText": "หนึ่งวันมีกี่ชั่วโมง",
+          "questionVoiceUrl": "/training_sounds/spontaneous-hard-1-7.wav",
+          "customCondition": null,
+          "//TODO": "//TODO: correctAnswerVoiceUrl - matching answer recording is absent from public"
+        }
+      },
+      {
+        "questionType": "SPONTANEOUS",
+        "difficultyLevel": 3,
+        "spontaneous": {
+          "correctAnswer": "โรงพยาบาล",
+          "correctAnswerVoiceUrl": "",
+          "questionText": "เมื่อไม่สบาย ต้องไปที่ไหน",
+          "questionVoiceUrl": "/training_sounds/spontaneous-hard-1-8.wav",
+          "customCondition": null,
+          "//TODO": "//TODO: correctAnswerVoiceUrl - matching answer recording is absent from public"
+        }
+      },
+      {
+        "questionType": "SPONTANEOUS",
+        "difficultyLevel": 3,
+        "spontaneous": {
+          "correctAnswer": "สถานีรถไฟ",
+          "correctAnswerVoiceUrl": "",
+          "questionText": "ถ้าอยากขึ้นรถไฟต้องไปที่ไหน",
+          "questionVoiceUrl": "/training_sounds/spontaneous-hard-1-9.wav",
+          "customCondition": null,
+          "//TODO": "//TODO: correctAnswerVoiceUrl - matching answer recording is absent from public"
+        }
+      },
+      {
+        "questionType": "SPONTANEOUS",
+        "difficultyLevel": 3,
+        "spontaneous": {
+          "correctAnswer": "ภาคเหนือ",
+          "correctAnswerVoiceUrl": "",
+          "questionText": "จังหวัดลำปางอยู่ภาคอะไรของประเทศไทย",
+          "questionVoiceUrl": "/training_sounds/spontaneous-hard-1-10.wav",
+          "customCondition": null,
+          "//TODO": "//TODO: correctAnswerVoiceUrl - matching answer recording is absent from public"
+        }
+      }
+    ],
+    "isStandardAssessment": false
+  },
+  {
+    "title": "Spontaneous - Hard - Set 2",
+    "categoryName": "Spontaneous",
+    "difficultyLevel": 3,
+    "questions": [
+      {
+        "questionType": "SPONTANEOUS",
+        "difficultyLevel": 3,
+        "spontaneous": {
+          "correctAnswer": "แม่",
+          "correctAnswerVoiceUrl": "",
+          "questionText": "ดูช้างให้ดูหาง ดูนางให้ดู…",
+          "questionVoiceUrl": "/training_sounds/spontaneous-hard-2-1.wav",
+          "customCondition": null,
+          "//TODO": "//TODO: correctAnswerVoiceUrl - matching answer recording is absent from public"
+        }
+      },
+      {
+        "questionType": "SPONTANEOUS",
+        "difficultyLevel": 3,
+        "spontaneous": {
+          "correctAnswer": "ตาย",
+          "correctAnswerVoiceUrl": "",
+          "questionText": "น้ำร้อนปลาเป็น น้ำเย็นปลา…",
+          "questionVoiceUrl": "/training_sounds/spontaneous-hard-2-2.wav",
+          "customCondition": null,
+          "//TODO": "//TODO: correctAnswerVoiceUrl - matching answer recording is absent from public"
+        }
+      },
+      {
+        "questionType": "SPONTANEOUS",
+        "difficultyLevel": 3,
+        "spontaneous": {
+          "correctAnswer": "นอนหลับ",
+          "correctAnswerVoiceUrl": "",
+          "questionText": "คุณทำอะไรเมื่อง่วง",
+          "questionVoiceUrl": "/training_sounds/spontaneous-hard-2-3.wav",
+          "customCondition": null,
+          "//TODO": "//TODO: correctAnswerVoiceUrl - matching answer recording is absent from public"
+        }
+      },
+      {
+        "questionType": "SPONTANEOUS",
+        "difficultyLevel": 3,
+        "spontaneous": {
+          "correctAnswer": "ทิศตะวันตก",
+          "correctAnswerVoiceUrl": "",
+          "questionText": "ดวงอาทิตย์ตกทางทิศไหน",
+          "questionVoiceUrl": "/training_sounds/spontaneous-hard-2-4.wav",
+          "customCondition": null,
+          "//TODO": "//TODO: correctAnswerVoiceUrl - matching answer recording is absent from public"
+        }
+      },
+      {
+        "questionType": "SPONTANEOUS",
+        "difficultyLevel": 3,
+        "spontaneous": {
+          "correctAnswer": "ตอนเย็น",
+          "correctAnswerVoiceUrl": "",
+          "questionText": "ดวงอาทิตย์ตกตอนไหน",
+          "questionVoiceUrl": "/training_sounds/spontaneous-hard-2-5.wav",
+          "customCondition": null,
+          "//TODO": "//TODO: correctAnswerVoiceUrl - matching answer recording is absent from public"
+        }
+      },
+      {
+        "questionType": "SPONTANEOUS",
+        "difficultyLevel": 3,
+        "spontaneous": {
+          "correctAnswer": "สิบสองฟอง",
+          "correctAnswerVoiceUrl": "",
+          "questionText": "ไข่หนึ่งโหลมีกี่ฟอง",
+          "questionVoiceUrl": "/training_sounds/spontaneous-hard-2-6.wav",
+          "customCondition": null,
+          "//TODO": "//TODO: correctAnswerVoiceUrl - matching answer recording is absent from public"
+        }
+      },
+      {
+        "questionType": "SPONTANEOUS",
+        "difficultyLevel": 3,
+        "spontaneous": {
+          "correctAnswer": "หกสิบนาที",
+          "correctAnswerVoiceUrl": "",
+          "questionText": "หนึ่งชั่วโมงมีกี่นาที",
+          "questionVoiceUrl": "/training_sounds/spontaneous-hard-2-7.wav",
+          "customCondition": null,
+          "//TODO": "//TODO: correctAnswerVoiceUrl - matching answer recording is absent from public"
+        }
+      },
+      {
+        "questionType": "SPONTANEOUS",
+        "difficultyLevel": 3,
+        "spontaneous": {
+          "correctAnswer": "โรงเรียน",
+          "correctAnswerVoiceUrl": "",
+          "questionText": "เด็กนักเรียนเรียนหนังสือที่ไหน",
+          "questionVoiceUrl": "/training_sounds/spontaneous-hard-2-8.wav",
+          "customCondition": null,
+          "//TODO": "//TODO: correctAnswerVoiceUrl - matching answer recording is absent from public"
+        }
+      },
+      {
+        "questionType": "SPONTANEOUS",
+        "difficultyLevel": 3,
+        "spontaneous": {
+          "correctAnswer": "สนามบิน",
+          "correctAnswerVoiceUrl": "",
+          "questionText": "ถ้าอยากขึ้นเครื่องบินต้องไปที่ไหน",
+          "questionVoiceUrl": "/training_sounds/spontaneous-hard-2-9.wav",
+          "customCondition": null,
+          "//TODO": "//TODO: correctAnswerVoiceUrl - matching answer recording is absent from public"
+        }
+      },
+      {
+        "questionType": "SPONTANEOUS",
+        "difficultyLevel": 3,
+        "spontaneous": {
+          "correctAnswer": "ภาคเหนือ",
+          "correctAnswerVoiceUrl": "",
+          "questionText": "จังหวัดเชียงใหม่อยู่ภาคอะไรของประเทศไทย",
+          "questionVoiceUrl": "/training_sounds/spontaneous-hard-2-10.wav",
+          "customCondition": null,
+          "//TODO": "//TODO: correctAnswerVoiceUrl - matching answer recording is absent from public"
+        }
+      }
+    ],
+    "isStandardAssessment": false
+  },
+  {
+    "title": "Spontaneous - Hard - Set 3",
+    "categoryName": "Spontaneous",
+    "difficultyLevel": 3,
+    "questions": [
+      {
+        "questionType": "SPONTANEOUS",
+        "difficultyLevel": 3,
+        "spontaneous": {
+          "correctAnswer": "ไหม้",
+          "correctAnswerVoiceUrl": "",
+          "questionText": "ตกน้ำไม่ไหล ตกไฟไม่…",
+          "questionVoiceUrl": "/training_sounds/spontaneous-hard-3-1.wav",
+          "customCondition": null,
+          "//TODO": "//TODO: correctAnswerVoiceUrl - matching answer recording is absent from public"
+        }
+      },
+      {
+        "questionType": "SPONTANEOUS",
+        "difficultyLevel": 3,
+        "spontaneous": {
+          "correctAnswer": "ป่า",
+          "correctAnswerVoiceUrl": "",
+          "questionText": "น้ำพึ่งเรือ เสือพึ่ง…",
+          "questionVoiceUrl": "/training_sounds/spontaneous-hard-3-2.wav",
+          "customCondition": null,
+          "//TODO": "//TODO: correctAnswerVoiceUrl - matching answer recording is absent from public"
+        }
+      },
+      {
+        "questionType": "SPONTANEOUS",
+        "difficultyLevel": 3,
+        "spontaneous": {
+          "correctAnswer": "กินน้ำ",
+          "correctAnswerVoiceUrl": "",
+          "questionText": "คุณทำอะไรเมื่อหิวน้ำ",
+          "questionVoiceUrl": "/training_sounds/spontaneous-hard-3-3.wav",
+          "customCondition": null,
+          "//TODO": "//TODO: correctAnswerVoiceUrl - matching answer recording is absent from public"
+        }
+      },
+      {
+        "questionType": "SPONTANEOUS",
+        "difficultyLevel": 3,
+        "spontaneous": {
+          "correctAnswer": "ฤดูฝน",
+          "correctAnswerVoiceUrl": "",
+          "questionText": "ฝนตกมากในฤดูอะไร",
+          "questionVoiceUrl": "/training_sounds/spontaneous-hard-3-4.wav",
+          "customCondition": null,
+          "//TODO": "//TODO: correctAnswerVoiceUrl - matching answer recording is absent from public"
+        }
+      },
+      {
+        "questionType": "SPONTANEOUS",
+        "difficultyLevel": 3,
+        "spontaneous": {
+          "correctAnswer": "ตอนเช้า",
+          "correctAnswerVoiceUrl": "",
+          "questionText": "ดวงอาทิตย์ขึ้นตอนไหน",
+          "questionVoiceUrl": "/training_sounds/spontaneous-hard-3-5.wav",
+          "customCondition": null,
+          "//TODO": "//TODO: correctAnswerVoiceUrl - matching answer recording is absent from public"
+        }
+      },
+      {
+        "questionType": "SPONTANEOUS",
+        "difficultyLevel": 3,
+        "spontaneous": {
+          "correctAnswer": "สี่ล้อ",
+          "correctAnswerVoiceUrl": "",
+          "questionText": "รถยนต์มีกี่ล้อ",
+          "questionVoiceUrl": "/training_sounds/spontaneous-hard-3-6.wav",
+          "customCondition": null,
+          "//TODO": "//TODO: correctAnswerVoiceUrl - matching answer recording is absent from public"
+        }
+      },
+      {
+        "questionType": "SPONTANEOUS",
+        "difficultyLevel": 3,
+        "spontaneous": {
+          "correctAnswer": "ยี่สิบสี่ชั่วโมง",
+          "correctAnswerVoiceUrl": "",
+          "questionText": "หนึ่งวันมีกี่ชั่วโมง",
+          "questionVoiceUrl": "",
+          "customCondition": null,
+          "//TODO": "//TODO: questionVoiceUrl - matching question recording is absent from public; //TODO: correctAnswerVoiceUrl - matching answer recording is absent from public"
+        }
+      },
+      {
+        "questionType": "SPONTANEOUS",
+        "difficultyLevel": 3,
+        "spontaneous": {
+          "correctAnswer": "สถานีตำรวจ",
+          "correctAnswerVoiceUrl": "",
+          "questionText": "ตำรวจทำงานที่ไหน",
+          "questionVoiceUrl": "/training_sounds/spontaneous-hard-3-8.wav",
+          "customCondition": null,
+          "//TODO": "//TODO: correctAnswerVoiceUrl - matching answer recording is absent from public"
+        }
+      },
+      {
+        "questionType": "SPONTANEOUS",
+        "difficultyLevel": 3,
+        "spontaneous": {
+          "correctAnswer": "วัด",
+          "correctAnswerVoiceUrl": "",
+          "questionText": "ถ้าอยากไหว้พระทำบุญต้องไปที่ไหน",
+          "questionVoiceUrl": "/training_sounds/spontaneous-hard-3-9.wav",
+          "customCondition": null,
+          "//TODO": "//TODO: correctAnswerVoiceUrl - matching answer recording is absent from public"
+        }
+      },
+      {
+        "questionType": "SPONTANEOUS",
+        "difficultyLevel": 3,
+        "spontaneous": {
+          "correctAnswer": "ภาคเหนือ",
+          "correctAnswerVoiceUrl": "",
+          "questionText": "จังหวัดเชียงรายอยู่ภาคอะไรของประเทศไทย",
+          "questionVoiceUrl": "/training_sounds/spontaneous-hard-3-10.wav",
+          "customCondition": null,
+          "//TODO": "//TODO: correctAnswerVoiceUrl - matching answer recording is absent from public"
+        }
+      }
+    ],
+    "isStandardAssessment": false
+  }
+]

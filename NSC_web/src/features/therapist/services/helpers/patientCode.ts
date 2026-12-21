@@ -2,31 +2,7 @@ import type { ApiPatientListResponse } from "../../types/therapist.types";
 import { fetchPatientsApi } from "../api/patientsApi";
 
 export function normalizePatientCode(value: string): string {
-  const trimmed = (value ?? "").trim().toUpperCase();
-
-  if (!trimmed) {
-    return "";
-  }
-
-  const compact = trimmed.replace(/[^A-Z0-9]/g, "");
-
-  if (!compact) {
-    return "";
-  }
-
-  if (/^\d+$/.test(compact)) {
-    return `HN${compact}`;
-  }
-
-  if (compact === "H" || compact === "HN" || /^HN\d*$/.test(compact)) {
-    return compact;
-  }
-
-  return compact;
-}
-
-export function generatePatientCode(): string {
-  return `HN${String(Math.floor(100000 + Math.random() * 900000))}`;
+  return (value ?? "").trim().toUpperCase();
 }
 
 export function validatePatientCodeFormat(value: string): boolean {

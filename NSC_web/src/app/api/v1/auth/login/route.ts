@@ -41,7 +41,6 @@ export const POST = withApiHandler(async (req: NextRequest) => {
       | null;
 
     if (!authResponse.ok || !authData?.user?.id) {
-      console.log(authResponse);
       return NextResponse.json(
         { error: authResponse.status === 429 ? 'มีการเข้าสู่ระบบบ่อยเกินไป กรุณารอสักครู่แล้วลองใหม่' : 'บัญชีหรือรหัสผ่านไม่ถูกต้อง' },
         { status: authResponse.status || 401 }
@@ -65,7 +64,7 @@ export const POST = withApiHandler(async (req: NextRequest) => {
 
     const response = NextResponse.json({
       userId: user.id,
-      account: user.email.replace('@local.internal', ''),
+      account: user.email.replace('@local.internal', '').toLowerCase(),
       role: user.role,
       patientId: user.patients[0]?.patientId ?? null,
       therapistId: user.therapists[0]?.therapistId ?? null,

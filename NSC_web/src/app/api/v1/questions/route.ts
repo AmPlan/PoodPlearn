@@ -141,9 +141,11 @@ const formatIssue = (issue: z.core.$ZodIssue) =>
 
 const QuestionIdSchema = z.coerce.number().int().positive();
 
-function getQuestionId(req: NextRequest): number | null {
+function getQuestionId(req: NextRequest): number | null | undefined {
   const { searchParams } = new URL(req.url);
   const raw = searchParams.get('questionId') ?? searchParams.get('questionID');
+  if (raw === null) return undefined;
+
   const result = QuestionIdSchema.safeParse(raw);
   return result.success ? result.data : null;
 }
@@ -228,11 +230,26 @@ function updateQuestionDetail(
   }
 }
 
-// Get question from questionId
+// Get all questions, or one question when an ID is provided.
 export const GET = withAuth(['PATIENT', 'THERAPIST'], async (req: NextRequest) => {
   try {
     const questionId = getQuestionId(req);
-    if (!questionId) return jsonError(INVALID_ID_ERROR, 400);
+    if (questionId === null) return jsonError(INVALID_ID_ERROR, 400);
+
+    if (questionId === undefined) {
+      const questions = await prisma.question.findMany({
+        orderBy: { questionId: 'asc' },
+        include: {
+          namingQuestions: true,
+          comprehensionImageQuestions: true,
+          ComprehensionQuestion: true,
+          repetitionQuestions: true,
+          spontaneousQuestions: true,
+        },
+      });
+
+      return NextResponse.json({ data: questions });
+    }
 
     const question = await prisma.question.findUnique({ where: { questionId } });
     if (!question) return jsonError('Question not found.', 404);
@@ -248,7 +265,7 @@ export const GET = withAuth(['PATIENT', 'THERAPIST'], async (req: NextRequest) =
       },
     });
   } catch (error) {
-    console.error('Failed to get question by id:', error);
+    console.error('Failed to get question(s):', error);
     return jsonError('Unable to get question.', 500);
   }
 });

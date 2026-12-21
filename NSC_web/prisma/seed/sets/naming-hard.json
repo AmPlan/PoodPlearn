@@ -1,0 +1,611 @@
+[
+  {
+    "title": "Food - Hard",
+    "categoryName": "Naming",
+    "difficultyLevel": 3,
+    "questions": [
+      {
+        "questionType": "NAMING",
+        "difficultyLevel": 3,
+        "naming": {
+          "correctAnswer": "กล้วย",
+          "correctAnswerVoiceUrl": "/training_sounds/foods/set1/banana.wav",
+          "imageUrl": "/training_images/foods/set1/banana.png",
+          "hint1Text": "",
+          "hint1VoiceUrl": "",
+          "hint2Text": "",
+          "hint2VoiceUrl": ""
+        }
+      },
+      {
+        "questionType": "NAMING",
+        "difficultyLevel": 3,
+        "naming": {
+          "correctAnswer": "มะนาว",
+          "correctAnswerVoiceUrl": "/training_sounds/foods/set1/lime.wav",
+          "imageUrl": "/training_images/foods/set1/lime.png",
+          "hint1Text": "",
+          "hint1VoiceUrl": "",
+          "hint2Text": "",
+          "hint2VoiceUrl": ""
+        }
+      },
+      {
+        "questionType": "NAMING",
+        "difficultyLevel": 3,
+        "naming": {
+          "correctAnswer": "ข้าวมันไก่",
+          "correctAnswerVoiceUrl": "/training_sounds/foods/set1/chicken-rice.wav",
+          "imageUrl": "/training_images/foods/set1/chicken-rice.png",
+          "hint1Text": "",
+          "hint1VoiceUrl": "",
+          "hint2Text": "",
+          "hint2VoiceUrl": ""
+        }
+      },
+      {
+        "questionType": "NAMING",
+        "difficultyLevel": 3,
+        "naming": {
+          "correctAnswer": "มะละกอ",
+          "correctAnswerVoiceUrl": "/training_sounds/foods/set1/papaya.wav",
+          "imageUrl": "/training_images/foods/set1/papaya.png",
+          "hint1Text": "",
+          "hint1VoiceUrl": "",
+          "hint2Text": "",
+          "hint2VoiceUrl": ""
+        }
+      },
+      {
+        "questionType": "NAMING",
+        "difficultyLevel": 3,
+        "naming": {
+          "correctAnswer": "มะเขือเทศ",
+          "correctAnswerVoiceUrl": "/training_sounds/foods/set1/tomato.wav",
+          "imageUrl": "/training_images/foods/set1/tomato.png",
+          "hint1Text": "",
+          "hint1VoiceUrl": "",
+          "hint2Text": "",
+          "hint2VoiceUrl": ""
+        }
+      },
+      {
+        "questionType": "NAMING",
+        "difficultyLevel": 3,
+        "naming": {
+          "correctAnswer": "ข้าวผัด",
+          "correctAnswerVoiceUrl": "/training_sounds/foods/set1/fried-rice.wav",
+          "imageUrl": "/training_images/foods/set1/fried-rice.png",
+          "hint1Text": "",
+          "hint1VoiceUrl": "",
+          "hint2Text": "",
+          "hint2VoiceUrl": ""
+        }
+      },
+      {
+        "questionType": "NAMING",
+        "difficultyLevel": 3,
+        "naming": {
+          "correctAnswer": "ทุเรียน",
+          "correctAnswerVoiceUrl": "/training_sounds/foods/set1/durian.wav",
+          "imageUrl": "/training_images/foods/set1/durian.png",
+          "hint1Text": "",
+          "hint1VoiceUrl": "",
+          "hint2Text": "",
+          "hint2VoiceUrl": ""
+        }
+      },
+      {
+        "questionType": "NAMING",
+        "difficultyLevel": 3,
+        "naming": {
+          "correctAnswer": "ข้าวโพด",
+          "correctAnswerVoiceUrl": "/training_sounds/foods/set1/corn.wav",
+          "imageUrl": "/training_images/foods/set1/corn.png",
+          "hint1Text": "",
+          "hint1VoiceUrl": "",
+          "hint2Text": "",
+          "hint2VoiceUrl": ""
+        }
+      },
+      {
+        "questionType": "NAMING",
+        "difficultyLevel": 3,
+        "naming": {
+          "correctAnswer": "ไอศกรีม",
+          "correctAnswerVoiceUrl": "/training_sounds/foods/set1/ice-cream.wav",
+          "imageUrl": "/training_images/foods/set1/ice-cream.png",
+          "hint1Text": "",
+          "hint1VoiceUrl": "",
+          "hint2Text": "",
+          "hint2VoiceUrl": ""
+        }
+      },
+      {
+        "questionType": "NAMING",
+        "difficultyLevel": 3,
+        "naming": {
+          "correctAnswer": "ส้ม",
+          "correctAnswerVoiceUrl": "/training_sounds/foods/set1/orange.wav",
+          "imageUrl": "/training_images/foods/set1/orange.png",
+          "hint1Text": "",
+          "hint1VoiceUrl": "",
+          "hint2Text": "",
+          "hint2VoiceUrl": ""
+        }
+      },
+      {
+        "questionType": "NAMING",
+        "difficultyLevel": 3,
+        "naming": {
+          "correctAnswer": "สตรอว์เบอร์รี่",
+          "correctAnswerVoiceUrl": "/training_sounds/foods/set1/strawberry.wav",
+          "imageUrl": "/training_images/foods/set1/strawberry.png",
+          "hint1Text": "",
+          "hint1VoiceUrl": "",
+          "hint2Text": "",
+          "hint2VoiceUrl": ""
+        }
+      },
+      {
+        "questionType": "NAMING",
+        "difficultyLevel": 3,
+        "naming": {
+          "correctAnswer": "ไข่เจียว",
+          "correctAnswerVoiceUrl": "/training_sounds/foods/set1/omelette.wav",
+          "imageUrl": "/training_images/foods/set1/omelette.png",
+          "hint1Text": "",
+          "hint1VoiceUrl": "",
+          "hint2Text": "",
+          "hint2VoiceUrl": ""
+        }
+      },
+      {
+        "questionType": "NAMING",
+        "difficultyLevel": 3,
+        "naming": {
+          "correctAnswer": "แอปเปิ้ล",
+          "correctAnswerVoiceUrl": "/training_sounds/foods/set1/apple.wav",
+          "imageUrl": "/training_images/foods/set1/apple.png",
+          "hint1Text": "",
+          "hint1VoiceUrl": "",
+          "hint2Text": "",
+          "hint2VoiceUrl": ""
+        }
+      },
+      {
+        "questionType": "NAMING",
+        "difficultyLevel": 3,
+        "naming": {
+          "correctAnswer": "ไส้กรอก",
+          "correctAnswerVoiceUrl": "/training_sounds/foods/set1/sausage.wav",
+          "imageUrl": "/training_images/foods/set1/sausage.png",
+          "hint1Text": "",
+          "hint1VoiceUrl": "",
+          "hint2Text": "",
+          "hint2VoiceUrl": ""
+        }
+      },
+      {
+        "questionType": "NAMING",
+        "difficultyLevel": 3,
+        "naming": {
+          "correctAnswer": "ก๋วยเตี๋ยว",
+          "correctAnswerVoiceUrl": "/training_sounds/foods/set1/noodle-soup.wav",
+          "imageUrl": "/training_images/foods/set1/noodle-soup.png",
+          "hint1Text": "",
+          "hint1VoiceUrl": "",
+          "hint2Text": "",
+          "hint2VoiceUrl": ""
+        }
+      }
+    ],
+    "isStandardAssessment": false
+  },
+  {
+    "title": "Food - Hard - Set 2",
+    "categoryName": "Naming",
+    "difficultyLevel": 3,
+    "questions": [
+      {
+        "questionType": "NAMING",
+        "difficultyLevel": 3,
+        "naming": {
+          "correctAnswer": "มังคุด",
+          "correctAnswerVoiceUrl": "/training_sounds/foods/set2/mangosteen.wav",
+          "imageUrl": "/training_images/foods/set2/mangosteen.png",
+          "hint1Text": "",
+          "hint1VoiceUrl": "",
+          "hint2Text": "",
+          "hint2VoiceUrl": ""
+        }
+      },
+      {
+        "questionType": "NAMING",
+        "difficultyLevel": 3,
+        "naming": {
+          "correctAnswer": "ข้าว",
+          "correctAnswerVoiceUrl": "/training_sounds/foods/set2/rice.wav",
+          "imageUrl": "/training_images/foods/set2/rice.png",
+          "hint1Text": "",
+          "hint1VoiceUrl": "",
+          "hint2Text": "",
+          "hint2VoiceUrl": ""
+        }
+      },
+      {
+        "questionType": "NAMING",
+        "difficultyLevel": 3,
+        "naming": {
+          "correctAnswer": "เค้ก",
+          "correctAnswerVoiceUrl": "/training_sounds/foods/set2/cake.wav",
+          "imageUrl": "/training_images/foods/set2/cake.png",
+          "hint1Text": "",
+          "hint1VoiceUrl": "",
+          "hint2Text": "",
+          "hint2VoiceUrl": ""
+        }
+      },
+      {
+        "questionType": "NAMING",
+        "difficultyLevel": 3,
+        "naming": {
+          "correctAnswer": "แตงโม",
+          "correctAnswerVoiceUrl": "/training_sounds/foods/set2/watermelon.wav",
+          "imageUrl": "/training_images/foods/set2/watermelon.png",
+          "hint1Text": "",
+          "hint1VoiceUrl": "",
+          "hint2Text": "",
+          "hint2VoiceUrl": ""
+        }
+      },
+      {
+        "questionType": "NAMING",
+        "difficultyLevel": 3,
+        "naming": {
+          "correctAnswer": "หมูปิ้ง",
+          "correctAnswerVoiceUrl": "/training_sounds/foods/set2/grilled-pork.wav",
+          "imageUrl": "/training_images/foods/set2/grilled-pork.png",
+          "hint1Text": "",
+          "hint1VoiceUrl": "",
+          "hint2Text": "",
+          "hint2VoiceUrl": ""
+        }
+      },
+      {
+        "questionType": "NAMING",
+        "difficultyLevel": 3,
+        "naming": {
+          "correctAnswer": "ส้มตำ",
+          "correctAnswerVoiceUrl": "/training_sounds/foods/set2/papaya-salad.wav",
+          "imageUrl": "/training_images/foods/set2/papaya-salad.png",
+          "hint1Text": "",
+          "hint1VoiceUrl": "",
+          "hint2Text": "",
+          "hint2VoiceUrl": ""
+        }
+      },
+      {
+        "questionType": "NAMING",
+        "difficultyLevel": 3,
+        "naming": {
+          "correctAnswer": "มะม่วง",
+          "correctAnswerVoiceUrl": "/training_sounds/foods/set2/mango.wav",
+          "imageUrl": "/training_images/foods/set2/mango.png",
+          "hint1Text": "",
+          "hint1VoiceUrl": "",
+          "hint2Text": "",
+          "hint2VoiceUrl": ""
+        }
+      },
+      {
+        "questionType": "NAMING",
+        "difficultyLevel": 3,
+        "naming": {
+          "correctAnswer": "แครอท",
+          "correctAnswerVoiceUrl": "/training_sounds/foods/set2/carrot.wav",
+          "imageUrl": "/training_images/foods/set2/carrot.png",
+          "hint1Text": "",
+          "hint1VoiceUrl": "",
+          "hint2Text": "",
+          "hint2VoiceUrl": ""
+        }
+      },
+      {
+        "questionType": "NAMING",
+        "difficultyLevel": 3,
+        "naming": {
+          "correctAnswer": "ต้มจืด",
+          "correctAnswerVoiceUrl": "/training_sounds/foods/set2/clear-soup.wav",
+          "imageUrl": "/training_images/foods/set2/clear-soup.png",
+          "hint1Text": "",
+          "hint1VoiceUrl": "",
+          "hint2Text": "",
+          "hint2VoiceUrl": ""
+        }
+      },
+      {
+        "questionType": "NAMING",
+        "difficultyLevel": 3,
+        "naming": {
+          "correctAnswer": "เงาะ",
+          "correctAnswerVoiceUrl": "/training_sounds/foods/set2/rambutan.wav",
+          "imageUrl": "/training_images/foods/set2/rambutan.png",
+          "hint1Text": "",
+          "hint1VoiceUrl": "",
+          "hint2Text": "",
+          "hint2VoiceUrl": ""
+        }
+      },
+      {
+        "questionType": "NAMING",
+        "difficultyLevel": 3,
+        "naming": {
+          "correctAnswer": "ผัดไทย",
+          "correctAnswerVoiceUrl": "/training_sounds/foods/set2/pad-thai.wav",
+          "imageUrl": "/training_images/foods/set2/pad-thai.png",
+          "hint1Text": "",
+          "hint1VoiceUrl": "",
+          "hint2Text": "",
+          "hint2VoiceUrl": ""
+        }
+      },
+      {
+        "questionType": "NAMING",
+        "difficultyLevel": 3,
+        "naming": {
+          "correctAnswer": "ซาลาเปา",
+          "correctAnswerVoiceUrl": "/training_sounds/foods/set2/steamed-bun.wav",
+          "imageUrl": "/training_images/foods/set2/steamed-bun.png",
+          "hint1Text": "",
+          "hint1VoiceUrl": "",
+          "hint2Text": "",
+          "hint2VoiceUrl": ""
+        }
+      },
+      {
+        "questionType": "NAMING",
+        "difficultyLevel": 3,
+        "naming": {
+          "correctAnswer": "มะพร้าว",
+          "correctAnswerVoiceUrl": "/training_sounds/foods/set2/coconut.wav",
+          "imageUrl": "/training_images/foods/set2/coconut.png",
+          "hint1Text": "",
+          "hint1VoiceUrl": "",
+          "hint2Text": "",
+          "hint2VoiceUrl": ""
+        }
+      },
+      {
+        "questionType": "NAMING",
+        "difficultyLevel": 3,
+        "naming": {
+          "correctAnswer": "ลิ้นจี่",
+          "correctAnswerVoiceUrl": "/training_sounds/foods/set2/lychee.wav",
+          "imageUrl": "/training_images/foods/set2/lychee.png",
+          "hint1Text": "",
+          "hint1VoiceUrl": "",
+          "hint2Text": "",
+          "hint2VoiceUrl": ""
+        }
+      },
+      {
+        "questionType": "NAMING",
+        "difficultyLevel": 3,
+        "naming": {
+          "correctAnswer": "ลูกชิ้น",
+          "correctAnswerVoiceUrl": "/training_sounds/foods/set2/meatball.wav",
+          "imageUrl": "/training_images/foods/set2/meatball.png",
+          "hint1Text": "",
+          "hint1VoiceUrl": "",
+          "hint2Text": "",
+          "hint2VoiceUrl": ""
+        }
+      }
+    ],
+    "isStandardAssessment": false
+  },
+  {
+    "title": "Food - Hard - Set 3",
+    "categoryName": "Naming",
+    "difficultyLevel": 3,
+    "questions": [
+      {
+        "questionType": "NAMING",
+        "difficultyLevel": 3,
+        "naming": {
+          "correctAnswer": "องุ่น",
+          "correctAnswerVoiceUrl": "/training_sounds/foods/set3/grape.wav",
+          "imageUrl": "/training_images/foods/set3/grape.png",
+          "hint1Text": "",
+          "hint1VoiceUrl": "",
+          "hint2Text": "",
+          "hint2VoiceUrl": ""
+        }
+      },
+      {
+        "questionType": "NAMING",
+        "difficultyLevel": 3,
+        "naming": {
+          "correctAnswer": "ไข่ดาว",
+          "correctAnswerVoiceUrl": "/training_sounds/foods/set3/fried_egg.wav",
+          "imageUrl": "/training_images/foods/set3/fried_egg.png",
+          "hint1Text": "",
+          "hint1VoiceUrl": "",
+          "hint2Text": "",
+          "hint2VoiceUrl": ""
+        }
+      },
+      {
+        "questionType": "NAMING",
+        "difficultyLevel": 3,
+        "naming": {
+          "correctAnswer": "ไข่ต้ม",
+          "correctAnswerVoiceUrl": "/training_sounds/foods/set3/boiled_egg.wav",
+          "imageUrl": "/training_images/foods/set3/boiled_egg.png",
+          "hint1Text": "",
+          "hint1VoiceUrl": "",
+          "hint2Text": "",
+          "hint2VoiceUrl": ""
+        }
+      },
+      {
+        "questionType": "NAMING",
+        "difficultyLevel": 3,
+        "naming": {
+          "correctAnswer": "ลำไย",
+          "correctAnswerVoiceUrl": "/training_sounds/foods/set3/longan.wav",
+          "imageUrl": "/training_images/foods/set3/longan.png",
+          "hint1Text": "",
+          "hint1VoiceUrl": "",
+          "hint2Text": "",
+          "hint2VoiceUrl": ""
+        }
+      },
+      {
+        "questionType": "NAMING",
+        "difficultyLevel": 3,
+        "naming": {
+          "correctAnswer": "ขนมปัง",
+          "correctAnswerVoiceUrl": "/training_sounds/foods/set3/bread.wav",
+          "imageUrl": "/training_images/foods/set3/bread.png",
+          "hint1Text": "",
+          "hint1VoiceUrl": "",
+          "hint2Text": "",
+          "hint2VoiceUrl": ""
+        }
+      },
+      {
+        "questionType": "NAMING",
+        "difficultyLevel": 3,
+        "naming": {
+          "correctAnswer": "น้ำส้ม",
+          "correctAnswerVoiceUrl": "/training_sounds/foods/set3/orange-juice.wav",
+          "imageUrl": "/training_images/foods/set3/orange-juice.png",
+          "hint1Text": "",
+          "hint1VoiceUrl": "",
+          "hint2Text": "",
+          "hint2VoiceUrl": ""
+        }
+      },
+      {
+        "questionType": "NAMING",
+        "difficultyLevel": 3,
+        "naming": {
+          "correctAnswer": "สับปะรด",
+          "correctAnswerVoiceUrl": "/training_sounds/foods/set3/pineapple.wav",
+          "imageUrl": "/training_images/foods/set3/pineapple.png",
+          "hint1Text": "",
+          "hint1VoiceUrl": "",
+          "hint2Text": "",
+          "hint2VoiceUrl": ""
+        }
+      },
+      {
+        "questionType": "NAMING",
+        "difficultyLevel": 3,
+        "naming": {
+          "correctAnswer": "พิซซ่า",
+          "correctAnswerVoiceUrl": "/training_sounds/foods/set3/pizza.wav",
+          "imageUrl": "/training_images/foods/set3/pizza.png",
+          "hint1Text": "",
+          "hint1VoiceUrl": "",
+          "hint2Text": "",
+          "hint2VoiceUrl": ""
+        }
+      },
+      {
+        "questionType": "NAMING",
+        "difficultyLevel": 3,
+        "naming": {
+          "correctAnswer": "ไก่ทอด",
+          "correctAnswerVoiceUrl": "/training_sounds/foods/set3/fried_chicken.wav",
+          "imageUrl": "/training_images/foods/set3/fried_chicken.png",
+          "hint1Text": "",
+          "hint1VoiceUrl": "",
+          "hint2Text": "",
+          "hint2VoiceUrl": ""
+        }
+      },
+      {
+        "questionType": "NAMING",
+        "difficultyLevel": 3,
+        "naming": {
+          "correctAnswer": "ฝรั่ง",
+          "correctAnswerVoiceUrl": "/training_sounds/foods/set3/guava.wav",
+          "imageUrl": "/training_images/foods/set3/guava.png",
+          "hint1Text": "",
+          "hint1VoiceUrl": "",
+          "hint2Text": "",
+          "hint2VoiceUrl": ""
+        }
+      },
+      {
+        "questionType": "NAMING",
+        "difficultyLevel": 3,
+        "naming": {
+          "correctAnswer": "นม",
+          "correctAnswerVoiceUrl": "/training_sounds/foods/set3/milk.wav",
+          "imageUrl": "/training_images/foods/set3/milk.png",
+          "hint1Text": "",
+          "hint1VoiceUrl": "",
+          "hint2Text": "",
+          "hint2VoiceUrl": ""
+        }
+      },
+      {
+        "questionType": "NAMING",
+        "difficultyLevel": 3,
+        "naming": {
+          "correctAnswer": "กาแฟ",
+          "correctAnswerVoiceUrl": "/training_sounds/foods/set3/coffee.wav",
+          "imageUrl": "/training_images/foods/set3/coffee.png",
+          "hint1Text": "",
+          "hint1VoiceUrl": "",
+          "hint2Text": "",
+          "hint2VoiceUrl": ""
+        }
+      },
+      {
+        "questionType": "NAMING",
+        "difficultyLevel": 3,
+        "naming": {
+          "correctAnswer": "ชมพู่",
+          "correctAnswerVoiceUrl": "/training_sounds/foods/set3/rose-apple.wav",
+          "imageUrl": "/training_images/foods/set3/rose-apple.png",
+          "hint1Text": "",
+          "hint1VoiceUrl": "",
+          "hint2Text": "",
+          "hint2VoiceUrl": ""
+        }
+      },
+      {
+        "questionType": "NAMING",
+        "difficultyLevel": 3,
+        "naming": {
+          "correctAnswer": "ชา",
+          "correctAnswerVoiceUrl": "/training_sounds/foods/set3/tea.wav",
+          "imageUrl": "/training_images/foods/set3/tea.png",
+          "hint1Text": "",
+          "hint1VoiceUrl": "",
+          "hint2Text": "",
+          "hint2VoiceUrl": ""
+        }
+      },
+      {
+        "questionType": "NAMING",
+        "difficultyLevel": 3,
+        "naming": {
+          "correctAnswer": "ช็อกโกแลต",
+          "correctAnswerVoiceUrl": "/training_sounds/foods/set3/chocolate.wav",
+          "imageUrl": "/training_images/foods/set3/chocolate.png",
+          "hint1Text": "",
+          "hint1VoiceUrl": "",
+          "hint2Text": "",
+          "hint2VoiceUrl": ""
+        }
+      }
+    ],
+    "isStandardAssessment": false
+  }
+]
