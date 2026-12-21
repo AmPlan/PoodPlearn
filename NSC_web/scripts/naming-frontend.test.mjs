@@ -683,11 +683,11 @@ test("only owner-confirmed prerecorded audio is activated", () => {
 		audio.approvedPatientAudio("/training_sounds/equipments/set2/bed.wav"),
 		undefined,
 	);
-	assert.equal(Object.keys(audio.patientAudioManifest.namingAnswers).length, 0);
-	assert.equal(
-		Object.keys(audio.patientAudioManifest.assessmentQuestions).length,
-		0,
-	);
+	assert.equal(Object.keys(audio.patientAudioManifest.namingAnswers).length, 1);
+	assert.equal(Object.keys(audio.patientAudioManifest.assessmentQuestions).length, 23);
+	assert.equal(Object.keys(audio.patientAudioManifest.repetitionQuestions).length, 84);
+	assert.equal(Object.keys(audio.patientAudioManifest.comprehensionQuestions).length, 66);
+	assert.equal(Object.keys(audio.patientAudioManifest.spontaneousQuestions).length, 65);
 });
 
 function practiceHarness(total, options) {
