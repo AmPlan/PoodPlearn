@@ -4,25 +4,25 @@ import { auth, handleAuthError } from '@/server/auth';
 import { prisma } from '@/lib/prisma';
 import { getEmail } from '@/lib/shared/utils/emailUtils';
 import { withApiHandler } from '@/lib/server/api-handler';
+import { z } from 'zod';
 
-type LoginBody = {
-  account: string;
-  password: string;
-};
+const loginBodySchema = z.object({
+  account: z.string().trim().toLowerCase().min(1),
+  password: z.string().min(1),
+});
 
 // Log in Patient
 export const POST = withApiHandler(async (req: NextRequest) => {
   try {
-    const body = (await req.json()) as Partial<LoginBody> | null;
-    const account = typeof body?.account === 'string' ? body.account.trim().toLowerCase() : '';
-    const password = typeof body?.password === 'string' ? body.password : '';
-
-    if (!account || !password) {
+    const parsedBody = loginBodySchema.safeParse(await req.json());
+    if (!parsedBody.success) {
       return NextResponse.json(
         { error: 'Missing required fields: account and password.' },
         { status: 400 }
       );
     }
+
+    const { account, password } = parsedBody.data;
 
     // Route through Better Auth's HTTP handler so its sign-in rate limits apply.
     // auth.api.signInEmail is a server-side API and intentionally bypasses them.

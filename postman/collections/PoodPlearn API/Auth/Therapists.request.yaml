@@ -2,7 +2,7 @@ $kind: http-request
 name: 'Create Therapist'
 description: 'Allow-list a Google email as a therapist (admin).'
 method: POST
-url: '{{base_url}}/v1/auth/therapists'
+url: '{{base_url}}/v1/auth/google'
 order: 4000
 headers:
   Content-Type: 'application/json'

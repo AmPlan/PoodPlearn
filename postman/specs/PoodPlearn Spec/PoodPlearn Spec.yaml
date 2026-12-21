@@ -45,7 +45,7 @@ paths:
       tags:
         - Auth
       description: Get current session.
-  /v1/auth/therapists:
+  /v1/auth/google:
     post:
       summary: Create Therapist
       responses: {}

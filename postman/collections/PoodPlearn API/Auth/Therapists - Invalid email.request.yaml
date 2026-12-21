@@ -2,7 +2,7 @@ $kind: http-request
 name: 'Create therapist - Invalid email'
 description: Confirm an invalid allow-list email is rejected before database access.
 method: POST
-url: '{{base_url}}/v1/auth/therapists'
+url: '{{base_url}}/v1/auth/google'
 order: 4100
 headers:
   Content-Type: application/json

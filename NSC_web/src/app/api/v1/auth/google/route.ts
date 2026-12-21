@@ -9,7 +9,7 @@ type CreateTherapistBody = {
 };
 
 
-// Create Therapist
+// Allowlist Therapist Google Email
 export const POST = withAuth([], async(req, _session) => {
   try {
     const body = (await req.json()) as CreateTherapistBody;

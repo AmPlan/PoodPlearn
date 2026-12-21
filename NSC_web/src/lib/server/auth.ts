@@ -75,7 +75,7 @@ export const auth = betterAuth({
     minPasswordLength: 8,
     maxPasswordLength: 128,
   },
-  rateLimit: process.env.NODE_ENV === "development" ? undefined : {
+  rateLimit: process.env.NODE_ENV !== "production" ? undefined : {
     enabled: true,
     window: 60,
     max: 100,
@@ -99,8 +99,8 @@ export const auth = betterAuth({
   advanced: {
     cookiePrefix: "poodPlearn",
     useSecureCookies: process.env.NODE_ENV === "production",
-    disableOriginCheck: process.env.NODE_ENV === "development",
-    disableCSRFCheck: process.env.NODE_ENV === "development",
+    disableOriginCheck: process.env.NODE_ENV !== "production",
+    disableCSRFCheck: process.env.NODE_ENV !== "production",
     defaultCookieAttributes: {
       httpOnly: true,
       secure: process.env.NODE_ENV === "production",

@@ -1,267 +1,371 @@
 "use client";
 
-import { useId, useState, type FormEvent } from "react";
+import { useId, useRef, useState, type FormEvent } from "react";
 import { useRouter } from "next/navigation";
+import Link from "next/link";
 import {
 	ArrowRight,
+	BadgeCheck,
+	Eye,
+	EyeOff,
 	Heart,
 	LoaderCircle,
 	LockKeyhole,
 	MessageCircleHeart,
 	Stethoscope,
 } from "lucide-react";
-import { createAuthClient } from "better-auth/client";
-import { loginWithCredentials } from "../services/authService";
 import { saveAuthSession } from "../services/authSession";
-
-const authClient = createAuthClient();
+import {
+	loginPatient,
+	PATIENT_CODE_PATTERN,
+	startTherapistGoogleLogin,
+} from "../services/loginPageService";
 
 export function LoginForm() {
 	const router = useRouter();
 	const codeId = useId();
 	const passwordId = useId();
-	const [accessCode, setAccessCode] = useState("");
+	const codeInput = useRef<HTMLInputElement>(null);
+	const passwordInput = useRef<HTMLInputElement>(null);
+	const patientPending = useRef(false);
+	const googlePending = useRef(false);
+	const [code, setCode] = useState("");
 	const [password, setPassword] = useState("");
-	const [credentialsError, setCredentialsError] = useState("");
+	const [showPassword, setShowPassword] = useState(false);
+	const [patientError, setPatientError] = useState("");
+	const [patientErrorField, setPatientErrorField] = useState<
+		"code" | "password" | "credentials" | null
+	>(null);
 	const [googleError, setGoogleError] = useState("");
-	const [credentialsLoading, setCredentialsLoading] = useState(false);
+	const [patientLoading, setPatientLoading] = useState(false);
 	const [googleLoading, setGoogleLoading] = useState(false);
 
-	const submitButtonLabel = accessCode.trim().toUpperCase().startsWith("P-")
-		? "เริ่มฝึก"
-		: "เข้าสู่ระบบ";
-
-	async function handleSubmit(event: FormEvent<HTMLFormElement>) {
+	async function handlePatientLogin(event: FormEvent<HTMLFormElement>) {
 		event.preventDefault();
-		if (credentialsLoading) return;
-		setCredentialsError("");
-		setCredentialsLoading(true);
-
+		if (patientPending.current) return;
+		const normalized = code.trim().toUpperCase();
+		if (!normalized) {
+			setPatientError("กรุณากรอกรหัสผู้ป่วย");
+			setPatientErrorField("code");
+			codeInput.current?.focus();
+			return;
+		}
+		if (!PATIENT_CODE_PATTERN.test(normalized)) {
+			setPatientError(
+				"กรอกรหัส HN ตามด้วยตัวเลข 6 หลัก เช่น HN123456",
+			);
+			setPatientErrorField("code");
+			codeInput.current?.focus();
+			return;
+		}
+		if (!password) {
+			setPatientError("กรุณากรอกรหัสผ่าน");
+			setPatientErrorField("password");
+			passwordInput.current?.focus();
+			return;
+		}
+		patientPending.current = true;
+		setPatientLoading(true);
+		setPatientError("");
+		setPatientErrorField(null);
 		try {
-			const formData = new FormData(event.currentTarget);
-			const submittedAccessCode = String(
-				formData.get("accessCode") ?? accessCode,
-			);
-			const submittedPassword = String(formData.get("password") ?? password);
-			const result = await loginWithCredentials(
-				submittedAccessCode,
-				submittedPassword,
-			);
-
+			const result = await loginPatient(normalized, password);
 			if (!result.success) {
-				setCredentialsError(result.errorMessage);
+				setPatientError(result.errorMessage);
+				setPatientErrorField("credentials");
 				return;
 			}
-
 			saveAuthSession(result.user);
 			router.push(result.redirectPath);
 		} catch {
-			setCredentialsError("เข้าสู่ระบบไม่สำเร็จ กรุณาลองอีกครั้ง");
+			setPatientError("เข้าสู่ระบบไม่สำเร็จ กรุณาลองอีกครั้ง");
+			setPatientErrorField("credentials");
 		} finally {
-			setCredentialsLoading(false);
+			patientPending.current = false;
+			setPatientLoading(false);
 		}
 	}
 
 	async function handleGoogleLogin() {
-		if (googleLoading) return;
-		setGoogleError("");
+		if (googlePending.current) return;
+		googlePending.current = true;
 		setGoogleLoading(true);
-
+		setGoogleError("");
 		try {
-			const result = await authClient.signIn.social({
-				provider: "google",
-				callbackURL: "/therapist/dashboard",
-			});
-
-			if (result.error) {
-				setGoogleError(
-					result.error.message ?? "ไม่สามารถเข้าสู่ระบบด้วย Google ได้",
-				);
-				setGoogleLoading(false);
-			}
+			const authorizationUrl = await startTherapistGoogleLogin();
+			window.location.assign(authorizationUrl);
 		} catch (error) {
-			console.error("Failed to start Google login:", error);
-			setGoogleError("ไม่สามารถเข้าสู่ระบบด้วย Google ได้ กรุณาลองใหม่อีกครั้ง");
+			setGoogleError(
+				(error instanceof Error && error.message.startsWith("ระบบ")) ||
+					(error instanceof Error && error.message.startsWith("เข้าสู่ระบบ"))
+					? error.message
+					: "เชื่อมต่อ Google ไม่ได้ กรุณาลองอีกครั้งในภายหลัง",
+			);
+			googlePending.current = false;
 			setGoogleLoading(false);
 		}
 	}
 
-	const describedBy = `${codeId}-hint${credentialsError ? ` ${codeId}-error` : ""}`;
-
 	return (
-		<main className="flex min-h-dvh flex-col items-center justify-center bg-[#edf9f6] px-4 py-7 text-[#173d3f] sm:px-8">
-			<header className="mb-7 flex items-center justify-center gap-3 text-[#118a82]">
-				<MessageCircleHeart
-					aria-hidden="true"
-					className="h-14 w-14 sm:h-16 sm:w-16"
-				/>
-				<h1 className="text-4xl font-extrabold sm:text-5xl">พูดเพลิน</h1>
-			</header>
-			<div className="grid w-full max-w-4xl gap-5 md:grid-cols-2">
-				<section
-					aria-labelledby="patient-title"
-					className="rounded-3xl border border-[#b9ded8] bg-white p-6 shadow-sm sm:p-9"
-				>
-					<Heart
-						aria-hidden="true"
-						className="mx-auto mb-4 h-20 w-20 rounded-2xl bg-[#e2f6ef] p-4 text-[#118a82]"
-					/>
-					<h2 id="patient-title" className="text-center text-3xl font-bold">
-						ผู้ใช้งาน
-					</h2>
-					<form
-						onSubmit={handleSubmit}
-						noValidate
-						aria-busy={credentialsLoading}
-						className="mt-7"
-					>
-						<label
-							htmlFor={codeId}
-							className="mb-3 block text-xl font-semibold"
-						>
-							รหัสผู้ใช้งาน
-						</label>
-						<div
-							className={`flex h-18 items-center gap-3 rounded-2xl border-2 bg-[#fcfefd] px-4 focus-within:ring-4 focus-within:ring-[#118a82]/20 ${credentialsError ? "border-red-400" : "border-[#b6d9d2] focus-within:border-[#118a82]"}`}
-						>
-							<LockKeyhole
-								aria-hidden="true"
-								className="h-7 w-7 shrink-0 text-[#6a8c86]"
-							/>
-							<input
-								id={codeId}
-								name="accessCode"
-								value={accessCode}
-								onChange={(event) => {
-									setAccessCode(event.target.value);
-									setCredentialsError("");
-								}}
-								disabled={credentialsLoading}
-								type="text"
-								inputMode="text"
-								autoComplete="username"
-								autoCapitalize="characters"
-								spellCheck={false}
-								placeholder="เช่น HN000001"
-								aria-invalid={Boolean(credentialsError)}
-								aria-describedby={describedBy}
-								className="h-full w-full min-w-0 bg-transparent text-3xl font-bold uppercase tracking-wider outline-none placeholder:text-[#91a5a0] disabled:opacity-60"
-							/>
-						</div>
-
-						<label
-							htmlFor={passwordId}
-							className="mb-3 mt-6 block text-xl font-semibold"
-						>
-							รหัสผ่าน
-						</label>
-						<div
-							className={`flex h-18 items-center gap-3 rounded-2xl border-2 bg-[#fcfefd] px-4 focus-within:ring-4 focus-within:ring-[#118a82]/20 ${credentialsError ? "border-red-400" : "border-[#b6d9d2] focus-within:border-[#118a82]"}`}
-						>
-							<LockKeyhole
-								aria-hidden="true"
-								className="h-7 w-7 shrink-0 text-[#6a8c86]"
-							/>
-							<input
-								id={passwordId}
-								name="password"
-								value={password}
-								onChange={(event) => {
-									setPassword(event.target.value);
-									setCredentialsError("");
-								}}
-								disabled={credentialsLoading}
-								type="password"
-								autoComplete="current-password"
-								placeholder="กรอกรหัสผ่าน"
-								aria-invalid={Boolean(credentialsError)}
-								aria-describedby={
-									credentialsError ? `${codeId}-error` : undefined
-								}
-								className="h-full w-full min-w-0 bg-transparent text-3xl font-bold tracking-wider outline-none placeholder:text-[#91a5a0] disabled:opacity-60"
-							/>
-						</div>
-
-						<div aria-live="polite" aria-atomic="true">
-							{credentialsError && (
-								<p
-									id={`${codeId}-error`}
-									role="alert"
-									className="mt-4 rounded-xl bg-red-50 p-4 text-lg text-red-800"
-								>
-									{credentialsError}
-								</p>
-							)}
-						</div>
-						<button
-							type="submit"
-							disabled={credentialsLoading || googleLoading}
-							className="mt-6 flex min-h-20 w-full items-center justify-center gap-3 rounded-2xl bg-[#118a82] px-5 text-2xl font-bold text-white transition hover:bg-[#0c706a] focus-visible:outline-4 focus-visible:outline-offset-4 focus-visible:outline-[#118a82] disabled:opacity-60"
-						>
-							{credentialsLoading ? (
-								<LoaderCircle
-									aria-hidden="true"
-									className="h-9 w-9 animate-spin"
-								/>
-							) : (
-								<ArrowRight aria-hidden="true" className="h-9 w-9" />
-							)}
-							{credentialsLoading ? "กำลังเข้า…" : submitButtonLabel}
-						</button>
-					</form>
-				</section>
-				<section
-					aria-labelledby="therapist-title"
-					className="flex flex-col rounded-3xl border border-[#b9ded8] bg-[#f4fcfa] p-6 shadow-sm sm:p-9"
-				>
-					<Stethoscope
-						aria-hidden="true"
-						className="mx-auto mb-4 h-20 w-20 rounded-2xl bg-[#dcefeb] p-4 text-[#118a82]"
-					/>
-					<h2 id="therapist-title" className="text-center text-3xl font-bold">
-						นักแก้ไขการพูด
-					</h2>
-					<div
-						className="flex flex-1 flex-col justify-center pt-7"
-						aria-busy={googleLoading}
-					>
-						<button
-							type="button"
-							aria-label="เข้าสู่ระบบด้วย Google"
-							onClick={handleGoogleLogin}
-							disabled={googleLoading || credentialsLoading}
-							className="flex min-h-20 w-full items-center justify-center gap-4 rounded-2xl border-2 border-[#9fc8bf] bg-white px-5 text-2xl font-bold transition hover:border-[#118a82] focus-visible:outline-4 focus-visible:outline-offset-4 focus-visible:outline-[#118a82] disabled:opacity-60"
-						>
-							{googleLoading ? (
-								<LoaderCircle
-									aria-hidden="true"
-									className="h-9 w-9 animate-spin"
-								/>
-							) : (
-								<svg aria-hidden="true" className="h-9 w-9" viewBox="0 0 24 24">
-									<path fill="#4285F4" d="M21.35 12.23c0-.79-.07-1.55-.22-2.27H12v4.3h5.24a4.48 4.48 0 0 1-1.94 2.94v2.45h3.14c1.84-1.7 2.91-4.2 2.91-7.42Z" />
-									<path fill="#34A853" d="M12 21.5c2.63 0 4.84-.87 6.45-2.35l-3.14-2.45c-.87.58-1.98.93-3.31.93-2.54 0-4.69-1.72-5.46-4.03H3.29v2.53A9.74 9.74 0 0 0 12 21.5Z" />
-									<path fill="#FBBC05" d="M6.54 13.6A5.86 5.86 0 0 1 6.23 12c0-.56.11-1.1.31-1.6V7.87H3.29A9.75 9.75 0 0 0 2.25 12c0 1.57.38 3.05 1.04 4.13l3.25-2.53Z" />
-									<path fill="#EA4335" d="M12 6.37c1.43 0 2.71.49 3.72 1.45l2.79-2.79C16.84 3.46 14.63 2.5 12 2.5a9.74 9.74 0 0 0-8.71 5.37l3.25 2.53C7.31 8.09 9.46 6.37 12 6.37Z" />
-								</svg>
-							)}
-							{googleLoading ? "กำลังเข้า…" : "Google"}
-						</button>
-						<p className="mt-3 text-center text-base text-[#526a66]">
-							เจ้าหน้าที่หรือนักแก้ไขการพูดเท่านั้น
-						</p>
-						<div aria-live="polite" aria-atomic="true">
-							{googleError && (
-								<p
-									role="alert"
-									className="mt-4 rounded-xl bg-red-50 p-4 text-lg text-red-800"
-								>
-									{googleError}
-								</p>
-							)}
-						</div>
+		<main className="relative isolate flex min-h-dvh flex-col items-center justify-center overflow-hidden bg-[#eff8f5] px-4 py-10 text-[#173d3f] sm:px-8 sm:py-14">
+			<div
+				aria-hidden="true"
+				className="pointer-events-none absolute -left-32 -top-40 -z-10 h-96 w-96 rounded-full bg-[#d5f1e9] blur-3xl"
+			/>
+			<div
+				aria-hidden="true"
+				className="pointer-events-none absolute -bottom-48 -right-36 -z-10 h-[30rem] w-[30rem] rounded-full bg-[#dcefeb] blur-3xl"
+			/>
+			<div className="w-full max-w-5xl">
+				<header className="mb-9 text-center sm:mb-11">
+					<div className="mb-4 inline-flex h-16 w-16 items-center justify-center rounded-2xl bg-[#d9f1e9] text-[#118a82] shadow-sm ring-1 ring-[#c6e8df]">
+						<MessageCircleHeart
+							aria-hidden="true"
+							className="h-9 w-9"
+							strokeWidth={2.2}
+						/>
 					</div>
-				</section>
+					<h1 className="text-4xl font-extrabold tracking-tight text-[#118a82] sm:text-5xl">
+						พูดเพลิน
+					</h1>
+					<p className="mt-2 text-lg text-[#496963] sm:text-xl">
+						ฝึกพูด • เติบโตไปด้วยกัน
+					</p>
+				</header>
+				<div className="grid w-full gap-6 lg:grid-cols-2">
+					<section
+						aria-labelledby="patient-title"
+						className="rounded-[1.75rem] border border-[#d6e9e3] bg-white p-6 shadow-[0_16px_50px_-28px_rgba(27,89,77,0.28)] sm:p-8 lg:p-9"
+					>
+						<div className="mb-7 flex items-center gap-4">
+							<div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-[#e2f6ef] text-[#118a82]">
+								<Heart aria-hidden="true" className="h-7 w-7" />
+							</div>
+							<div>
+								<h2 id="patient-title" className="text-3xl font-bold tracking-tight">
+									ผู้ฝึกพูด
+								</h2>
+							</div>
+						</div>
+						<form
+							onSubmit={handlePatientLogin}
+							noValidate
+							aria-busy={patientLoading}
+							className="space-y-4"
+						>
+							<label
+								htmlFor={codeId}
+								className="block text-xl font-semibold text-[#31534e]"
+							>
+								รหัสผู้ป่วย
+							</label>
+							<div
+								className={`flex h-16 items-center gap-3 rounded-2xl border-2 bg-[#fbfdfc] px-5 transition focus-within:ring-4 focus-within:ring-[#118a82]/10 ${patientErrorField === "code" || patientErrorField === "credentials" ? "border-red-400" : "border-[#cfe2dc] focus-within:border-[#118a82]"}`}
+							>
+								<LockKeyhole
+									aria-hidden="true"
+									className="h-6 w-6 shrink-0 text-[#587a73]"
+								/>
+								<input
+									ref={codeInput}
+									id={codeId}
+									name="patientCode"
+									value={code}
+									onChange={(event) => {
+										setCode(event.target.value.toUpperCase());
+										setPatientError("");
+										setPatientErrorField(null);
+									}}
+									disabled={patientLoading}
+									type="text"
+									autoComplete="username"
+									autoCapitalize="characters"
+									spellCheck={false}
+									placeholder="เช่น HN123456"
+									aria-invalid={
+										patientErrorField === "code" ||
+										patientErrorField === "credentials"
+									}
+									aria-describedby={
+										patientErrorField === "code" ||
+											patientErrorField === "credentials"
+											? `${codeId}-error`
+											: undefined
+									}
+									className="h-full w-full min-w-0 bg-transparent text-xl font-semibold tracking-wide outline-none placeholder:font-normal placeholder:tracking-normal placeholder:text-[#718c86] disabled:opacity-60"
+								/>
+							</div>
+							<label
+								htmlFor={passwordId}
+								className="block text-xl font-semibold text-[#31534e]"
+							>
+								รหัสผ่าน
+							</label>
+							<div
+								className={`flex h-16 items-center gap-3 rounded-2xl border-2 bg-[#fbfdfc] px-5 transition focus-within:ring-4 focus-within:ring-[#118a82]/10 ${patientErrorField === "password" || patientErrorField === "credentials" ? "border-red-400" : "border-[#cfe2dc] focus-within:border-[#118a82]"}`}
+							>
+								<LockKeyhole
+									aria-hidden="true"
+									className="h-6 w-6 shrink-0 text-[#587a73]"
+								/>
+								<input
+									ref={passwordInput}
+									id={passwordId}
+									name="password"
+									value={password}
+									onChange={(event) => {
+										setPassword(event.target.value);
+										setPatientError("");
+										setPatientErrorField(null);
+									}}
+									disabled={patientLoading}
+									type={showPassword ? "text" : "password"}
+									autoComplete="current-password"
+									spellCheck={false}
+									aria-invalid={
+										patientErrorField === "password" ||
+										patientErrorField === "credentials"
+									}
+									aria-describedby={
+										patientErrorField === "password" ||
+											patientErrorField === "credentials"
+											? `${passwordId}-error`
+											: undefined
+									}
+									className="h-full w-full min-w-0 bg-transparent text-xl font-semibold tracking-wide outline-none placeholder:font-normal placeholder:tracking-normal placeholder:text-[#718c86] disabled:opacity-60"
+								/>
+								<button
+									type="button"
+									onClick={() => setShowPassword((visible) => !visible)}
+									aria-label={showPassword ? "ซ่อนรหัสผ่าน" : "แสดงรหัสผ่าน"}
+									aria-pressed={showPassword}
+									className="inline-flex min-h-12 shrink-0 items-center justify-center gap-1 rounded-xl px-2 text-base font-semibold text-[#118a82] hover:bg-[#e8f5f1] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#118a82]"
+								>
+									{showPassword ? (
+										<EyeOff aria-hidden="true" className="h-5 w-5" />
+									) : (
+										<Eye aria-hidden="true" className="h-5 w-5" />
+									)}
+									<span>{showPassword ? "ซ่อน" : "แสดง"}</span>
+								</button>
+							</div>
+							<div aria-live="polite" aria-atomic="true">
+								{patientError && (
+									<p
+										id={`${patientErrorField === "password" ? passwordId : codeId}-error`}
+										role="alert"
+										className="rounded-xl bg-red-50 p-4 text-lg text-red-800"
+									>
+										{patientError}
+									</p>
+								)}
+							</div>
+							<button
+								type="submit"
+								disabled={patientLoading}
+								className="flex min-h-16 w-full items-center justify-center gap-3 rounded-2xl bg-[#118a82] px-6 text-xl font-bold text-white shadow-[0_8px_18px_-8px_rgba(17,138,130,0.65)] transition hover:bg-[#0c706a] focus-visible:outline-4 focus-visible:outline-offset-4 focus-visible:outline-[#118a82] disabled:opacity-60"
+							>
+								{patientLoading ? (
+									<LoaderCircle
+										aria-hidden="true"
+										className="h-6 w-6 animate-spin"
+									/>
+								) : (
+									<ArrowRight aria-hidden="true" className="h-6 w-6" />
+								)}
+								{patientLoading ? "กำลังเข้าสู่ระบบ…" : "เข้าสู่ระบบ"}
+							</button>
+						</form>
+					</section>
+					<section
+						aria-labelledby="therapist-title"
+						className="flex flex-col rounded-[1.75rem] border border-[#d0e7e0] bg-[#f7fcfa] p-6 shadow-[0_16px_50px_-28px_rgba(27,89,77,0.22)] sm:p-8 lg:p-9"
+					>
+						<div className="mb-7 flex items-center gap-4">
+							<div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-[#dcefeb] text-[#118a82]">
+								<Stethoscope aria-hidden="true" className="h-7 w-7" />
+							</div>
+							<div>
+								<h2 id="therapist-title" className="text-3xl font-bold tracking-tight">
+									นักแก้ไขการพูด
+								</h2>
+							</div>
+						</div>
+						<div
+							className="flex flex-1 flex-col"
+							aria-busy={googleLoading}
+						>
+							<p className="mb-5 text-lg leading-relaxed text-[#496963]">
+								เข้าสู่ระบบด้วยบัญชี Google ที่ลงทะเบียนไว้
+							</p>
+							<ul className="mb-5 space-y-3 rounded-2xl bg-[#e4f4ef] p-4 sm:p-5">
+								<li className="flex items-start gap-3 text-lg leading-snug text-[#31534e]">
+									<BadgeCheck
+										aria-hidden="true"
+										className="mt-0.5 h-6 w-6 shrink-0 text-[#118a82]"
+									/>
+									<span>ติดตามผลการฝึกพูด</span>
+								</li>
+								<li className="flex items-start gap-3 text-lg leading-snug text-[#31534e]">
+									<BadgeCheck
+										aria-hidden="true"
+										className="mt-0.5 h-6 w-6 shrink-0 text-[#118a82]"
+									/>
+									<span>วางแผนแบบฝึกให้ผู้ฝึกพูด</span>
+								</li>
+							</ul>
+							<div className="mt-auto pt-5">
+								<div className="mb-4 flex items-center gap-3 text-base text-[#718c86]">
+									<span aria-hidden="true" className="h-px flex-1 bg-[#d7e8e2]" />
+									<span>ดำเนินการต่อด้วย</span>
+									<span aria-hidden="true" className="h-px flex-1 bg-[#d7e8e2]" />
+								</div>
+								<button
+									type="button"
+									aria-label="เข้าสู่ระบบด้วย Google"
+									onClick={handleGoogleLogin}
+									disabled={googleLoading}
+									className="flex min-h-16 w-full items-center justify-center gap-3 rounded-2xl border-2 border-[#c7ddd6] bg-white px-5 text-xl font-bold text-[#264641] shadow-sm transition hover:border-[#118a82] hover:bg-[#fbfefd] focus-visible:outline-4 focus-visible:outline-offset-4 focus-visible:outline-[#118a82] disabled:opacity-60"
+								>
+									{googleLoading ? (
+										<LoaderCircle
+											aria-hidden="true"
+											className="h-6 w-6 animate-spin"
+										/>
+									) : (
+										<svg aria-hidden="true" className="h-6 w-6" viewBox="0 0 48 48">
+											<path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.74 7.18l7.62 5.91c4.45-4.11 7.16-10.16 7.16-17.56Z" />
+											<path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.9-5.8l-7.62-5.91c-2.12 1.42-4.84 2.26-8.28 2.26-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48Z" />
+											<path fill="#FBBC05" d="M10.53 28.59a14.4 14.4 0 0 1 0-9.18l-7.98-6.19a23.95 23.95 0 0 0 0 21.56l7.98-6.19Z" />
+											<path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5Z" />
+										</svg>
+									)}
+									{googleLoading ? "กำลังเข้า…" : "Google"}
+								</button>
+							</div>
+							<div aria-live="polite" aria-atomic="true">
+								{googleError && (
+									<p
+										role="alert"
+										className="mt-4 rounded-xl bg-red-50 p-4 text-lg text-red-800"
+									>
+										{googleError}
+									</p>
+								)}
+							</div>
+						</div>
+					</section>
+				</div>
+				{process.env.NODE_ENV === "development" && (
+					<div className="mt-6 text-center">
+						<Link
+							href="/dev/preview"
+							className="inline-flex min-h-11 items-center justify-center rounded-xl px-4 text-sm font-semibold text-[#118a82] transition hover:bg-white/70 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#118a82]"
+						>
+							ดูตัวอย่าง (ไม่ใช้รหัส)
+						</Link>
+					</div>
+				)}
 			</div>
 		</main>
 	);

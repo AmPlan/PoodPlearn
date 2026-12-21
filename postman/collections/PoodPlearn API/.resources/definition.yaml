@@ -13,11 +13,27 @@ scripts:
       }
     language: text/javascript
 variables:
-  base_url: http://localhost:3000/api
-  whisper_url: http://127.0.0.1:8000
-  patient_id: "1"
-  session_id: "1"
-  assessment_id: "1"
-  set_id: "1"
-  question_id: "1"
-  session_cookie: ""
+  - key: base_url
+    value: http://localhost:3000/api
+    disabled: false
+  - key: whisper_url
+    value: http://127.0.0.1:8000
+    disabled: false
+  - key: patient_id
+    value: "1"
+    disabled: false
+  - key: session_id
+    value: "1"
+    disabled: false
+  - key: assessment_id
+    value: "1"
+    disabled: false
+  - key: set_id
+    value: "1"
+    disabled: false
+  - key: question_id
+    value: "1"
+    disabled: false
+  - key: session_cookie
+    value: ""
+    disabled: false

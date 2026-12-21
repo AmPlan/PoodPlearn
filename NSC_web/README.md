@@ -92,7 +92,7 @@ Google sign-in is allowed only for addresses present and enabled in the
 Google account with an authenticated admin session:
 
 ```http
-POST /api/v1/auth/therapists
+POST /api/v1/auth/google
 Content-Type: application/json
 
 {"allowGoogleEmail":"therapist@gmail.com"}
