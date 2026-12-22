@@ -32,9 +32,6 @@ type TrainingSetApiQuestion = {
 type TrainingSetApiResponse = {
   setId: number;
   title?: string;
-  category?: {
-    categoryName?: string;
-  };
   setQuestions?: TrainingSetApiQuestion[];
   error?: string; // Added to handle error payloads
 };
@@ -116,6 +113,7 @@ function createFailure<T>(errorMessage: string): TrainingServiceResult<T> {
   return { success: false, errorMessage };
 }
 
+
 function toNamingSet(payload: TrainingSetApiResponse): NamingSet {
   const questions = (payload.setQuestions ?? []).map((item, index) => {
     const namingDetail = item.question.namingQuestions?.[0];
@@ -128,7 +126,7 @@ function toNamingSet(payload: TrainingSetApiResponse): NamingSet {
       categoryName: "สัตว์",
       internalLevel: "easy",
       setId: `${payload.setId}`,
-      order: item.orderIndex ?? index + 1,
+      order: item.orderIndex ?? (index + 1),
       label: answer,
       promptText: "ภาพนี้คืออะไร",
       answer,
@@ -136,36 +134,10 @@ function toNamingSet(payload: TrainingSetApiResponse): NamingSet {
       imageSrc: namingDetail?.imageUrl ?? undefined,
       questionAudioSrc: namingDetail?.questionVoiceUrl ?? undefined,
       hints: [
-        ...(namingDetail?.hint1Text
-          ? [
-              {
-                level: 1 as const,
-                type: "feature" as const,
-                text: namingDetail.hint1Text,
-                audioSrc: namingDetail?.hint1VoiceUrl,
-              },
-            ]
-          : []),
-        ...(namingDetail?.hint2Text
-          ? [
-              {
-                level: 2 as const,
-                type: "initial_sound" as const,
-                text: namingDetail.hint2Text,
-                audioSrc: namingDetail?.hint2VoiceUrl,
-              },
-            ]
-          : []),
-        ...(answer
-          ? [
-              {
-                level: 3 as const,
-                type: "answer" as const,
-                text: answer,
-                audioSrc: namingDetail?.correctAnswerVoiceUrl,
-              },
-            ]
-          : []),
+        ...(namingDetail?.hint1Text ? [{ level: 1 as const, type: "feature" as const, text: namingDetail.hint1Text, audioSrc: namingDetail?.hint1VoiceUrl }] : []),
+        ...(namingDetail?.hint2Text ? [{ level: 2 as const, type: "initial_sound" as const, text: namingDetail.hint2Text, audioSrc: namingDetail?.hint2VoiceUrl }] : []),
+        ...(answer ? [{ level: 3 as const, type: "answer" as const, text: answer, audioSrc: namingDetail?.correctAnswerVoiceUrl }] : []),
+
       ],
     } satisfies NamingQuestion;
   });
@@ -228,24 +200,14 @@ export async function getNamingAnimalSets(): Promise<TrainingServiceResult<Namin
 
     // Here we still use a union because it returns an Array on success, but an Object on error.
     // Array.isArray acts as a perfect TypeScript type-guard.
-    const payload = (await response.json().catch(() => null)) as
-      | Array<TrainingSetApiResponse>
-      | { error?: string }
-      | null;
+    const payload = (await response.json().catch(() => null)) as Array<TrainingSetApiResponse> | { error?: string } | null;
 
     if (!response.ok || !Array.isArray(payload)) {
-      const errorMsg =
-        payload && !Array.isArray(payload) && payload.error
-          ? payload.error
-          : "ไม่สามารถโหลดชุดแบบฝึกได้";
+      const errorMsg = payload && !Array.isArray(payload) && payload.error ? payload.error : "ไม่สามารถโหลดชุดแบบฝึกได้";
       return createFailure(errorMsg);
     }
 
-    return createSuccess(
-      payload
-        .filter((item) => item.setId && item.category?.categoryName === "Naming")
-        .map((item) => toNamingSet(item)),
-    );
+    return createSuccess(payload.filter((item) => item.setId).map((item) => toNamingSet(item)));
   } catch (error) {
     return createFailure(error instanceof Error ? error.message : "ไม่สามารถโหลดชุดแบบฝึกได้");
   }
@@ -272,13 +234,13 @@ export async function getNamingSetById(setId: string): Promise<TrainingServiceRe
   }
 }
 
-export async function getNamingQuestionById(
-  questionId: string,
-): Promise<TrainingServiceResult<NamingQuestion>> {
+export async function getNamingQuestionById(questionId: string): Promise<TrainingServiceResult<NamingQuestion>> {
+  void questionId;
   return createFailure("ไม่รองรับการโหลดคำถามเดี่ยวในตอนนี้");
 }
 
 export function getSavedNamingResponsesForPatient(_patientId: string) {
+  void _patientId;
   return [] as Array<{
     response: {
       responseId: string;
@@ -336,9 +298,7 @@ export async function createNamingSession(
   }
 }
 
-export async function getNamingSessionById(
-  sessionId: string,
-): Promise<TrainingServiceResult<NamingSessionState>> {
+export async function getNamingSessionById(sessionId: string): Promise<TrainingServiceResult<NamingSessionState>> {
   try {
     const baseUrl = getBaseUrl();
     const response = await fetch(`${baseUrl}/api/v1/sessions/${sessionId}`, {
@@ -378,7 +338,7 @@ export async function getNamingSessionById(
 }
 
 export async function submitNamingAnswer(
-  response: Omit<NamingResponse, "responseId" | "submittedAt">,
+  response: Omit<NamingResponse, "responseId" | "submittedAt">
 ): Promise<TrainingServiceResult<SessionResponse>> {
   try {
     const baseUrl = getBaseUrl();
@@ -389,7 +349,8 @@ export async function submitNamingAnswer(
 
     if (response.voiceFile) {
       formData.append("voiceFile", response.voiceFile);
-    } else if (response.answerText) {
+    }
+    else if (response.answerText) {
       formData.append("answerText", response.answerText);
     }
 
@@ -440,17 +401,9 @@ export async function completeNamingSession(
       cache: "no-store",
     });
 
-    const payload = (await response
-      .json()
-      .catch(() => null)) as CompleteNamingSessionApiResponse | null;
+    const payload = (await response.json().catch(() => null)) as CompleteNamingSessionApiResponse | null;
 
-    if (
-      !response.ok ||
-      !payload ||
-      payload.error ||
-      !payload.data?.sessionId ||
-      !payload.data?.patientId
-    ) {
+    if (!response.ok || !payload || payload.error || !payload.data?.sessionId || !payload.data?.patientId) {
       return createFailure(payload?.error ?? "ไม่สามารถจบเซสชันฝึกได้");
     }
 

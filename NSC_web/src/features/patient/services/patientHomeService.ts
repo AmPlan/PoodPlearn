@@ -20,7 +20,7 @@ type PatientHomeApiResponse = {
 };
 
 export async function getPatientHomeData(
-  userId: string,
+  userId: number,
 ): Promise<PatientHomeResult> {
   
   const response = await fetch(`/api/v1/patients/home?userId=${userId}`, {

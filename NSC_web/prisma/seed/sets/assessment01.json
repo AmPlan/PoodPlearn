@@ -11,7 +11,7 @@
         "correctAnswer": null,
         "correctAnswerVoiceUrl": "",
         "questionText": "คุณชื่ออะไร",
-        "questionVoiceUrl": "/training_sounds/spontaneous/questions/yourself/spontaneous-yourself-1-001.wav",
+        "questionVoiceUrl": "/training_sounds/assessment-01.wav",
         "customCondition": "patientName"
       }
     },
@@ -22,7 +22,7 @@
         "correctAnswer": null,
         "correctAnswerVoiceUrl": "",
         "questionText": "คุณนามสกุลอะไร",
-        "questionVoiceUrl": "/training_sounds/spontaneous/questions/yourself/spontaneous-yourself-1-002.wav",
+        "questionVoiceUrl": "/training_sounds/assessment-02.wav",
         "customCondition": "patientLastName"
       }
     },
@@ -33,7 +33,7 @@
         "correctAnswer": null,
         "correctAnswerVoiceUrl": "",
         "questionText": "บ้านของคุณอยู่ที่จังหวัดอะไร",
-        "questionVoiceUrl": "/training_sounds/spontaneous/questions/yourself/spontaneous-yourself-1-003.wav",
+        "questionVoiceUrl": "/training_sounds/assessment-03.wav",
         "customCondition": "patientProvince"
       }
     },
@@ -44,7 +44,7 @@
         "correctAnswer": "เจ็ด",
         "correctAnswerVoiceUrl": "/training_sounds/spontaneous/answers/yourself/spontaneous-answer-yourself-1-009.wav",
         "questionText": "หนึ่งสัปดาห์มีกี่วัน",
-        "questionVoiceUrl": "/training_sounds/spontaneous/questions/yourself/spontaneous-yourself-1-009.wav",
+        "questionVoiceUrl": "/training_sounds/assessment-04.wav",
         "customCondition": null
       }
     },
@@ -55,7 +55,7 @@
         "correctAnswer": "เค็ม",
         "correctAnswerVoiceUrl": "/training_sounds/spontaneous/answers/fill/spontaneous-answer-fill-1-001.wav",
         "questionText": "เกลือมีรส…",
-        "questionVoiceUrl": "/training_sounds/spontaneous/questions/fill/spontaneous-fill-1-001.wav",
+        "questionVoiceUrl": "/training_sounds/assessment-05.wav",
         "customCondition": null
       }
     },
@@ -66,7 +66,7 @@
         "correctAnswer": "กิน",
         "correctAnswerVoiceUrl": "/training_sounds/spontaneous/answers/question/spontaneous-answer-question-1-003.wav",
         "questionText": "คุณทำอะไรเมื่อหิวข้าว",
-        "questionVoiceUrl": "/training_sounds/spontaneous/questions/question/spontaneous-question-1-003.wav",
+        "questionVoiceUrl": "/training_sounds/assessment-06.wav",
         "customCondition": null
       }
     },
@@ -75,7 +75,7 @@
       "difficultyLevel": 1,
       "comprehensionImage": {
         "questionText": "กล้วย",
-        "questionVoiceUrl": "/training_sounds/foods/set1/banana.wav",
+        "questionVoiceUrl": "/training_sounds/assessment-07.wav",
         "correctImageUrl": "/training_images/foods/set1/banana.png",
         "wrongImageUrl1": "/training_images/foods/set1/orange.png",
         "wrongImageUrl2": "/training_images/foods/set1/strawberry.png"
@@ -86,7 +86,7 @@
       "difficultyLevel": 1,
       "comprehensionImage": {
         "questionText": "เก้าอี้",
-        "questionVoiceUrl": "/training_sounds/equipments/set3/chair.wav",
+        "questionVoiceUrl": "/training_sounds/assessment-08.wav",
         "correctImageUrl": "/training_images/equipments/set3/chair.png",
         "wrongImageUrl1": "/training_images/equipments/set3/spoon.png",
         "wrongImageUrl2": "/training_images/equipments/set3/plate.png"
@@ -97,7 +97,7 @@
       "difficultyLevel": 1,
       "comprehensionImage": {
         "questionText": "แมว",
-        "questionVoiceUrl": "/training_sounds/animals/set1/cat.wav",
+        "questionVoiceUrl": "/training_sounds/assessment-09.wav",
         "correctImageUrl": "/training_images/animals/set1/cat.png",
         "wrongImageUrl1": "/training_images/animals/set3/sheep.png",
         "wrongImageUrl2": "/training_images/animals/set1/elephant.png"
@@ -108,7 +108,7 @@
       "difficultyLevel": 1,
       "comprehensionImage": {
         "questionText": "พัดลม",
-        "questionVoiceUrl": "/training_sounds/equipments/set3/fan.wav",
+        "questionVoiceUrl": "/training_sounds/assessment-10.wav",
         "correctImageUrl": "/training_images/equipments/set3/fan.png",
         "wrongImageUrl1": "/training_images/equipments/set2/scissor.png",
         "wrongImageUrl2": "/training_images/equipments/set3/comb.png"
@@ -121,7 +121,7 @@
         "customCondition": null,
         "correctAnswer": false,
         "questionText": "ช้างตัวเล็กกว่ามด ใช่หรือไม่",
-        "questionVoiceUrl": "/training_sounds/comprehension/hard/set1/comprehension-hard-1-001.wav"
+        "questionVoiceUrl": "/training_sounds/assessment-11.wav"
       }
     },
     {
@@ -131,7 +131,7 @@
         "customCondition": null,
         "correctAnswer": false,
         "questionText": "เดือนพฤษภาคมมาก่อนเดือนมีนาคม ใช่หรือไม่",
-        "questionVoiceUrl": "/training_sounds/comprehension/hard/set2/comprehension-hard-2-010.wav"
+        "questionVoiceUrl": "/training_sounds/assessment-12.wav"
       }
     },
     {
@@ -141,7 +141,7 @@
         "customCondition": null,
         "correctAnswer": false,
         "questionText": "คุณกินส้มโดยไม่ปลอกเปลือก ใช่หรือไม่",
-        "questionVoiceUrl": "/training_sounds/comprehension/hard/set3/comprehension-hard-3-009.wav"
+        "questionVoiceUrl": "/training_sounds/assessment-13.wav"
       }
     },
     {
@@ -151,7 +151,7 @@
         "customCondition": null,
         "correctAnswer": false,
         "questionText": "อากาศร้อนมากในช่วงเดือนธันวาคม ใช่หรือไม่",
-        "questionVoiceUrl": "/training_sounds/comprehension/hard/set3/comprehension-hard-3-010.wav"
+        "questionVoiceUrl": "/training_sounds/assessment-14.wav"
       }
     },
     {
@@ -161,7 +161,7 @@
         "customCondition": "isMale",
         "correctAnswer": null,
         "questionText": "คุณเป็น ผู้ชาย ใช่หรือไม่",
-        "questionVoiceUrl": "/training_sounds/comprehension/normal/set1/comprehension-normal-1-002.wav"
+        "questionVoiceUrl": "/training_sounds/assessment-15.wav"
       }
     },
     {
@@ -171,7 +171,7 @@
         "customCondition": "isFromLampang",
         "correctAnswer": null,
         "questionText": "บ้านของคุณอยู่ที่ ลำปาง ใช่หรือไม่",
-        "questionVoiceUrl": "/training_sounds/comprehension/normal/set1/comprehension-normal-1-005.wav"
+        "questionVoiceUrl": "/training_sounds/assessment-16.wav"
       }
     },
     {
@@ -179,7 +179,7 @@
       "difficultyLevel": 1,
       "repetition": {
         "text": "เตียง",
-        "textVoiceUrl": "/training_sounds/equipments/set2/bed.wav"
+        "textVoiceUrl": "/training_sounds/assessment-17.wav"
       }
     },
     {
@@ -187,7 +187,7 @@
       "difficultyLevel": 1,
       "repetition": {
         "text": "แตงโม",
-        "textVoiceUrl": "/training_sounds/foods/set2/watermelon.wav"
+        "textVoiceUrl": "/training_sounds/assessment-18.wav"
       }
     },
     {
@@ -195,7 +195,7 @@
       "difficultyLevel": 1,
       "repetition": {
         "text": "โทรศัพท์",
-        "textVoiceUrl": "/training_sounds/equipments/set3/phone.wav"
+        "textVoiceUrl": "/training_sounds/assessment-19.wav"
       }
     },
     {
@@ -203,7 +203,7 @@
       "difficultyLevel": 2,
       "repetition": {
         "text": "รถติดบนถนน",
-        "textVoiceUrl": "/training_sounds/repetition/phrases/set3/phrase-3-010.wav"
+        "textVoiceUrl": "/training_sounds/assessment-20.wav"
       }
     },
     {
@@ -211,7 +211,7 @@
       "difficultyLevel": 3,
       "repetition": {
         "text": "เมื่อคืนฝนตกหนักมาก",
-        "textVoiceUrl": "/training_sounds/repetition/sentences/set3/sentence-3-002.wav"
+        "textVoiceUrl": "/training_sounds/assessment-21.wav"
       }
     },
     {
@@ -219,7 +219,7 @@
       "difficultyLevel": 3,
       "repetition": {
         "text": "แม่ไปซื้อกับข้าวที่ตลาด",
-        "textVoiceUrl": "/training_sounds/repetition/sentences/set2/sentence-2-006.wav"
+        "textVoiceUrl": "/training_sounds/assessment-22.wav"
       }
     },
     {
@@ -227,7 +227,7 @@
       "difficultyLevel": 3,
       "repetition": {
         "text": "การฝึกพูดทุกวันช่วยให้พูดเก่งขึ้น",
-        "textVoiceUrl": "/training_sounds/repetition/sentences/set3/sentence-3-010.wav"
+        "textVoiceUrl": "/training_sounds/assessment-23.wav"
       }
     },
     {

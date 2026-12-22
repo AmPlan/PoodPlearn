@@ -83,18 +83,20 @@ type AssessmentApiResponse = {
 let currentAssessmentId: number | null = null;
 let currentAssessmentSetId: number | null = null;
 let currentAssessmentQuestionCount = 0;
-let assessmentStartPromise: Promise<{
-  assessmentId: number;
-  setId: number | null;
-}> | null = null;
 
 export const mockStandardAssessmentIntro: StandardAssessmentIntro = {
   title: "ทำแบบทดสอบก่อนใช้งาน",
-  subtitle: "เริ่มทำแบบทดสอบก่อนใช้งานเพื่อให้ระบบวางแผนการฝึกที่เหมาะกับคุณ",
-  infoItems: [`ทั้งหมด 30 ข้อ`, "ใช้เวลาประมาณ 10-15 นาที", "ตอบตามที่ทำได้ ไม่ต้องกังวล"],
+  subtitle:
+    "เริ่มทำแบบทดสอบก่อนใช้งานเพื่อให้ระบบวางแผนการฝึกที่เหมาะกับคุณ",
+  infoItems: [
+    `ทั้งหมด 30 ข้อ`,
+    "ใช้เวลาประมาณ 10-15 นาที",
+    "ตอบตามที่ทำได้ ไม่ต้องกังวล",
+  ],
   startButtonText: "เริ่มทำแบบทดสอบก่อนใช้งาน",
   startFeedbackMessage: "เยี่ยมเลย เริ่มกันเลย!",
 };
+
 
 function clearAssessmentSession() {
   currentAssessmentId = null;
@@ -102,69 +104,50 @@ function clearAssessmentSession() {
   currentAssessmentQuestionCount = 0;
 }
 
-async function ensureAssessmentStarted(): Promise<{
-  assessmentId: number;
-  setId: number | null;
-}> {
+async function ensureAssessmentStarted(): Promise<{ assessmentId: number; setId: number | null }> {
   if (currentAssessmentId) {
-    return Promise.resolve({
-      assessmentId: currentAssessmentId,
-      setId: currentAssessmentSetId,
-    });
-  }
-  if (assessmentStartPromise) {
-    return assessmentStartPromise;
+    return { assessmentId: currentAssessmentId, setId: currentAssessmentSetId };
   }
 
-  const startPromise = (async () => {
-    const session = getAuthSession();
+  const session = getAuthSession();
 
-    if (!session?.user?.patientId) {
-      throw new Error("Patient session not available.");
-    }
-
-    const baseUrl = getBaseUrl();
-    const response = await fetch(`${baseUrl}/api/v1/assessments`, {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-      },
-      body: JSON.stringify({
-        patientId: session.user.patientId,
-      }),
-      cache: "no-store",
-    });
-
-    const payload = (await response.json().catch(() => null)) as
-      | AssessmentApiResponse
-      | { error?: string }
-      | null;
-
-    const successPayload = payload as AssessmentApiResponse | null;
-    const assessmentId = successPayload?.data?.assessment?.assessmentResultId;
-    const setId = successPayload?.data?.assessment?.setId ?? null;
-
-    if (!response.ok || !assessmentId) {
-      throw new Error(
-        payload && typeof payload === "object" && "error" in payload && payload.error
-          ? payload.error
-          : "ไม่สามารถเริ่มแบบทดสอบก่อนใช้งานได้",
-      );
-    }
-
-    currentAssessmentId = assessmentId;
-    currentAssessmentSetId = setId;
-    return { assessmentId, setId };
-  })();
-  assessmentStartPromise = startPromise;
-
-  try {
-    return await startPromise;
-  } finally {
-    if (assessmentStartPromise === startPromise) {
-      assessmentStartPromise = null;
-    }
+  if (!session?.user?.patientId) {
+    throw new Error("Patient session not available.");
   }
+
+  const baseUrl = getBaseUrl();
+  const response = await fetch(`${baseUrl}/api/v1/assessments`, {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify({
+      patientId: session.user.patientId,
+      setId: 1,
+    }),
+    cache: "no-store",
+  });
+
+  const payload = (await response.json().catch(() => null)) as
+    | AssessmentApiResponse
+    | { error?: string }
+    | null;
+
+  const successPayload = payload as AssessmentApiResponse | null;
+  const assessmentId = successPayload?.data?.assessment?.assessmentResultId;
+  const setId = successPayload?.data?.assessment?.setId ?? null;
+
+  if (!response.ok || !assessmentId) {
+    throw new Error(
+      payload && typeof payload === "object" && "error" in payload && payload.error
+        ? payload.error
+        : "ไม่สามารถเริ่มแบบทดสอบก่อนใช้งานได้",
+    );
+  }
+
+  currentAssessmentId = assessmentId;
+  currentAssessmentSetId = setId;
+  return { assessmentId, setId };
 }
 
 function toQuestionCategory(questionType: string): QuestionCategory {
@@ -214,27 +197,6 @@ function getCategoryLabel(category: QuestionCategory) {
   }
 }
 
-function getCustomConditionHint(condition: string) {
-  switch (condition) {
-    case "patientName":
-      return "ตอบตามชื่อของคุณ";
-    case "patientLastName":
-      return "ตอบตามนามสกุลของคุณ";
-    case "patientProvince":
-      return "ตอบตามจังหวัดที่คุณอาศัยอยู่";
-    case "isMale":
-      return "ตอบตามเพศของคุณ";
-    case "isFemale":
-      return "ตอบตามเพศของคุณ";
-    case "isFromBangkok":
-      return "คุณอาศัยอยู่ที่กรุงเทพหรือไม่";
-    case "isFromLampang":
-      return "คุณอาศัยอยู่ที่ลำปางหรือไม่";
-    default:
-      return condition;
-  }
-}
-
 function buildQuestionFromApi(
   item: TrainingSetApiQuestion,
   index: number,
@@ -277,34 +239,13 @@ function buildQuestionFromApi(
       expectedAnswer = comprehensionImageDetail?.questionText ?? undefined;
       choices = [
         ...(comprehensionImageDetail?.correctImageUrl
-          ? [
-              {
-                id: "correct",
-                label: "ตัวเลือกที่ถูก",
-                imageSrc: comprehensionImageDetail.correctImageUrl,
-                isCorrect: true,
-              },
-            ]
+          ? [{ id: "correct", label: "ตัวเลือกที่ถูก", imageSrc: comprehensionImageDetail.correctImageUrl, isCorrect: true }]
           : []),
         ...(comprehensionImageDetail?.wrongImageUrl1
-          ? [
-              {
-                id: "wrong-1",
-                label: "ตัวเลือกที่ไม่ถูก",
-                imageSrc: comprehensionImageDetail.wrongImageUrl1,
-                isCorrect: false,
-              },
-            ]
+          ? [{ id: "wrong-1", label: "ตัวเลือกที่ไม่ถูก", imageSrc: comprehensionImageDetail.wrongImageUrl1, isCorrect: false }]
           : []),
         ...(comprehensionImageDetail?.wrongImageUrl2
-          ? [
-              {
-                id: "wrong-2",
-                label: "ตัวเลือกที่ไม่ถูก",
-                imageSrc: comprehensionImageDetail.wrongImageUrl2,
-                isCorrect: false,
-              },
-            ]
+          ? [{ id: "wrong-2", label: "ตัวเลือกที่ไม่ถูก", imageSrc: comprehensionImageDetail.wrongImageUrl2, isCorrect: false }]
           : []),
       ];
       break;
@@ -312,24 +253,13 @@ function buildQuestionFromApi(
     case "COMPREHENSION": {
       promptText = comprehensionDetail?.questionText ?? "ตอบคำถาม";
       questionAudioSrc = comprehensionDetail?.questionVoiceUrl;
-      expectedAnswer =
-        comprehensionDetail?.correctAnswer === true
-          ? "ใช่"
-          : comprehensionDetail?.correctAnswer === false
-            ? "ไม่ใช่"
-            : undefined;
+      expectedAnswer = comprehensionDetail?.correctAnswer === true ? "ใช่" : comprehensionDetail?.correctAnswer === false ? "ไม่ใช่" : undefined;
       choices = [
         { id: "yes", label: "ใช่", isCorrect: comprehensionDetail?.correctAnswer === true },
         { id: "no", label: "ไม่ใช่", isCorrect: comprehensionDetail?.correctAnswer === false },
       ];
       hints = comprehensionDetail?.customCondition
-        ? [
-            {
-              level: 1 as const,
-              type: "feature" as const,
-              text: getCustomConditionHint(comprehensionDetail.customCondition),
-            },
-          ]
+        ? [{ level: 1 as const, type: "feature" as const, text: comprehensionDetail.customCondition }]
         : undefined;
       break;
     }
@@ -338,13 +268,7 @@ function buildQuestionFromApi(
       expectedAnswer = repetitionDetail?.text ?? undefined;
       questionAudioSrc = repetitionDetail?.textVoiceUrl ?? undefined;
       hints = repetitionDetail?.textVoiceUrl
-        ? [
-            {
-              level: 1 as const,
-              type: "slow_repetition" as const,
-              text: "ฟังและพยายามพูดตามเสียงที่ให้ไว้",
-            },
-          ]
+        ? [{ level: 1 as const, type: "slow_repetition" as const, text: "ฟังและพยายามพูดตามเสียงที่ให้ไว้" }]
         : undefined;
       break;
     }
@@ -354,13 +278,7 @@ function buildQuestionFromApi(
       expectedAnswer = spontaneousDetail?.correctAnswer ?? undefined;
       //questionAudioSrc = spontaneousDetail?.correctAnswerVoiceUrl ?? undefined;
       hints = spontaneousDetail?.customCondition
-        ? [
-            {
-              level: 1 as const,
-              type: "feature" as const,
-              text: getCustomConditionHint(spontaneousDetail.customCondition),
-            },
-          ]
+        ? [{ level: 1 as const, type: "feature" as const, text: spontaneousDetail.customCondition }]
         : undefined;
       break;
     }
@@ -398,7 +316,8 @@ export async function getStandardAssessmentIntro(): Promise<
   } catch (error) {
     return {
       success: false,
-      errorMessage: error instanceof Error ? error.message : "ไม่สามารถเริ่มแบบทดสอบก่อนใช้งานได้",
+      errorMessage:
+        error instanceof Error ? error.message : "ไม่สามารถเริ่มแบบทดสอบก่อนใช้งานได้",
     };
   }
 }
@@ -409,10 +328,7 @@ export async function getStandardAssessmentSession(): Promise<
   try {
     const { assessmentId, setId } = await ensureAssessmentStarted();
     const baseUrl = getBaseUrl();
-    if (setId === null) {
-      throw new Error("The assessment has no training set.");
-    }
-    const trainingSetId = setId;
+    const trainingSetId = setId ?? 2;
 
     const response = await fetch(`${baseUrl}/api/v1/training-sets/${trainingSetId}`, {
       method: "GET",
@@ -440,10 +356,7 @@ export async function getStandardAssessmentSession(): Promise<
     const trainingSet = payload as TrainingSetApiResponse;
     const questions = (trainingSet.setQuestions ?? [])
       .map((item: TrainingSetApiQuestion, index: number) => buildQuestionFromApi(item, index))
-      .sort(
-        (left: StandardAssessmentQuestion, right: StandardAssessmentQuestion) =>
-          left.order - right.order,
-      );
+      .sort((left: StandardAssessmentQuestion, right: StandardAssessmentQuestion) => left.order - right.order);
 
     currentAssessmentQuestionCount = questions.length;
 
@@ -458,7 +371,8 @@ export async function getStandardAssessmentSession(): Promise<
   } catch (error) {
     return {
       success: false,
-      errorMessage: error instanceof Error ? error.message : "ไม่สามารถโหลดคำถามแบบทดสอบก่อนใช้งานได้",
+      errorMessage:
+        error instanceof Error ? error.message : "ไม่สามารถโหลดคำถามแบบทดสอบก่อนใช้งานได้",
     };
   }
 }
@@ -488,15 +402,17 @@ export async function saveStandardAssessmentAnswer(
     const baseUrl = getBaseUrl();
     const formData = new FormData();
     formData.append("questionId", String(questionId));
-    formData.append("responseTime", ((answer.responseTimeMs ?? 0) / 1000).toFixed(2));
+    formData.append(
+      "responseTime",
+      ((answer.responseTimeMs ?? 0) / 1000).toFixed(2)
+    );
 
     if (answer.voiceFile) {
-      const audioFile =
-        answer.voiceFile instanceof File
-          ? answer.voiceFile
-          : new File([answer.voiceFile], `recording_${questionId}.wav`, {
-              type: answer.voiceFile.type || "audio/wav",
-            });
+      const audioFile = answer.voiceFile instanceof File
+        ? answer.voiceFile
+        : new File([answer.voiceFile], `recording_${questionId}.wav`, {
+            type: answer.voiceFile.type || "audio/wav",
+          });
 
       formData.append("voiceFile", audioFile);
     }
@@ -539,11 +455,7 @@ export async function saveStandardAssessmentAnswer(
     }
 
     const savedItem =
-      payload &&
-      typeof payload === "object" &&
-      "data" in payload &&
-      payload.data &&
-      typeof payload.data === "object"
+      payload && typeof payload === "object" && "data" in payload && payload.data && typeof payload.data === "object"
         ? (payload.data as { isCorrect?: boolean; correctness?: number })
         : null;
 
@@ -565,7 +477,8 @@ export async function saveStandardAssessmentAnswer(
   } catch (error) {
     return {
       success: false,
-      errorMessage: error instanceof Error ? error.message : "ไม่สามารถบันทึกคำตอบได้",
+      errorMessage:
+        error instanceof Error ? error.message : "ไม่สามารถบันทึกคำตอบได้",
     };
   }
 }
@@ -626,10 +539,7 @@ export async function getStandardAssessmentResult(): Promise<
         summaryTitle: `ทำครบ ${totalQuestions} ข้อ`,
         summaryText: "ระบบจะนำผลไปใช้จัดแผนการฝึกครั้งถัดไป",
         categorySummaries: categoryResults.map((result, index: number) => ({
-          category: (result.category?.categoryName ??
-            ["spontaneous", "comprehension", "repetition", "naming"][
-              index % 4
-            ]) as StandardAssessmentQuestion["category"],
+          category: (result.category?.categoryName ?? ["spontaneous", "comprehension", "repetition", "naming"][index % 4]) as StandardAssessmentQuestion["category"],
           label: result.category?.categoryName ?? `หมวดที่ ${index + 1}`,
           summaryText: `บันทึกคะแนนแล้ว ${result.totalScore ?? 0}/${result.maxScore ?? 0}`,
           recommendedDifficultyId: result.recommendedDifficultyId!,
@@ -641,7 +551,8 @@ export async function getStandardAssessmentResult(): Promise<
   } catch (error) {
     return {
       success: false,
-      errorMessage: error instanceof Error ? error.message : "ไม่สามารถสรุปผลแบบทดสอบก่อนใช้งานได้",
+      errorMessage:
+        error instanceof Error ? error.message : "ไม่สามารถสรุปผลแบบทดสอบก่อนใช้งานได้",
     };
   }
 }
