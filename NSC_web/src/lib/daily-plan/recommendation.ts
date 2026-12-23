@@ -41,6 +41,18 @@ export type AvailableTrainingSet = {
 
 export type CategoryCandidate = CategorySummary;
 
+export type InitialAssessmentCandidate = CategoryCandidate & {
+  difficultyId: number | null;
+};
+
+export type InitialAssessmentCategoryResult = {
+  categoryId: number;
+  categoryName: string;
+  totalScore: unknown;
+  maxScore: unknown;
+  recommendedDifficultyId: number | null;
+};
+
 export type GeneratedDailyPlan = {
   scheduledDate: Date;
   planRole: 'MAIN' | 'SECONDARY';
@@ -125,7 +137,33 @@ type CategoryAccumulator = {
   scoreValues: number[];
   timeValues: number[];
   hintValues: number[];
+  trendPoints: Array<{ scorePercent: number; endedAt: Date }>;
 };
+
+function calculateTrend(points: Array<{ scorePercent: number; endedAt: Date }>): number {
+  if (points.length < 2) return 0;
+
+  const orderedPoints = [...points].sort(
+    (left, right) => left.endedAt.getTime() - right.endedAt.getTime()
+  );
+  const firstTimestamp = orderedPoints[0].endedAt.getTime();
+  const xValues = orderedPoints.map(
+    (point) => (point.endedAt.getTime() - firstTimestamp) / 86_400_000
+  );
+  const meanX = average(xValues);
+  const meanY = average(orderedPoints.map((point) => point.scorePercent));
+  const denominator = xValues.reduce((sum, value) => sum + (value - meanX) ** 2, 0);
+
+  if (denominator === 0) {
+    return orderedPoints[orderedPoints.length - 1].scorePercent - orderedPoints[0].scorePercent;
+  }
+
+  return orderedPoints.reduce(
+    (sum, point, index) =>
+      sum + (xValues[index] - meanX) * (point.scorePercent - meanY),
+    0
+  ) / denominator;
+}
 
 export function summarizeCategories(historyEntries: HistoryEntry[]): CategorySummary[] {
   const accumulators = new Map<number, CategoryAccumulator>();
@@ -139,23 +177,23 @@ export function summarizeCategories(historyEntries: HistoryEntry[]): CategorySum
       scoreValues: [],
       timeValues: [],
       hintValues: [],
+      trendPoints: [],
     };
 
     acc.scoreValues.push(entry.scorePercent);
     acc.timeValues.push(entry.averageResponseTime);
     acc.hintValues.push(entry.averageHintUsed);
+    acc.trendPoints.push({ scorePercent: entry.scorePercent, endedAt: entry.endedAt });
     acc.sessionCount += 1;
 
     accumulators.set(entry.categoryId, acc);
   }
 
   return [...accumulators.values()].map((acc) => {
-    const latestScores = acc.scoreValues.slice(0, 3);
-    const previousScores = acc.scoreValues.slice(1, 4);
     const averageScorePercent = average(acc.scoreValues);
     const averageResponseTime = average(acc.timeValues);
     const averageHintUsed = average(acc.hintValues);
-    const trend = latestScores.length > 1 ? latestScores[0] - average(previousScores) : 0;
+    const trend = calculateTrend(acc.trendPoints);
 
     return {
       categoryId: acc.categoryId,
@@ -174,6 +212,42 @@ export function summarizeCategories(historyEntries: HistoryEntry[]): CategorySum
       ),
     };
   });
+}
+
+/** Ranks categories from an initial assessment by score percentage. */
+export function buildInitialAssessmentCandidates(
+  results: InitialAssessmentCategoryResult[]
+): InitialAssessmentCandidate[] {
+  const categoriesById = new Map<number, InitialAssessmentCandidate>();
+
+  for (const result of results) {
+    if (categoriesById.has(result.categoryId)) continue;
+
+    const totalScore = Number(result.totalScore);
+    const maxScore = Number(result.maxScore);
+    if (!Number.isFinite(totalScore) || !Number.isFinite(maxScore) || maxScore <= 0) continue;
+
+    const scorePercent = (totalScore / maxScore) * 100;
+    categoriesById.set(result.categoryId, {
+      categoryId: result.categoryId,
+      categoryName: result.categoryName,
+      averageScorePercent: scorePercent,
+      averageResponseTime: 0,
+      averageHintUsed: 0,
+      latestScorePercent: scorePercent,
+      trend: 0,
+      sessionCount: 0,
+      priorityScore: 0,
+      difficultyId: result.recommendedDifficultyId,
+    });
+  }
+
+  const ranked = [...categoriesById.values()].sort(
+    (left, right) =>
+      left.averageScorePercent - right.averageScorePercent ||
+      left.categoryId - right.categoryId
+  );
+  return ranked;
 }
 
 /** Steps the patient down one difficulty level if their recent scores are poor. */

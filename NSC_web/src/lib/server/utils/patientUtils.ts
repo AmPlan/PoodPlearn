@@ -15,6 +15,11 @@ type PatientIdResult =
     | Patient 
 	| NextResponse;
 
+export function parsePatientId(raw: string): number | null {
+  const patientId = Number(raw);
+  return Number.isInteger(patientId) && patientId > 0 ? patientId : null;
+}
+
 export async function getPatient(
 	userId: string,
 	session: PatientAccessSession,

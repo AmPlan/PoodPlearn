@@ -2,7 +2,7 @@ import { NextRequest, NextResponse } from 'next/server';
 
 import { prisma } from '@/lib/prisma';
 import { auth, AuthSession, withAuth } from '@/server/auth';
-import { checkPatientPermission } from '@/lib/server/utils/patientUtils';
+import { checkPatientPermission, parsePatientId } from '@/lib/server/utils/patientUtils';
 import { getEmail } from '@/lib/shared/utils/emailUtils';
 import { z } from 'zod';
 
@@ -72,12 +72,6 @@ const UpdatePatientBody = z.object({
   childrenCount: optionalCount('childrenCount'),
   postcode: nullableText('postcode'),
 });
-
-function parsePatientId(value: string) {
-  const patientId = Number(value);
-
-  return Number.isInteger(patientId) && patientId > 0 ? patientId : null;
-}
 
 async function getCurrentPatient(patientId: number) {
   return prisma.patient.findFirst({

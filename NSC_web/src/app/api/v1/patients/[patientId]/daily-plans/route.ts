@@ -1,143 +1,262 @@
 import { NextRequest, NextResponse } from "next/server";
-import { authorizePatientAccess, parsePatientId } from "@/server/api-auth";
-import { parseLocalDate, startOfDay } from "@/lib/daily-plan/date-utils";
+import { formatLocalDate, parseLocalDate, startOfDay } from "@/lib/daily-plan/date-utils";
+import {
+  buildCategoryCandidates,
+  buildHistoryEntries,
+  buildInitialAssessmentCandidates,
+  pickDifficultyLevel,
+  summarizeCategories,
+} from "@/lib/daily-plan/recommendation";
 import { buildEnrichedSchedule } from "@/lib/daily-plan/serialize";
 import { prisma } from "@/lib/prisma";
+import { checkPatientPermission, parsePatientId } from "@/lib/server/utils/patientUtils";
 import { AuthSession, withAuth } from "@/server/auth";
+import { z } from "zod";
 
 type DailyPlanContext = {
   params: { patientId: string } | Promise<{ patientId: string }>;
 };
 
-type GenerateDailyTrainingPlanBody = { date?: string };
+const localDateSchema = z
+  .string()
+  .regex(/^\d{4}-\d{2}-\d{2}$/, "Date must use YYYY-MM-DD format.")
+  .refine((value) => {
+    const [year, month, day] = value.split("-").map(Number);
+    const date = new Date(`${value}T00:00:00.000Z`);
+    return (
+      !Number.isNaN(date.getTime()) &&
+      date.getUTCFullYear() === year &&
+      date.getUTCMonth() + 1 === month &&
+      date.getUTCDate() === day
+    );
+  }, "Date must be a valid calendar date.");
 
-/** Resolves the patientId from the route params and checks the caller may access it. */
-async function resolveAuthorizedPatient(
-  context: DailyPlanContext,
-  session: AuthSession,
-): Promise<{ patientId: number } | { error: NextResponse }> {
-  const params = await context.params;
-  const patientId = parsePatientId(params.patientId);
+const dateQuerySchema = z.object({ date: localDateSchema.optional() });
 
-  if (patientId === null) {
-    return { error: NextResponse.json({ error: "Invalid patientId." }, { status: 400 }) };
-  }
+const jsonError = (error: string, status: number) => NextResponse.json({ error }, { status });
 
-  const auth = await authorizePatientAccess(patientId, session);
-  if (!auth.ok) {
-    return { error: auth.response };
-  }
+/** Shared setup for both handlers: patient ID, permission, date and error handling. */
+function dailyPlanRoute(
+  failureMessage: string,
+  handler: (patientId: number, targetDate: Date) => Promise<NextResponse>,
+) {
+  return withAuth(
+    ["PATIENT", "THERAPIST"],
+    async (req: NextRequest, session: AuthSession, context: DailyPlanContext) => {
+      try {
+        const patientId = parsePatientId((await context.params).patientId);
+        if (patientId === null) return jsonError("Invalid patientId.", 400);
 
-  return { patientId };
-}
+        const permission = await checkPatientPermission(session, patientId);
+        if (permission !== true) return permission;
 
-export const GET = withAuth(
-  ["PATIENT", "THERAPIST"],
-  async (req: NextRequest, session: AuthSession, context: DailyPlanContext) => {
-    try {
-      const resolved = await resolveAuthorizedPatient(context, session);
-      if ("error" in resolved) return resolved.error;
-      const { patientId } = resolved;
-
-      const { searchParams } = new URL(req.url);
-      const dateParam = searchParams.get("date");
-      const targetDate = startOfDay(dateParam ? parseLocalDate(dateParam) : new Date());
-
-      const schedules = await prisma.dailyPlanSchedule.findMany({
-        where: { trainingPlan: { patientId }, scheduledDate: targetDate },
-        include: {
-          trainingPlan: {
-            include: { trainingSet: { include: { category: true, difficultyLevel: true } } },
-          },
-          sessionResult: {
-            include: { sessionCategoryResult: { include: { trainingSet: true } } },
-          },
-        },
-        orderBy: { trainingPlan: { planRole: "asc" } },
-      });
-
-      const enriched = await Promise.all(schedules.map(buildEnrichedSchedule));
-
-      return NextResponse.json({ data: enriched }, { status: 200 });
-    } catch (error) {
-      console.error("Failed to fetch daily plans:", error);
-      return NextResponse.json({ error: "Unable to fetch daily plans." }, { status: 500 });
-    }
-  },
-);
-
-export const POST = withAuth(
-  ["PATIENT", "THERAPIST"],
-  async (req: NextRequest, session: AuthSession, context: DailyPlanContext) => {
-    try {
-      const resolved = await resolveAuthorizedPatient(context, session);
-      if ("error" in resolved) return resolved.error;
-      const { patientId } = resolved;
-
-      const body = (await req.json().catch(() => ({}))) as GenerateDailyTrainingPlanBody;
-      const targetDate = startOfDay(body.date ? parseLocalDate(body.date) : new Date());
-
-      if (Number.isNaN(targetDate.getTime())) {
-        return NextResponse.json({ error: "Invalid date." }, { status: 400 });
-      }
-
-      const namingCategory = await prisma.category.findFirst({
-        where: { categoryName: { equals: "Naming", mode: "insensitive" } },
-      });
-
-      if (!namingCategory) {
-        return NextResponse.json({ error: "Naming category not found." }, { status: 404 });
-      }
-
-      const latestNamingAssessment = await prisma.assessmentCategoryResult.findFirst({
-        where: {
-          assessmentResult: { patientId, endedAt: { not: null } },
-          categoryId: namingCategory.categoryId,
-        },
-        orderBy: { assessmentResult: { startedAt: "desc" } },
-      });
-
-      let difficultyId = latestNamingAssessment?.recommendedDifficultyId ?? null;
-
-      let selectedTrainingSets = await prisma.trainingSet.findMany({
-        where: {
-          categoryId: namingCategory.categoryId,
-          difficultyId: difficultyId ?? undefined,
-          deletedAt: null,
-          isStandardAssessment: false,
-        },
-        include: { category: true, difficultyLevel: true },
-        orderBy: { setId: "asc" },
-      });
-
-      if (selectedTrainingSets.length === 0) {
-        const fallbackTrainingSet = await prisma.trainingSet.findFirst({
-          where: {
-            categoryId: namingCategory.categoryId,
-            deletedAt: null,
-            isStandardAssessment: false,
-          },
-          include: { category: true, difficultyLevel: true },
-          orderBy: { difficultyId: "asc" },
-        });
-
-        if (!fallbackTrainingSet) {
-          return NextResponse.json(
-            { error: "Unable to determine a difficulty level for Naming training." },
-            { status: 500 },
-          );
+        const query = dateQuerySchema.safeParse(Object.fromEntries(new URL(req.url).searchParams));
+        if (!query.success) {
+          return jsonError(query.error.issues[0]?.message ?? "Invalid query parameters.", 400);
         }
 
-        difficultyId = fallbackTrainingSet.difficultyId;
-        selectedTrainingSets = [fallbackTrainingSet];
+        const { date } = query.data;
+        return await handler(patientId, startOfDay(date ? parseLocalDate(date) : new Date()));
+      } catch (error) {
+        console.error(failureMessage, error);
+        return jsonError(failureMessage, 500);
       }
+    },
+  );
+}
 
-      const selectedCount = Math.min(selectedTrainingSets.length, 2);
-      selectedTrainingSets = selectedTrainingSets
-        .sort(() => Math.random() - 0.5)
-        .slice(0, selectedCount);
+export const GET = dailyPlanRoute("Unable to fetch daily plans.", async (patientId, targetDate) => {
+  const schedules = await prisma.dailyPlanSchedule.findMany({
+    where: { trainingPlan: { patientId }, scheduledDate: targetDate },
+    include: {
+      trainingPlan: {
+        include: { trainingSet: { include: { category: true, difficultyLevel: true } } },
+      },
+      sessionResult: {
+        include: { sessionCategoryResult: { include: { trainingSet: true } } },
+      },
+    },
+    orderBy: { trainingPlan: { planRole: "asc" } },
+  });
 
-      const existingSchedules = await prisma.dailyPlanSchedule.findMany({
+  const data = await Promise.all(schedules.map(buildEnrichedSchedule));
+  return NextResponse.json({ data }, { status: 200 });
+});
+
+/** Loads the patient's recent results and all available training content. */
+function loadRecommendationData(patientId: number) {
+  const include = {
+    category: true,
+    difficultyLevel: true,
+    setQuestions: { select: { questionId: true } },
+  } as const;
+
+  return Promise.all([
+    prisma.sessionCategoryResult.findMany({
+      where: { sessionResult: { patientId }, endedAt: { not: null } },
+      include: { trainingSet: { include } },
+      orderBy: { endedAt: "desc" },
+      take: 20,
+    }),
+    prisma.trainingSet.findMany({
+      where: { deletedAt: null, isStandardAssessment: false },
+      include,
+      orderBy: [{ categoryId: "asc" }, { difficultyId: "asc" }, { setId: "asc" }],
+    }),
+    prisma.difficultyLevel.findMany({ orderBy: { difficultyLevel: "asc" } }),
+  ]);
+}
+
+function loadInitialAssessmentCandidates(patientId: number) {
+  return prisma.assessmentCategoryResult.findMany({
+    where: {
+      assessmentResult: {
+        patientId,
+        endedAt: { not: null },
+        trainingSet: { isStandardAssessment: true },
+      },
+    },
+    select: {
+      assessmentResultId: true,
+      categoryId: true,
+      totalScore: true,
+      maxScore: true,
+      recommendedDifficultyId: true,
+      category: { select: { categoryName: true } },
+    },
+    orderBy: [
+      { assessmentResult: { startedAt: "desc" } },
+      { assessmentCategoryResultId: "asc" },
+    ],
+  });
+}
+
+/**
+ * Picks a random set for each category, preferring the recommended difficulty.
+ * If only one set is found, tries to add a second from the same category and difficulty.
+ */
+function pickTrainingSets<
+  T extends { setId: unknown; categoryId: unknown; difficultyId: unknown },
+>(
+  categories: { categoryId: unknown; difficultyId?: number | null }[],
+  sets: T[],
+  difficultyId: unknown,
+): T[] {
+  const picked = categories.flatMap((category) => {
+    const { categoryId } = category;
+    const inCategory = sets.filter((set) => set.categoryId === categoryId);
+    const targetDifficultyId = category.difficultyId ?? difficultyId;
+    const atDifficulty = inCategory.filter((set) => set.difficultyId === targetDifficultyId);
+    const eligible = atDifficulty.length > 0 ? atDifficulty : inCategory;
+    return eligible.length > 0 ? [eligible[Math.floor(Math.random() * eligible.length)]] : [];
+  });
+
+  if (picked.length === 1) {
+    const [first] = picked;
+    const extra = sets.find(
+      (set) =>
+        set.categoryId === first.categoryId &&
+        set.difficultyId === first.difficultyId &&
+        set.setId !== first.setId,
+    );
+    if (extra) picked.push(extra);
+  }
+
+  return picked;
+}
+
+export const POST = dailyPlanRoute(
+  "Unable to generate daily training plan.",
+  async (patientId, targetDate) => {
+    const [results, availableSets, difficultyLevels] = await loadRecommendationData(patientId);
+
+    if (availableSets.length === 0 || difficultyLevels.length === 0) {
+      return jsonError("No training content is available.", 404);
+    }
+
+    const history = buildHistoryEntries(results);
+    const assessmentResults =
+      history.length === 0 ? await loadInitialAssessmentCandidates(patientId) : [];
+    const latestAssessmentResultId = assessmentResults[0]?.assessmentResultId;
+    const rankedAssessmentCategories =
+      latestAssessmentResultId === undefined
+        ? []
+        : buildInitialAssessmentCandidates(
+            assessmentResults
+              .filter((result) => result.assessmentResultId === latestAssessmentResultId)
+              .map((result) => ({
+                categoryId: result.categoryId,
+                categoryName: result.category.categoryName,
+                totalScore: result.totalScore,
+                maxScore: result.maxScore,
+                recommendedDifficultyId: result.recommendedDifficultyId,
+              })),
+          );
+    const initialAssessmentCandidates =
+      rankedAssessmentCategories.length >= 2
+        ? [
+            rankedAssessmentCategories[0],
+            rankedAssessmentCategories[rankedAssessmentCategories.length - 1],
+          ]
+        : [];
+    const recent = history.slice(0, 3);
+    const overallScorePercent =
+      history.length > 0
+        ? recent.reduce((total, entry) => total + entry.scorePercent, 0) / (recent.length || 1)
+        : rankedAssessmentCategories.reduce(
+            (total, category) => total + category.averageScorePercent,
+            0,
+          ) / (rankedAssessmentCategories.length || 1);
+
+    const difficulty = pickDifficultyLevel(
+      history[0]?.difficultyLevel ?? difficultyLevels[0].difficultyLevel,
+      overallScorePercent,
+      difficultyLevels,
+    );
+    if (!difficulty) return jsonError("Unable to determine a difficulty level.", 500);
+
+    const candidates =
+      initialAssessmentCandidates.length > 0
+        ? initialAssessmentCandidates
+        : buildCategoryCandidates(
+            summarizeCategories(history),
+            difficulty.difficultyId,
+            availableSets,
+          );
+    if (candidates.length === 0) return jsonError("Unable to determine a category.", 500);
+
+    const topCategories = candidates.slice(0, 2);
+    const trainingSets = pickTrainingSets(topCategories, availableSets, difficulty.difficultyId);
+    if (trainingSets.length === 0) {
+      return jsonError("Unable to find a training set for the selected category.", 500);
+    }
+
+    const [mainCategory] = topCategories;
+    const [mainSet] = trainingSets;
+    const summary = {
+      category: {
+        categoryId: mainCategory.categoryId,
+        categoryName: mainCategory.categoryName,
+      },
+      topCategories,
+      recommendedDifficulty: {
+        difficultyId: mainSet.difficultyId,
+        difficultyLevel: mainSet.difficultyLevel.difficultyLevel,
+        difficultyName: mainSet.difficultyLevel.difficultyName,
+      },
+      recommendation: { overallScorePercent, priorityScore: mainCategory.priorityScore },
+    };
+
+    const planResult = await prisma.$transaction(async (tx) => {
+      const dateKey = formatLocalDate(targetDate, "UTC");
+      await tx.$queryRaw<Array<{ locked: number }>>`
+        SELECT 1 AS locked
+        FROM (
+          SELECT pg_advisory_xact_lock(${patientId}, hashtext(${dateKey}))
+        ) AS transaction_lock
+      `;
+
+      const existing = await tx.dailyPlanSchedule.findMany({
         where: {
           trainingPlan: { patientId },
           scheduledDate: targetDate,
@@ -146,213 +265,106 @@ export const POST = withAuth(
         include: {
           trainingPlan: {
             include: {
-              trainingSet: {
-                select: {
-                  title: true,
-                },
-              },
+              trainingSet: { include: { category: true, difficultyLevel: true } },
             },
           },
         },
         orderBy: { trainingPlan: { planRole: "asc" } },
       });
 
-      if (existingSchedules.length > 0) {
-        const enriched = existingSchedules.map((schedule) => ({
-          scheduledDate: schedule.scheduledDate,
-          planRole: schedule.trainingPlan.planRole,
-          trainingPlan: {
-            trainingPlanTitle: schedule.trainingPlan.trainingSet.title,
-            trainingPlanId: schedule.trainingPlan.trainingPlanId,
-            trainingSetId: schedule.trainingPlan.trainingSetId,
-          },
-          dailyPlanSchedule: {
-            dailyPlanScheduleId: schedule.dailyPlanScheduleId,
-            status: schedule.status,
-          },
-        }));
-
-        return NextResponse.json(
-          {
-            message: "Daily training plan already exists for this date.",
-            data: {
-              category: {
-                categoryId: namingCategory.categoryId,
-                categoryName: namingCategory.categoryName,
-              },
-              difficultyId,
-              existingScheduleCount: enriched.length,
-              existingSchedules: enriched,
-            },
-          },
-          { status: 201 },
-        );
+      if (existing.length > 0) {
+        return { kind: "existing" as const, existing };
       }
 
-      const planRoles = ["MAIN", "SECONDARY"] as const;
+      const generatedSchedules = await Promise.all(
+        trainingSets.map(async ({ setId, title }, index) => {
+          const planRole = index === 0 ? "MAIN" : "SECONDARY";
+          const { trainingPlanId, trainingSetId } = await tx.trainingPlan.create({
+            data: { patientId, trainingSetId: setId, planRole },
+          });
+          const { dailyPlanScheduleId, status } = await tx.dailyPlanSchedule.create({
+            data: { trainingPlanId, scheduledDate: targetDate, status: "PENDING" },
+          });
 
-      const generatedSchedules = await prisma.$transaction(async (tx) =>
-        Promise.all(
-          selectedTrainingSets.map(async (trainingSet, index) => {
-            const planRole = planRoles[index] ?? "SECONDARY";
-            const trainingPlan = await tx.trainingPlan.create({
-              data: {
-                patientId,
-                trainingSetId: trainingSet.setId,
-                planRole,
-              },
-            });
-
-            const dailyPlanSchedule = await tx.dailyPlanSchedule.create({
-              data: {
-                trainingPlanId: trainingPlan.trainingPlanId,
-                scheduledDate: targetDate,
-                status: "PENDING",
-              },
-            });
-
-            return {
-              scheduledDate: targetDate,
-              planRole,
-              trainingPlan: {
-                trainingPlanId: trainingPlan.trainingPlanId,
-                trainingPlanTitle: trainingSet.title,
-                trainingSetId: trainingPlan.trainingSetId,
-              },
-              dailyPlanSchedule: {
-                dailyPlanScheduleId: dailyPlanSchedule.dailyPlanScheduleId,
-                status: dailyPlanSchedule.status,
-              },
-            };
-          }),
-        ),
+          return {
+            scheduledDate: targetDate,
+            planRole,
+            trainingPlan: { trainingPlanId, trainingPlanTitle: title, trainingSetId },
+            dailyPlanSchedule: { dailyPlanScheduleId, status },
+          };
+        }),
       );
+
+      return { kind: "generated" as const, generatedSchedules };
+    });
+
+    if (planResult.kind === "existing") {
+      const existing = planResult.existing;
+      const [{ trainingPlan: primaryPlan }] = existing;
+      const primarySet = primaryPlan.trainingSet;
+      const savedCategories = new Map(
+        existing.map(({ trainingPlan }) => {
+          const category = trainingPlan.trainingSet.category;
+          return [category.categoryId, {
+            categoryId: category.categoryId,
+            categoryName: category.categoryName,
+          }] as const;
+        }),
+      );
+      const existingSchedules = existing.map(
+        ({ scheduledDate, dailyPlanScheduleId, status, trainingPlan }) => ({
+          scheduledDate,
+          planRole: trainingPlan.planRole,
+          trainingPlan: {
+            trainingPlanId: trainingPlan.trainingPlanId,
+            trainingPlanTitle: trainingPlan.trainingSet.title,
+            trainingSetId: trainingPlan.trainingSetId,
+          },
+          dailyPlanSchedule: { dailyPlanScheduleId, status },
+        }),
+      );
+      const savedCategory = {
+        categoryId: primarySet.category.categoryId,
+        categoryName: primarySet.category.categoryName,
+      };
 
       return NextResponse.json(
         {
-          message: "Daily training plan generated successfully.",
+          message: "Daily training plan already exists for this date.",
           data: {
-            category: {
-              categoryId: namingCategory.categoryId,
-              categoryName: namingCategory.categoryName,
+            category: savedCategory,
+            topCategories: [...savedCategories.values()],
+            recommendedDifficulty: {
+              difficultyId: primarySet.difficultyId,
+              difficultyLevel: primarySet.difficultyLevel.difficultyLevel,
+              difficultyName: primarySet.difficultyLevel.difficultyName,
             },
-            difficultyId,
-            generatedScheduleCount: generatedSchedules.length,
-            generatedSchedules,
+            recommendation: {
+              overallScorePercent,
+              priorityScore:
+                candidates.find((candidate) => candidate.categoryId === savedCategory.categoryId)
+                  ?.priorityScore ?? 0,
+            },
+            existingScheduleCount: existing.length,
+            existingSchedules,
           },
         },
         { status: 201 },
       );
-
-      /*
-    Old POST implementation preserved for future reference:
-
-    const patient = await prisma.patient.findUnique({ where: { patientId } });
-    if (!patient) {
-      return NextResponse.json({ error: 'Patient not found.' }, { status: 404 });
     }
 
-    const [historyResults, availableTrainingSets, difficultyLevels] = await Promise.all([
-      prisma.sessionCategoryResult.findMany({
-        where: { sessionResult: { patientId }, endedAt: { not: null } },
-        include: {
-          trainingSet: {
-            include: {
-              category: true,
-              difficultyLevel: true,
-              setQuestions: { select: { questionId: true } },
-            },
-          },
-        },
-        orderBy: { endedAt: 'desc' },
-        take: 20,
-      }),
-      prisma.trainingSet.findMany({
-        where: { deletedAt: null },
-        include: {
-          category: true,
-          difficultyLevel: true,
-          setQuestions: { select: { questionId: true } },
-        },
-      }),
-      prisma.difficultyLevel.findMany({ orderBy: { difficultyLevel: 'asc' } }),
-    ]);
-
-    if (availableTrainingSets.length === 0 || difficultyLevels.length === 0) {
-      return NextResponse.json({ error: 'No training content is available.' }, { status: 404 });
-    }
-
-    const historyEntries = buildHistoryEntries(historyResults);
-    const categorySummaries = summarizeCategories(historyEntries);
-    const overallScorePercent = average(historyEntries.slice(0, 3).map((e) => e.scorePercent));
-    const latestHistory = historyEntries[0] ?? null;
-
-    const latestDifficulty = latestHistory
-      ? difficultyLevels.find((d) => d.difficultyId === latestHistory.difficultyId) ?? difficultyLevels[0]
-      : difficultyLevels[0];
-
-    const recommendedDifficulty = pickDifficultyLevel(
-      latestDifficulty.difficultyLevel,
-      overallScorePercent,
-      difficultyLevels
-    );
-
-    if (!recommendedDifficulty) {
-      return NextResponse.json({ error: 'Unable to determine difficulty level.' }, { status: 500 });
-    }
-
-    // buildCategoryCandidates already falls back to un-summarized categories
-    // when the patient has no history yet, so categorySummaries is passed as-is.
-    const categoryCandidates = buildCategoryCandidates(
-      categorySummaries,
-      recommendedDifficulty.difficultyId,
-      availableTrainingSets
-    );
-
-    if (categoryCandidates.length === 0) {
-      return NextResponse.json({ error: 'Unable to determine category.' }, { status: 500 });
-    }
-
-    const generatedSchedules = await prisma.$transaction((tx) =>
-      regenerateReviewSchedule(tx, {
-        patientId,
-        targetDate,
-        categoryCandidates,
-        recommendedDifficultyId: recommendedDifficulty.difficultyId,
-      })
-    );
-
-    const result = {
-      recommendation: {
-        overallScorePercent,
-        priorityScore: categoryCandidates[0].priorityScore,
-      },
-      topCategories: categoryCandidates.slice(0, 2).map((c) => ({
-        categoryId: c.categoryId,
-        categoryName: c.categoryName,
-        priorityScore: c.priorityScore,
-      })),
-      recommendedDifficulty: {
-        difficultyId: recommendedDifficulty.difficultyId,
-        difficultyLevel: recommendedDifficulty.difficultyLevel,
-        difficultyName: recommendedDifficulty.difficultyName,
-      },
-      reviewWindowDays: REVIEW_PLAN_DAYS,
-      generatedScheduleCount: generatedSchedules.length,
-      generatedSchedules,
-    };
+    const generatedSchedules = planResult.generatedSchedules;
 
     return NextResponse.json(
-      { message: 'Daily training plan generated successfully.', data: result },
-      { status: 201 }
+      {
+        message: "Daily training plan generated successfully.",
+        data: {
+          ...summary,
+          generatedScheduleCount: generatedSchedules.length,
+          generatedSchedules,
+        },
+      },
+      { status: 201 },
     );
-    */
-    } catch (error) {
-      console.error("Failed to generate daily training plan:", error);
-      return NextResponse.json(
-        { error: "Unable to generate daily training plan." },
-        { status: 500 },
-      );
-    }
   },
 );

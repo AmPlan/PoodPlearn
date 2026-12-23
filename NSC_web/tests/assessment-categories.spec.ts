@@ -3,6 +3,7 @@ import {
   calculateAssessmentCategoryScore,
   calculateAssessmentItemScore,
   getRecommendedAssessmentExercise,
+  resolveAssessmentCategories,
   type AssessmentCategoryKey,
 } from "../src/lib/assessmentCategories";
 
@@ -58,4 +59,19 @@ test("scales spontaneous score bands proportionally to category maximum", () => 
   expect(getRecommendedAssessmentExercise("SPONTANEOUS", 3, maxScore)).toBe(2);
   expect(getRecommendedAssessmentExercise("SPONTANEOUS", 4, maxScore)).toBe(2);
   expect(getRecommendedAssessmentExercise("SPONTANEOUS", 5, maxScore)).toBe(3);
+});
+
+test("resolves Repetition as the repetition assessment category", async () => {
+  const categories = await resolveAssessmentCategories({
+    category: {
+      findMany: async () => [
+        { categoryId: 1, categoryName: "Naming" },
+        { categoryId: 2, categoryName: "Comprehension" },
+        { categoryId: 3, categoryName: "Repetition" },
+        { categoryId: 4, categoryName: "Spontaneous" },
+      ],
+    },
+  });
+
+  expect(categories.find((category) => category.key === "REPETITION")?.categoryId).toBe(3);
 });
