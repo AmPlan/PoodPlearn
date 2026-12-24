@@ -15,11 +15,11 @@ import { buildTrainingSetFromJson, buildTrainingSetsFromJson } from "./builders"
 export type { SeedQuestion, SeedTrainingSet } from "./types";
 
 export const seedCategories = [
-  "Mixed",
   "Naming",
   "Repetition",
   "Comprehension",
   "Spontaneous",
+  "Mixed",
 ] as const;
 
 export const seedDifficultyLevels = [

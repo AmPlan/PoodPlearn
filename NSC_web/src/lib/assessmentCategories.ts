@@ -4,7 +4,12 @@
 
 export type AssessmentCategoryKey = 'NAMING' | 'COMPREHENSION' | 'REPETITION' | 'SPONTANEOUS';
 
-export type AssessmentCategoryConfig = {
+interface LevelThresholds {
+    easy: number;   // highest score ratio that is still "easy"
+    medium: number; // highest score ratio that is still "medium"
+}
+
+type AssessmentCategoryConfig = {
     key: AssessmentCategoryKey;
     categoryName: string;
     aliases: string[];
@@ -14,24 +19,18 @@ export type AssessmentCategoryRecord = AssessmentCategoryConfig & {
     categoryId: number;
 };
 
-export type RecommendedExerciseLevel = 'easy' | 'medium' | 'hard';
-
-export const ExerciseLevelValue: Record<RecommendedExerciseLevel, number> = {
-    easy: 1,
-    medium: 2,
-    hard: 3,
-};
-
-export type RecommendedExercise = {
-    level: number;
-    exerciseType: string;
+const CATEGORY_THRESHOLDS: Record<AssessmentCategoryKey, LevelThresholds> = {
+    NAMING: { easy: 2 / 6, medium: 4 / 6 },
+    COMPREHENSION: { easy: 2 / 6, medium: 4 / 6 },
+    REPETITION: { easy: 2 / 6, medium: 4 / 6 },
+    SPONTANEOUS: { easy: 2 / 6, medium: 4 / 6 }
 };
 
 // ============================================================================
 // 2. CONSTANTS & CONFIGURATIONS (ส่วนตั้งค่าคงที่)
 // ============================================================================
 
-export const ASSESSMENT_CATEGORY_CONFIGS: AssessmentCategoryConfig[] = [
+const ASSESSMENT_CATEGORY_CONFIGS: AssessmentCategoryConfig[] = [
     { key: 'NAMING', categoryName: 'Naming', aliases: ['Naming']},
     { key: 'COMPREHENSION', categoryName: 'Comprehension', aliases: ['Comprehension', 'ImageComprehension', 'COMPREHENSION', 'COMPREHENSION_IMAGE']},
     { key: 'REPETITION', categoryName: 'Repetition', aliases: ['Repetition']},
@@ -48,25 +47,13 @@ const QUESTION_TYPE_MAP: Record<string, AssessmentCategoryKey> = {
     'SPONTANEOUS': 'SPONTANEOUS',
 };
 
-const QUESTION_ID_MAP: Record<number, AssessmentCategoryKey> = {
-    1: 'NAMING',
-    2: 'REPETITION',
-    3: 'COMPREHENSION',
-    4: 'SPONTANEOUS',
-};
-
 // ============================================================================
 // 3. UTILITY FUNCTIONS (ฟังก์ชันช่วยเหลือ)
 // ============================================================================
 
-export function normalizeLabel(value: string): string {
+function normalizeLabel(value: string): string {
     return value.toLowerCase().replace(/[^a-z0-9]+/g, '');
 }
-
-export function getAssessmentCategoryId(questionId: number): AssessmentCategoryKey | null {
-    return QUESTION_ID_MAP[questionId] || null;
-}
-
 
 export function getAssessmentCategoryKey(questionType: string): AssessmentCategoryKey | null {
     return QUESTION_TYPE_MAP[questionType] || null;
@@ -108,38 +95,24 @@ export function calculateAssessmentCategoryScore(
 export function getRecommendedAssessmentExercise(
     categoryKey: AssessmentCategoryKey,
     totalScore: number,
-    maxScore: number
 ): number {
+    //TODO คะแนนไม่ตรงตาม Flows
     // กำหนดระดับความยากตามคะแนน
     /*
         1 = Easy
         2 = Medium
         3 = Hard
     */
-    if (!Number.isFinite(totalScore) || !Number.isFinite(maxScore) || maxScore <= 0) {
+    if (!Number.isFinite(totalScore)) {
         throw new RangeError('Assessment total and maximum scores must be valid.');
     }
 
-    let level: RecommendedExerciseLevel;
-    const scoreRatio = totalScore / maxScore;
+    const scoreThresholds = CATEGORY_THRESHOLDS[categoryKey];
 
-    if (categoryKey === 'SPONTANEOUS') {
-        if (scoreRatio <= 2 / 6) {
-            level = 'easy';
-        } else if (scoreRatio <= 4 / 6) {
-            level = 'medium';
-        } else {
-            level = 'hard';
-        }
-    } else if (scoreRatio <= 5 / 12) {
-        level = 'easy';
-    } else if (scoreRatio <= 9 / 12) {
-        level = 'medium';
-    } else {
-        level = 'hard';
-    }
+    if (totalScore <= scoreThresholds.easy)  return 1;
+    if (totalScore <= scoreThresholds.medium)  return 2;
+    return 3;
 
-    return ExerciseLevelValue[level];
 }
 
 export async function resolveAssessmentCategories(db: {

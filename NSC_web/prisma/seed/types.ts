@@ -1,8 +1,8 @@
-export type DifficultyLevelValue = 0 | 1 | 2 | 3;
+type DifficultyLevelValue = 0 | 1 | 2 | 3;
 
-export type SeedCategoryName = "Mixed" | "Naming" | "Comprehension" | "Repetition" | "Spontaneous";
+type SeedCategoryName = "Mixed" | "Naming" | "Comprehension" | "Repetition" | "Spontaneous";
 
-export type NamingQuestionSeed = {
+type NamingQuestionSeed = {
   questionType: "NAMING";
   difficultyLevel: DifficultyLevelValue;
   naming: {
@@ -16,7 +16,7 @@ export type NamingQuestionSeed = {
   };
 };
 
-export type ComprehensionImageQuestionSeed = {
+type ComprehensionImageQuestionSeed = {
   questionType: "COMPREHENSION_IMAGE";
   difficultyLevel: DifficultyLevelValue;
   comprehensionImage: {
@@ -28,7 +28,7 @@ export type ComprehensionImageQuestionSeed = {
   };
 };
 
-export type ComprehensionQuestionSeed = {
+type ComprehensionQuestionSeed = {
   questionType: "COMPREHENSION";
   difficultyLevel: DifficultyLevelValue;
   comprehension: {
@@ -39,7 +39,7 @@ export type ComprehensionQuestionSeed = {
   };
 };
 
-export type RepetitionQuestionSeed = {
+type RepetitionQuestionSeed = {
   questionType: "REPETITION";
   difficultyLevel: DifficultyLevelValue;
   repetition: {
@@ -48,7 +48,7 @@ export type RepetitionQuestionSeed = {
   };
 };
 
-export type SpontaneousQuestionSeed = {
+type SpontaneousQuestionSeed = {
   questionType: "SPONTANEOUS";
   difficultyLevel: DifficultyLevelValue;
   spontaneous: {
