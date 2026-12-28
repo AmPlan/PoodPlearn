@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
+import { z } from "zod";
 import { formatLocalDate, parseLocalDate, startOfDay } from "@/lib/daily-plan/date-utils";
 import {
   buildCategoryCandidates,
@@ -8,30 +9,19 @@ import {
   summarizeCategories,
 } from "@/lib/daily-plan/recommendation";
 import { buildEnrichedSchedule } from "@/lib/daily-plan/serialize";
-import { prisma } from "@/lib/prisma";
+import { prisma } from "@/lib/infrastructure/prisma";
 import { checkPatientPermission, parsePatientId } from "@/lib/server/utils/patientUtils";
 import { AuthSession, withAuth } from "@/server/auth";
-import { z } from "zod";
 
 type DailyPlanContext = {
   params: { patientId: string } | Promise<{ patientId: string }>;
 };
 
-const localDateSchema = z
-  .string()
-  .regex(/^\d{4}-\d{2}-\d{2}$/, "Date must use YYYY-MM-DD format.")
-  .refine((value) => {
-    const [year, month, day] = value.split("-").map(Number);
-    const date = new Date(`${value}T00:00:00.000Z`);
-    return (
-      !Number.isNaN(date.getTime()) &&
-      date.getUTCFullYear() === year &&
-      date.getUTCMonth() + 1 === month &&
-      date.getUTCDate() === day
-    );
-  }, "Date must be a valid calendar date.");
+const dateQuerySchema = z.object({
+  date: z.iso.date({ error: "Date must be a valid date in YYYY-MM-DD format." }).optional(),
+});
 
-const dateQuerySchema = z.object({ date: localDateSchema.optional() });
+const trainingSetInclude = { category: true, difficultyLevel: true } as const;
 
 const jsonError = (error: string, status: number) => NextResponse.json({ error }, { status });
 
@@ -51,9 +41,7 @@ function dailyPlanRoute(
         if (permission !== true) return permission;
 
         const query = dateQuerySchema.safeParse(Object.fromEntries(new URL(req.url).searchParams));
-        if (!query.success) {
-          return jsonError(query.error.issues[0]?.message ?? "Invalid query parameters.", 400);
-        }
+        if (!query.success) return jsonError(query.error.issues[0].message, 400);
 
         const { date } = query.data;
         return await handler(patientId, startOfDay(date ? parseLocalDate(date) : new Date()));
@@ -69,9 +57,7 @@ export const GET = dailyPlanRoute("Unable to fetch daily plans.", async (patient
   const schedules = await prisma.dailyPlanSchedule.findMany({
     where: { trainingPlan: { patientId }, scheduledDate: targetDate },
     include: {
-      trainingPlan: {
-        include: { trainingSet: { include: { category: true, difficultyLevel: true } } },
-      },
+      trainingPlan: { include: { trainingSet: { include: trainingSetInclude } } },
       sessionResult: {
         include: { sessionCategoryResult: { include: { trainingSet: true } } },
       },
@@ -79,17 +65,12 @@ export const GET = dailyPlanRoute("Unable to fetch daily plans.", async (patient
     orderBy: { trainingPlan: { planRole: "asc" } },
   });
 
-  const data = await Promise.all(schedules.map(buildEnrichedSchedule));
-  return NextResponse.json({ data }, { status: 200 });
+  return NextResponse.json({ data: await Promise.all(schedules.map(buildEnrichedSchedule)) });
 });
 
 /** Loads the patient's recent results and all available training content. */
 function loadRecommendationData(patientId: number) {
-  const include = {
-    category: true,
-    difficultyLevel: true,
-    setQuestions: { select: { questionId: true } },
-  } as const;
+  const include = { ...trainingSetInclude, setQuestions: { select: { questionId: true } } };
 
   return Promise.all([
     prisma.sessionCategoryResult.findMany({
@@ -107,28 +88,67 @@ function loadRecommendationData(patientId: number) {
   ]);
 }
 
-function loadInitialAssessmentCandidates(patientId: number) {
-  return prisma.assessmentCategoryResult.findMany({
+type RecommendationData = Awaited<ReturnType<typeof loadRecommendationData>>;
+
+/** Ranks the categories from the latest completed standard assessment. */
+async function loadAssessmentRanking(patientId: number) {
+  const assessment = await prisma.assessmentResult.findFirst({
     where: {
-      assessmentResult: {
-        patientId,
-        endedAt: { not: null },
-        trainingSet: { isStandardAssessment: true },
+      patientId,
+      endedAt: { not: null },
+      trainingSet: { isStandardAssessment: true },
+      assessmentCategoryResults: { some: {} },
+    },
+    orderBy: { startedAt: "desc" },
+    select: {
+      assessmentCategoryResults: {
+        include: { category: true },
+        orderBy: { assessmentCategoryResultId: "asc" },
       },
     },
-    select: {
-      assessmentResultId: true,
-      categoryId: true,
-      totalScore: true,
-      maxScore: true,
-      recommendedDifficultyId: true,
-      category: { select: { categoryName: true } },
-    },
-    orderBy: [
-      { assessmentResult: { startedAt: "desc" } },
-      { assessmentCategoryResultId: "asc" },
-    ],
   });
+
+  return buildInitialAssessmentCandidates(
+    (assessment?.assessmentCategoryResults ?? []).map((result) => ({
+      ...result,
+      categoryName: result.category.categoryName,
+    })),
+  );
+}
+
+/** Uses training history if there is any, otherwise the initial assessment. */
+async function buildRecommendation(
+  patientId: number,
+  [results, availableSets, difficultyLevels]: RecommendationData,
+) {
+  const history = buildHistoryEntries(results);
+  const ranking = history.length === 0 ? await loadAssessmentRanking(patientId) : [];
+
+  const scores =
+    history.length > 0
+      ? history.slice(0, 3).map((entry) => entry.scorePercent)
+      : ranking.map((category) => category.averageScorePercent);
+  const overallScorePercent =
+    scores.reduce((total, score) => total + score, 0) / (scores.length || 1);
+
+  const difficulty = pickDifficultyLevel(
+    history[0]?.difficultyLevel ?? difficultyLevels[0].difficultyLevel,
+    overallScorePercent,
+    difficultyLevels,
+  );
+  if (!difficulty) return null;
+
+  // After an assessment, train the weakest and the strongest category.
+  const candidates =
+    ranking.length >= 2
+      ? [ranking[0], ranking[ranking.length - 1]]
+      : buildCategoryCandidates(
+          summarizeCategories(history),
+          difficulty.difficultyId,
+          availableSets,
+        );
+
+  return { overallScorePercent, difficulty, candidates };
 }
 
 /**
@@ -136,17 +156,16 @@ function loadInitialAssessmentCandidates(patientId: number) {
  * If only one set is found, tries to add a second from the same category and difficulty.
  */
 function pickTrainingSets<
-  T extends { setId: unknown; categoryId: unknown; difficultyId: unknown },
+  T extends { setId: number; categoryId: number; difficultyId: number },
 >(
-  categories: { categoryId: unknown; difficultyId?: number | null }[],
+  categories: { categoryId: number; difficultyId?: number | null }[],
   sets: T[],
-  difficultyId: unknown,
+  difficultyId: number,
 ): T[] {
   const picked = categories.flatMap((category) => {
-    const { categoryId } = category;
-    const inCategory = sets.filter((set) => set.categoryId === categoryId);
-    const targetDifficultyId = category.difficultyId ?? difficultyId;
-    const atDifficulty = inCategory.filter((set) => set.difficultyId === targetDifficultyId);
+    const inCategory = sets.filter((set) => set.categoryId === category.categoryId);
+    const target = category.difficultyId ?? difficultyId;
+    const atDifficulty = inCategory.filter((set) => set.difficultyId === target);
     const eligible = atDifficulty.length > 0 ? atDifficulty : inCategory;
     return eligible.length > 0 ? [eligible[Math.floor(Math.random() * eligible.length)]] : [];
   });
@@ -165,65 +184,101 @@ function pickTrainingSets<
   return picked;
 }
 
+/** Returns the date's existing schedules, or creates them from the chosen sets. */
+function findOrCreateSchedules(
+  patientId: number,
+  targetDate: Date,
+  trainingSets: RecommendationData[1],
+) {
+  return prisma.$transaction(async (tx) => {
+    // Stops concurrent requests from creating the same day's plan twice.
+    const dateKey = formatLocalDate(targetDate, "UTC");
+    await tx.$queryRaw`
+      SELECT 1 AS locked
+      FROM (
+        SELECT pg_advisory_xact_lock(${patientId}, hashtext(${dateKey}))
+      ) AS transaction_lock
+    `;
+
+    const existing = await tx.dailyPlanSchedule.findMany({
+      where: {
+        trainingPlan: { patientId },
+        scheduledDate: targetDate,
+        status: { in: ["PENDING", "COMPLETED"] },
+      },
+      include: {
+        trainingPlan: { include: { trainingSet: { include: trainingSetInclude } } },
+      },
+      orderBy: { trainingPlan: { planRole: "asc" } },
+    });
+    if (existing.length > 0) return { existing };
+
+    const created = await Promise.all(
+      trainingSets.map(async ({ setId, title }, index) => {
+        const planRole = index === 0 ? "MAIN" : "SECONDARY";
+        const { trainingPlanId } = await tx.trainingPlan.create({
+          data: { patientId, trainingSetId: setId, planRole },
+        });
+        const schedule = await tx.dailyPlanSchedule.create({
+          data: { trainingPlanId, scheduledDate: targetDate, status: "PENDING" },
+        });
+
+        return toScheduleResponse(schedule, {
+          trainingPlanId,
+          planRole,
+          trainingSetId: setId,
+          trainingSet: { title },
+        });
+      }),
+    );
+
+    return { created };
+  });
+}
+
+function toScheduleResponse<Role, Status, Title>(
+  schedule: { scheduledDate: Date; dailyPlanScheduleId: number; status: Status },
+  plan: {
+    trainingPlanId: number;
+    planRole: Role;
+    trainingSetId: number;
+    trainingSet: { title: Title };
+  },
+) {
+  const { scheduledDate, dailyPlanScheduleId, status } = schedule;
+  const { trainingPlanId, planRole, trainingSetId, trainingSet } = plan;
+
+  return {
+    scheduledDate,
+    planRole,
+    trainingPlan: { trainingPlanId, trainingPlanTitle: trainingSet.title, trainingSetId },
+    dailyPlanSchedule: { dailyPlanScheduleId, status },
+  };
+}
+
+const toCategory = ({ categoryId, categoryName }: { categoryId: number; categoryName: string }) => ({
+  categoryId,
+  categoryName,
+});
+
+const toDifficulty = (level: RecommendationData[1][number]["difficultyLevel"]) => ({
+  difficultyId: level.difficultyId,
+  difficultyLevel: level.difficultyLevel,
+  difficultyName: level.difficultyName,
+});
+
 export const POST = dailyPlanRoute(
   "Unable to generate daily training plan.",
   async (patientId, targetDate) => {
-    const [results, availableSets, difficultyLevels] = await loadRecommendationData(patientId);
-
+    const data = await loadRecommendationData(patientId);
+    const [, availableSets, difficultyLevels] = data;
     if (availableSets.length === 0 || difficultyLevels.length === 0) {
       return jsonError("No training content is available.", 404);
     }
 
-    const history = buildHistoryEntries(results);
-    const assessmentResults =
-      history.length === 0 ? await loadInitialAssessmentCandidates(patientId) : [];
-    const latestAssessmentResultId = assessmentResults[0]?.assessmentResultId;
-    const rankedAssessmentCategories =
-      latestAssessmentResultId === undefined
-        ? []
-        : buildInitialAssessmentCandidates(
-            assessmentResults
-              .filter((result) => result.assessmentResultId === latestAssessmentResultId)
-              .map((result) => ({
-                categoryId: result.categoryId,
-                categoryName: result.category.categoryName,
-                totalScore: result.totalScore,
-                maxScore: result.maxScore,
-                recommendedDifficultyId: result.recommendedDifficultyId,
-              })),
-          );
-    const initialAssessmentCandidates =
-      rankedAssessmentCategories.length >= 2
-        ? [
-            rankedAssessmentCategories[0],
-            rankedAssessmentCategories[rankedAssessmentCategories.length - 1],
-          ]
-        : [];
-    const recent = history.slice(0, 3);
-    const overallScorePercent =
-      history.length > 0
-        ? recent.reduce((total, entry) => total + entry.scorePercent, 0) / (recent.length || 1)
-        : rankedAssessmentCategories.reduce(
-            (total, category) => total + category.averageScorePercent,
-            0,
-          ) / (rankedAssessmentCategories.length || 1);
-
-    const difficulty = pickDifficultyLevel(
-      history[0]?.difficultyLevel ?? difficultyLevels[0].difficultyLevel,
-      overallScorePercent,
-      difficultyLevels,
-    );
-    if (!difficulty) return jsonError("Unable to determine a difficulty level.", 500);
-
-    const candidates =
-      initialAssessmentCandidates.length > 0
-        ? initialAssessmentCandidates
-        : buildCategoryCandidates(
-            summarizeCategories(history),
-            difficulty.difficultyId,
-            availableSets,
-          );
-    if (candidates.length === 0) return jsonError("Unable to determine a category.", 500);
+    const recommendation = await buildRecommendation(patientId, data);
+    if (!recommendation) return jsonError("Unable to determine a difficulty level.", 500);
+    const { overallScorePercent, difficulty, candidates } = recommendation;
 
     const topCategories = candidates.slice(0, 2);
     const trainingSets = pickTrainingSets(topCategories, availableSets, difficulty.difficultyId);
@@ -231,137 +286,50 @@ export const POST = dailyPlanRoute(
       return jsonError("Unable to find a training set for the selected category.", 500);
     }
 
-    const [mainCategory] = topCategories;
-    const [mainSet] = trainingSets;
-    const summary = {
-      category: {
-        categoryId: mainCategory.categoryId,
-        categoryName: mainCategory.categoryName,
-      },
-      topCategories,
-      recommendedDifficulty: {
-        difficultyId: mainSet.difficultyId,
-        difficultyLevel: mainSet.difficultyLevel.difficultyLevel,
-        difficultyName: mainSet.difficultyLevel.difficultyName,
-      },
-      recommendation: { overallScorePercent, priorityScore: mainCategory.priorityScore },
-    };
+    const { existing, created } = await findOrCreateSchedules(patientId, targetDate, trainingSets);
 
-    const planResult = await prisma.$transaction(async (tx) => {
-      const dateKey = formatLocalDate(targetDate, "UTC");
-      await tx.$queryRaw<Array<{ locked: number }>>`
-        SELECT 1 AS locked
-        FROM (
-          SELECT pg_advisory_xact_lock(${patientId}, hashtext(${dateKey}))
-        ) AS transaction_lock
-      `;
-
-      const existing = await tx.dailyPlanSchedule.findMany({
-        where: {
-          trainingPlan: { patientId },
-          scheduledDate: targetDate,
-          status: { in: ["PENDING", "COMPLETED"] },
-        },
-        include: {
-          trainingPlan: {
-            include: {
-              trainingSet: { include: { category: true, difficultyLevel: true } },
-            },
-          },
-        },
-        orderBy: { trainingPlan: { planRole: "asc" } },
-      });
-
-      if (existing.length > 0) {
-        return { kind: "existing" as const, existing };
-      }
-
-      const generatedSchedules = await Promise.all(
-        trainingSets.map(async ({ setId, title }, index) => {
-          const planRole = index === 0 ? "MAIN" : "SECONDARY";
-          const { trainingPlanId, trainingSetId } = await tx.trainingPlan.create({
-            data: { patientId, trainingSetId: setId, planRole },
-          });
-          const { dailyPlanScheduleId, status } = await tx.dailyPlanSchedule.create({
-            data: { trainingPlanId, scheduledDate: targetDate, status: "PENDING" },
-          });
-
-          return {
-            scheduledDate: targetDate,
-            planRole,
-            trainingPlan: { trainingPlanId, trainingPlanTitle: title, trainingSetId },
-            dailyPlanSchedule: { dailyPlanScheduleId, status },
-          };
-        }),
-      );
-
-      return { kind: "generated" as const, generatedSchedules };
-    });
-
-    if (planResult.kind === "existing") {
-      const existing = planResult.existing;
-      const [{ trainingPlan: primaryPlan }] = existing;
-      const primarySet = primaryPlan.trainingSet;
+    if (existing) {
+      const primarySet = existing[0].trainingPlan.trainingSet;
+      const category = toCategory(primarySet.category);
       const savedCategories = new Map(
         existing.map(({ trainingPlan }) => {
-          const category = trainingPlan.trainingSet.category;
-          return [category.categoryId, {
-            categoryId: category.categoryId,
-            categoryName: category.categoryName,
-          }] as const;
+          const saved = toCategory(trainingPlan.trainingSet.category);
+          return [saved.categoryId, saved];
         }),
       );
-      const existingSchedules = existing.map(
-        ({ scheduledDate, dailyPlanScheduleId, status, trainingPlan }) => ({
-          scheduledDate,
-          planRole: trainingPlan.planRole,
-          trainingPlan: {
-            trainingPlanId: trainingPlan.trainingPlanId,
-            trainingPlanTitle: trainingPlan.trainingSet.title,
-            trainingSetId: trainingPlan.trainingSetId,
-          },
-          dailyPlanSchedule: { dailyPlanScheduleId, status },
-        }),
-      );
-      const savedCategory = {
-        categoryId: primarySet.category.categoryId,
-        categoryName: primarySet.category.categoryName,
-      };
 
       return NextResponse.json(
         {
           message: "Daily training plan already exists for this date.",
           data: {
-            category: savedCategory,
+            category,
             topCategories: [...savedCategories.values()],
-            recommendedDifficulty: {
-              difficultyId: primarySet.difficultyId,
-              difficultyLevel: primarySet.difficultyLevel.difficultyLevel,
-              difficultyName: primarySet.difficultyLevel.difficultyName,
-            },
+            recommendedDifficulty: toDifficulty(primarySet.difficultyLevel),
             recommendation: {
               overallScorePercent,
               priorityScore:
-                candidates.find((candidate) => candidate.categoryId === savedCategory.categoryId)
-                  ?.priorityScore ?? 0,
+                candidates.find((c) => c.categoryId === category.categoryId)?.priorityScore ?? 0,
             },
             existingScheduleCount: existing.length,
-            existingSchedules,
+            existingSchedules: existing.map((s) => toScheduleResponse(s, s.trainingPlan)),
           },
         },
         { status: 201 },
       );
     }
 
-    const generatedSchedules = planResult.generatedSchedules;
+    const [mainCategory] = topCategories;
 
     return NextResponse.json(
       {
         message: "Daily training plan generated successfully.",
         data: {
-          ...summary,
-          generatedScheduleCount: generatedSchedules.length,
-          generatedSchedules,
+          category: toCategory(mainCategory),
+          topCategories,
+          recommendedDifficulty: toDifficulty(trainingSets[0].difficultyLevel),
+          recommendation: { overallScorePercent, priorityScore: mainCategory.priorityScore },
+          generatedScheduleCount: created.length,
+          generatedSchedules: created,
         },
       },
       { status: 201 },

@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 
 import { withAuth } from "@/server/auth";
-import { prisma } from "@/lib/prisma";
+import { prisma } from "@/lib/infrastructure/prisma";
 import { isValidEmail } from "@/lib/shared/utils/emailUtils";
 
 type CreateTherapistBody = {

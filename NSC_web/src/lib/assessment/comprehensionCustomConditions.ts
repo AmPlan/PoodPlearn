@@ -1,4 +1,4 @@
-import { prisma, Enums } from '@/lib/prisma';
+import { prisma, Enums } from '@/lib/infrastructure/prisma';
 
 // Initialize Prisma Client
 export type CustomCondition = "isMale" | "isFemale" | "isFromBangkok" | "isFromLampang";

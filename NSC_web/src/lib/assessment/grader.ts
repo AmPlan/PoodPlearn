@@ -1,7 +1,7 @@
-import { prisma } from '@/lib/prisma';
-import { gradeWithService, transcribeWithService, transcribeCompareWithService } from '@/lib/whisperClient';
-import { resolveCustomCondition as resolveCustomConditionSpontaneous } from '@/lib/spontaneousCustomConditions';
-import { resolveCustomCondition as resolveCustomConditionComprehension } from '@/lib/comprehensionCustomConditions';
+import { prisma } from '@/lib/infrastructure/prisma';
+import { gradeWithService, transcribeWithService, transcribeCompareWithService } from '@/lib/audio/whisperClient';
+import { resolveCustomCondition as resolveCustomConditionSpontaneous } from '@/lib/assessment/spontaneousCustomConditions';
+import { resolveCustomCondition as resolveCustomConditionComprehension } from '@/lib/assessment/comprehensionCustomConditions';
 import { randomUUID } from 'node:crypto';
 
 export type VerifyInput = {

@@ -3,24 +3,23 @@ import { average } from './date-utils';
 export const REVIEW_PLAN_DAYS = 30;
 export const REVIEW_PLAN_STATUS = 'IN_REVIEW';
 
-export type HistoryEntry = {
-  sessionId: number;
-  categoryId: number;
-  categoryName: string;
-  difficultyId: number;
-  difficultyLevel: number;
-  difficultyName: string;
-  totalScore: number;
-  averageResponseTime: number;
-  averageHintUsed: number;
-  questionCount: number;
-  scorePercent: number;
-  endedAt: Date;
-};
+const MS_PER_DAY = 86_400_000;
 
-export type CategorySummary = {
-  categoryId: number;
-  categoryName: string;
+type Category = { categoryId: number; categoryName: string };
+type Difficulty = { difficultyId: number; difficultyLevel: number; difficultyName: string };
+
+export type HistoryEntry = Category &
+  Difficulty & {
+    sessionId: number;
+    totalScore: number;
+    averageResponseTime: number;
+    averageHintUsed: number;
+    questionCount: number;
+    scorePercent: number;
+    endedAt: Date;
+  };
+
+export type CategorySummary = Category & {
   averageScorePercent: number;
   averageResponseTime: number;
   averageHintUsed: number;
@@ -34,8 +33,8 @@ export type AvailableTrainingSet = {
   setId: number;
   categoryId: number;
   difficultyId: number;
-  category: { categoryId: number; categoryName: string };
-  difficultyLevel: { difficultyId: number; difficultyLevel: number; difficultyName: string };
+  category: Category;
+  difficultyLevel: Difficulty;
   setQuestions: Array<{ questionId: number }>;
 };
 
@@ -45,9 +44,7 @@ export type InitialAssessmentCandidate = CategoryCandidate & {
   difficultyId: number | null;
 };
 
-export type InitialAssessmentCategoryResult = {
-  categoryId: number;
-  categoryName: string;
+export type InitialAssessmentCategoryResult = Category & {
   totalScore: unknown;
   maxScore: unknown;
   recommendedDifficultyId: number | null;
@@ -61,8 +58,8 @@ export type GeneratedDailyPlan = {
     categoryId: number;
     difficultyId: number;
     planRole: string;
-    category: { categoryId: number; categoryName: string };
-    difficultyLevel: { difficultyId: number; difficultyLevel: number; difficultyName: string };
+    category: Category;
+    difficultyLevel: Difficulty;
   };
   dailyPlanSchedule: { dailyPlanScheduleId: number; status: string };
 };
@@ -89,121 +86,87 @@ export function calculatePriorityScore(
   averageResponseTime: number,
   trend: number
 ): number {
-  let priorityScore = 0;
+  const scoreWeight = averageScorePercent < 50 ? 3 : averageScorePercent < 75 ? 2 : 0;
+  const hintWeight = averageHintUsed >= 2 ? 2 : averageHintUsed >= 1 ? 1 : 0;
+  const timeWeight = averageResponseTime > 7 ? 1 : 0;
+  const trendWeight = trend < 0 ? 2 : trend === 0 ? 1 : 0;
 
-  if (averageScorePercent < 50) priorityScore += 3;
-  else if (averageScorePercent < 75) priorityScore += 2;
-
-  if (averageHintUsed >= 2) priorityScore += 2;
-  else if (averageHintUsed >= 1) priorityScore += 1;
-
-  if (averageResponseTime > 7) priorityScore += 1;
-
-  if (trend < 0) priorityScore += 2;
-  else if (trend === 0) priorityScore += 1;
-
-  return priorityScore;
+  return scoreWeight + hintWeight + timeWeight + trendWeight;
 }
 
 export function buildHistoryEntries(items: RawHistoryItem[]): HistoryEntry[] {
-  return items
-    .filter((item): item is RawHistoryItem & { endedAt: Date } => item.endedAt !== null)
-    .map((item) => {
-      const questionCount = item.trainingSet.setQuestions.length;
-      const totalScore = Number(item.totalScore);
+  return items.flatMap(({ trainingSet, endedAt, ...item }) => {
+    if (!endedAt) return [];
 
-      return {
-        sessionId: item.sessionId,
-        categoryId: item.trainingSet.categoryId,
-        categoryName: item.trainingSet.category.categoryName,
-        difficultyId: item.trainingSet.difficultyId,
-        difficultyLevel: item.trainingSet.difficultyLevel.difficultyLevel,
-        difficultyName: item.trainingSet.difficultyLevel.difficultyName,
-        totalScore,
-        averageResponseTime: Number(item.averageResponseTime),
-        averageHintUsed: Number(item.averageHintUsed),
-        questionCount,
-        scorePercent: questionCount > 0 ? (totalScore / questionCount) * 100 : 0,
-        endedAt: item.endedAt,
-      };
-    });
-}
-
-type CategoryAccumulator = {
-  categoryId: number;
-  categoryName: string;
-  latestScorePercent: number;
-  sessionCount: number;
-  scoreValues: number[];
-  timeValues: number[];
-  hintValues: number[];
-  trendPoints: Array<{ scorePercent: number; endedAt: Date }>;
-};
-
-function calculateTrend(points: Array<{ scorePercent: number; endedAt: Date }>): number {
-  if (points.length < 2) return 0;
-
-  const orderedPoints = [...points].sort(
-    (left, right) => left.endedAt.getTime() - right.endedAt.getTime()
-  );
-  const firstTimestamp = orderedPoints[0].endedAt.getTime();
-  const xValues = orderedPoints.map(
-    (point) => (point.endedAt.getTime() - firstTimestamp) / 86_400_000
-  );
-  const meanX = average(xValues);
-  const meanY = average(orderedPoints.map((point) => point.scorePercent));
-  const denominator = xValues.reduce((sum, value) => sum + (value - meanX) ** 2, 0);
-
-  if (denominator === 0) {
-    return orderedPoints[orderedPoints.length - 1].scorePercent - orderedPoints[0].scorePercent;
-  }
-
-  return orderedPoints.reduce(
-    (sum, point, index) =>
-      sum + (xValues[index] - meanX) * (point.scorePercent - meanY),
-    0
-  ) / denominator;
-}
-
-export function summarizeCategories(historyEntries: HistoryEntry[]): CategorySummary[] {
-  const accumulators = new Map<number, CategoryAccumulator>();
-
-  for (const entry of historyEntries) {
-    const acc = accumulators.get(entry.categoryId) ?? {
-      categoryId: entry.categoryId,
-      categoryName: entry.categoryName,
-      latestScorePercent: entry.scorePercent,
-      sessionCount: 0,
-      scoreValues: [],
-      timeValues: [],
-      hintValues: [],
-      trendPoints: [],
-    };
-
-    acc.scoreValues.push(entry.scorePercent);
-    acc.timeValues.push(entry.averageResponseTime);
-    acc.hintValues.push(entry.averageHintUsed);
-    acc.trendPoints.push({ scorePercent: entry.scorePercent, endedAt: entry.endedAt });
-    acc.sessionCount += 1;
-
-    accumulators.set(entry.categoryId, acc);
-  }
-
-  return [...accumulators.values()].map((acc) => {
-    const averageScorePercent = average(acc.scoreValues);
-    const averageResponseTime = average(acc.timeValues);
-    const averageHintUsed = average(acc.hintValues);
-    const trend = calculateTrend(acc.trendPoints);
+    const questionCount = trainingSet.setQuestions.length;
+    const totalScore = Number(item.totalScore);
 
     return {
-      categoryId: acc.categoryId,
-      categoryName: acc.categoryName,
+      sessionId: item.sessionId,
+      categoryId: trainingSet.categoryId,
+      categoryName: trainingSet.category.categoryName,
+      difficultyId: trainingSet.difficultyId,
+      difficultyLevel: trainingSet.difficultyLevel.difficultyLevel,
+      difficultyName: trainingSet.difficultyLevel.difficultyName,
+      totalScore,
+      averageResponseTime: Number(item.averageResponseTime),
+      averageHintUsed: Number(item.averageHintUsed),
+      questionCount,
+      scorePercent: questionCount > 0 ? (totalScore / questionCount) * 100 : 0,
+      endedAt,
+    };
+  });
+}
+
+/** Least-squares slope of score percentage, in points per day. */
+function calculateTrend(entries: HistoryEntry[]): number {
+  if (entries.length < 2) return 0;
+
+  const ordered = [...entries].sort((a, b) => a.endedAt.getTime() - b.endedAt.getTime());
+  const first = ordered[0];
+  const last = ordered[ordered.length - 1];
+
+  const days = ordered.map((e) => (e.endedAt.getTime() - first.endedAt.getTime()) / MS_PER_DAY);
+  const meanDay = average(days);
+  const meanScore = average(ordered.map((e) => e.scorePercent));
+  const variance = days.reduce((sum, day) => sum + (day - meanDay) ** 2, 0);
+
+  // All sessions ended at the same instant, so there is no slope to fit.
+  if (variance === 0) return last.scorePercent - first.scorePercent;
+
+  const covariance = ordered.reduce(
+    (sum, e, i) => sum + (days[i] - meanDay) * (e.scorePercent - meanScore),
+    0
+  );
+  return covariance / variance;
+}
+
+/** Expects entries ordered newest first: the first one per category is "latest". */
+export function summarizeCategories(historyEntries: HistoryEntry[]): CategorySummary[] {
+  const entriesByCategory = new Map<number, HistoryEntry[]>();
+
+  for (const entry of historyEntries) {
+    const group = entriesByCategory.get(entry.categoryId);
+    if (group) group.push(entry);
+    else entriesByCategory.set(entry.categoryId, [entry]);
+  }
+
+  return [...entriesByCategory.values()].map((entries) => {
+    const [latest] = entries;
+    const averageScorePercent = average(entries.map((e) => e.scorePercent));
+    const averageResponseTime = average(entries.map((e) => e.averageResponseTime));
+    const averageHintUsed = average(entries.map((e) => e.averageHintUsed));
+    const trend = calculateTrend(entries);
+
+    return {
+      categoryId: latest.categoryId,
+      categoryName: latest.categoryName,
       averageScorePercent,
       averageResponseTime,
       averageHintUsed,
-      latestScorePercent: acc.latestScorePercent,
+      latestScorePercent: latest.scorePercent,
       trend,
-      sessionCount: acc.sessionCount,
+      sessionCount: entries.length,
       priorityScore: calculatePriorityScore(
         averageScorePercent,
         averageHintUsed,
@@ -214,121 +177,98 @@ export function summarizeCategories(historyEntries: HistoryEntry[]): CategorySum
   });
 }
 
-/** Ranks categories from an initial assessment by score percentage. */
-export function buildInitialAssessmentCandidates(
-  results: InitialAssessmentCategoryResult[]
-): InitialAssessmentCandidate[] {
-  const categoriesById = new Map<number, InitialAssessmentCandidate>();
-
-  for (const result of results) {
-    if (categoriesById.has(result.categoryId)) continue;
-
-    const totalScore = Number(result.totalScore);
-    const maxScore = Number(result.maxScore);
-    if (!Number.isFinite(totalScore) || !Number.isFinite(maxScore) || maxScore <= 0) continue;
-
-    const scorePercent = (totalScore / maxScore) * 100;
-    categoriesById.set(result.categoryId, {
-      categoryId: result.categoryId,
-      categoryName: result.categoryName,
-      averageScorePercent: scorePercent,
-      averageResponseTime: 0,
-      averageHintUsed: 0,
-      latestScorePercent: scorePercent,
-      trend: 0,
-      sessionCount: 0,
-      priorityScore: 0,
-      difficultyId: result.recommendedDifficultyId,
-    });
-  }
-
-  const ranked = [...categoriesById.values()].sort(
-    (left, right) =>
-      left.averageScorePercent - right.averageScorePercent ||
-      left.categoryId - right.categoryId
-  );
-  return ranked;
-}
-
-/** Steps the patient down one difficulty level if their recent scores are poor. */
-export function pickDifficultyLevel(
-  currentDifficultyLevel: number,
-  latestScorePercent: number,
-  difficultyLevels: Array<{ difficultyId: number; difficultyLevel: number; difficultyName: string }>
-) {
-  const sorted = [...difficultyLevels].sort((a, b) => a.difficultyLevel - b.difficultyLevel);
-  const currentIndex = sorted.findIndex((d) => d.difficultyLevel === currentDifficultyLevel);
-  const current = currentIndex >= 0 ? sorted[currentIndex] : sorted[0] ?? null;
-
-  if (!current) return null;
-
-  if (latestScorePercent < 50 && currentIndex > 0) {
-    return sorted[currentIndex - 1];
-  }
-
-  return current;
-}
-
-function toFallbackCandidate(trainingSet: AvailableTrainingSet): CategoryCandidate {
+/** A candidate with no training history behind it. */
+function createCandidate(
+  { categoryId, categoryName }: Category,
+  scorePercent = 0
+): CategoryCandidate {
   return {
-    categoryId: trainingSet.categoryId,
-    categoryName: trainingSet.category.categoryName,
-    averageScorePercent: 0,
+    categoryId,
+    categoryName,
+    averageScorePercent: scorePercent,
     averageResponseTime: 0,
     averageHintUsed: 0,
-    latestScorePercent: 0,
+    latestScorePercent: scorePercent,
     trend: 0,
     sessionCount: 0,
     priorityScore: 0,
   };
 }
 
+/** Ranks categories from an initial assessment by score percentage, lowest first. */
+export function buildInitialAssessmentCandidates(
+  results: InitialAssessmentCategoryResult[]
+): InitialAssessmentCandidate[] {
+  const candidates = new Map<number, InitialAssessmentCandidate>();
+
+  for (const result of results) {
+    const totalScore = Number(result.totalScore);
+    const maxScore = Number(result.maxScore);
+    const isValid = Number.isFinite(totalScore) && Number.isFinite(maxScore) && maxScore > 0;
+    // The first valid result for each category wins.
+    if (!isValid || candidates.has(result.categoryId)) continue;
+
+    candidates.set(result.categoryId, {
+      ...createCandidate(result, (totalScore / maxScore) * 100),
+      difficultyId: result.recommendedDifficultyId,
+    });
+  }
+
+  return [...candidates.values()].sort(
+    (a, b) => a.averageScorePercent - b.averageScorePercent || a.categoryId - b.categoryId
+  );
+}
+
+/** Steps the patient down one difficulty level if their latest score is poor. */
+export function pickDifficultyLevel(
+  currentDifficultyLevel: number,
+  latestScorePercent: number,
+  difficultyLevels: Difficulty[]
+): Difficulty | null {
+  const sorted = [...difficultyLevels].sort((a, b) => a.difficultyLevel - b.difficultyLevel);
+  const index = sorted.findIndex((d) => d.difficultyLevel === currentDifficultyLevel);
+
+  if (latestScorePercent < 50 && index > 0) return sorted[index - 1];
+
+  // An unknown current level falls back to the easiest one.
+  return sorted[index] ?? sorted[0] ?? null;
+}
+
 /**
- * Ranks categories that have training content at the recommended difficulty,
- * highest priority first. Falls back to any available training set if none
- * of the summarized categories has content at that difficulty (e.g. a
- * first-time patient with no history yet).
+ * Ranks categories that have content at the recommended difficulty, highest
+ * priority first. With no history, every available category is considered.
+ * If none qualifies, returns a single fallback from the available sets.
  */
 export function buildCategoryCandidates(
   categorySummaries: CategorySummary[],
   recommendedDifficultyId: number,
   availableTrainingSets: AvailableTrainingSet[]
 ): CategoryCandidate[] {
-  const categorySource =
+  const source =
     categorySummaries.length > 0
       ? categorySummaries
-      : [...new Map(availableTrainingSets.map((ts) => [ts.categoryId, ts])).values()].map(
-          toFallbackCandidate
+      : [...new Map(availableTrainingSets.map((ts) => [ts.categoryId, ts.category])).entries()].map(
+          ([categoryId, category]) => createCandidate({ ...category, categoryId })
         );
 
-  const categoriesWithDifficulty = new Map<number, CategoryCandidate>();
-
-  for (const summary of categorySource) {
-    const hasSet = availableTrainingSets.some(
-      (ts) => ts.categoryId === summary.categoryId && ts.difficultyId === recommendedDifficultyId
-    );
-    if (hasSet) {
-      categoriesWithDifficulty.set(summary.categoryId, summary);
-    }
-  }
-
-  const candidates = [...categoriesWithDifficulty.values()];
+  const matchingSets = availableTrainingSets.filter(
+    (ts) => ts.difficultyId === recommendedDifficultyId
+  );
+  const matchingIds = new Set(matchingSets.map((ts) => ts.categoryId));
+  const candidates = source.filter((c) => matchingIds.has(c.categoryId));
 
   if (candidates.length === 0) {
-    const fallbackSet =
-      availableTrainingSets.find((ts) => ts.difficultyId === recommendedDifficultyId) ??
-      availableTrainingSets[0];
-
-    return fallbackSet ? [toFallbackCandidate(fallbackSet)] : [];
+    const fallback = matchingSets[0] ?? availableTrainingSets[0];
+    return fallback
+      ? [createCandidate({ ...fallback.category, categoryId: fallback.categoryId })]
+      : [];
   }
 
-  return candidates.sort((left, right) => {
-    if (right.priorityScore !== left.priorityScore) return right.priorityScore - left.priorityScore;
-    if (left.averageScorePercent !== right.averageScorePercent) {
-      return left.averageScorePercent - right.averageScorePercent;
-    }
-    if (left.averageHintUsed !== right.averageHintUsed) return right.averageHintUsed - left.averageHintUsed;
-    if (left.trend !== right.trend) return left.trend - right.trend;
-    return 0;
-  });
+  return candidates.sort(
+    (a, b) =>
+      b.priorityScore - a.priorityScore ||
+      a.averageScorePercent - b.averageScorePercent ||
+      b.averageHintUsed - a.averageHintUsed ||
+      a.trend - b.trend
+  );
 }

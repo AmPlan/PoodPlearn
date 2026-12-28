@@ -1,4 +1,4 @@
-import { getBaseUrl } from "@/lib/baseUrl";
+import { getBaseUrl } from "@/lib/infrastructure/baseUrl";
 import type {
   NamingCategory,
   NamingQuestion,

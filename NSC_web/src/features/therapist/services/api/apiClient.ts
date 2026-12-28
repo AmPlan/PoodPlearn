@@ -1,4 +1,4 @@
-import { getBaseUrl } from "@/lib/baseUrl";
+import { getBaseUrl } from "@/lib/infrastructure/baseUrl";
 import type { TherapistServiceResult } from "../../types/therapist.types";
 
 export type ServerContext = { origin: string; cookieHeader?: string };

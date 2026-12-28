@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
-import { prisma } from "@/lib/prisma"; // <-- Update this path
+import { prisma } from "@/lib/infrastructure/prisma"; // <-- Update this path
 import { AuthSession, withAuth } from "@/server/auth";
 
 // GET a specific training set by ID (with full question data)

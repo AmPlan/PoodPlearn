@@ -3,9 +3,9 @@ import {
   getAssessmentCategoryKey,
   getRecommendedAssessmentExercise,
   resolveAssessmentCategories,
-} from '@/lib/assessmentCategories';
-import type { VerifyOutput } from '@/lib/grader';
-import { Prisma, prisma } from '@/lib/prisma';
+} from '@/lib/assessment/categories';
+import type { VerifyOutput } from '@/lib/assessment/grader';
+import { Prisma, prisma } from '@/lib/infrastructure/prisma';
 import { ScoreOperationError } from '@/lib/server/score-operation-error';
 
 type SaveAssessmentAnswerInput = {

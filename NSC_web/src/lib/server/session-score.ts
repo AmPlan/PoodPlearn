@@ -1,5 +1,5 @@
-import { keepLatestItemsByQuestionId } from '@/lib/latestItemResults';
-import { Prisma, prisma } from '@/lib/prisma';
+import { keepLatestItemsByQuestionId } from '@/lib/server/latest-item-results';
+import { Prisma, prisma } from '@/lib/infrastructure/prisma';
 import { ScoreOperationError } from '@/lib/server/score-operation-error';
 
 type Tx = Prisma.TransactionClient;

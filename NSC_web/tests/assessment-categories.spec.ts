@@ -5,7 +5,7 @@ import {
   getRecommendedAssessmentExercise,
   resolveAssessmentCategories,
   type AssessmentCategoryKey,
-} from "../src/lib/assessmentCategories";
+} from "../src/lib/assessment/categories";
 
 const assessmentScoreFormula = {
   maxScores: {

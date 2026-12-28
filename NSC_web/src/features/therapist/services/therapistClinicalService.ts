@@ -4,7 +4,7 @@ import type {
   ProgressBySession,
   SessionResultItem,
 } from "../types/therapistClinical.types";
-import { getBaseUrl } from "@/lib/baseUrl";
+import { getBaseUrl } from "@/lib/infrastructure/baseUrl";
 
 type SessionApiResult = {
   sessionId?: number;

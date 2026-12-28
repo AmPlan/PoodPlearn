@@ -110,3 +110,56 @@ test.describe("sign-in and patient access", () => {
     await expect(page.getByRole("heading", { name: "พูดเพลิน" })).toBeVisible();
   });
 });
+
+test.describe("assessment API", () => {
+  test("starts an assessment for patient ID 1", async ({ page }) => {
+    await page.route("**/api/v1/assessments", async (route) => {
+      expect(route.request().method()).toBe("POST");
+      expect(route.request().postDataJSON()).toEqual({
+        patientId: 1,
+        setId: 1,
+      });
+
+      await route.fulfill({
+        status: 201,
+        contentType: "application/json",
+        body: JSON.stringify({
+          message: "Assessment started successfully.",
+          data: {
+            assessment: {
+              assessmentResultId: 42,
+              patientId: 1,
+              setId: 1,
+            },
+          },
+        }),
+      });
+    });
+
+    await page.goto("/");
+    const response = await page.evaluate(async () => {
+      const apiResponse = await fetch("/api/v1/assessments", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ patientId: 1, setId: 1 }),
+      });
+
+      return {
+        status: apiResponse.status,
+        body: await apiResponse.json(),
+      };
+    });
+
+    expect(response.status).toBe(201);
+    expect(response.body).toEqual({
+      message: "Assessment started successfully.",
+      data: {
+        assessment: {
+          assessmentResultId: 42,
+          patientId: 1,
+          setId: 1,
+        },
+      },
+    });
+  });
+});

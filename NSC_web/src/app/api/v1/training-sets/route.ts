@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
-import { prisma } from "@/lib/prisma"; // <-- Update this path to your db setup file
+import { prisma } from "@/lib/infrastructure/prisma"; // <-- Update this path to your db setup file
 import { withAuth } from "@/server/auth";
 
 // GET all active training sets

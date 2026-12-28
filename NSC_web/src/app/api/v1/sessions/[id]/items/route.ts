@@ -1,10 +1,10 @@
 import { NextRequest, NextResponse } from 'next/server';
 
-import { prisma } from '@/lib/prisma';
-import { submitAnswer } from '@/lib/grader';
+import { prisma } from '@/lib/infrastructure/prisma';
+import { submitAnswer } from '@/lib/assessment/grader';
 import { saveSessionAnswer } from '@/lib/server/session-score';
 import { ScoreOperationError } from '@/lib/server/score-operation-error';
-import { AudioServiceError } from '@/lib/whisperClient';
+import { AudioServiceError } from '@/lib/audio/whisperClient';
 import { AuthSession, withAuth } from '@/server/auth';
 import { checkPatientPermission } from '@/lib/server/utils/patientUtils';
 

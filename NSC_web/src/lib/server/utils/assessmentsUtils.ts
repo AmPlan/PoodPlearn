@@ -1,6 +1,6 @@
 import 'server-only'
 
-import { prisma } from "@/lib/prisma";
+import { prisma } from "@/lib/infrastructure/prisma";
 
 export async function hasFinishedAssessment(patientId : number) {
     const finishedAssessmentCount = await prisma.assessmentResult.count({

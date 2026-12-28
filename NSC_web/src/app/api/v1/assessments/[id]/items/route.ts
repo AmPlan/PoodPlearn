@@ -1,11 +1,11 @@
 import { NextRequest, NextResponse } from 'next/server';
 
-import { getAssessmentCategoryKey } from '@/lib/assessmentCategories';
-import { prisma } from '@/lib/prisma';
-import { verifyAnswer } from '@/lib/grader';
+import { getAssessmentCategoryKey } from '@/lib/assessment/categories';
+import { prisma } from '@/lib/infrastructure/prisma';
+import { verifyAnswer } from '@/lib/assessment/grader';
 import { saveAssessmentAnswer } from '@/lib/server/assessment-score';
 import { ScoreOperationError } from '@/lib/server/score-operation-error';
-import { AudioServiceError } from '@/lib/whisperClient';
+import { AudioServiceError } from '@/lib/audio/whisperClient';
 import { AuthSession, withAuth } from '@/server/auth';
 import { checkPatientPermission } from '@/lib/server/utils/patientUtils';
 

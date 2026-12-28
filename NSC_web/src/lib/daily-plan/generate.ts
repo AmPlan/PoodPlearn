@@ -1,4 +1,4 @@
-import type { Prisma } from "../prisma";
+import type { Prisma } from "@/lib/infrastructure/prisma";
 
 import { addDays } from "./date-utils";
 import {
@@ -24,99 +24,105 @@ export async function regenerateReviewSchedule(
   tx: Prisma.TransactionClient,
   { patientId, targetDate, categoryCandidates, recommendedDifficultyId }: GenerateParams,
 ): Promise<GeneratedDailyPlan[]> {
-  const reviewWindowEnd = addDays(targetDate, REVIEW_PLAN_DAYS);
-
-  const existingSchedules = await tx.dailyPlanSchedule.findMany({
-    where: {
-      trainingPlan: { patientId },
-      scheduledDate: { gte: targetDate, lt: reviewWindowEnd },
-      status: { in: ["PENDING", REVIEW_PLAN_STATUS] },
-    },
-    select: { dailyPlanScheduleId: true, trainingPlanId: true },
-  });
-
-  if (existingSchedules.length > 0) {
-    await tx.dailyPlanSchedule.deleteMany({
-      where: { dailyPlanScheduleId: { in: existingSchedules.map((s) => s.dailyPlanScheduleId) } },
-    });
-    await tx.trainingPlan.deleteMany({
-      where: { trainingPlanId: { in: existingSchedules.map((s) => s.trainingPlanId) } },
-    });
+  if (categoryCandidates.length === 0) {
+    throw new Error("No category candidates to schedule.");
   }
 
-  const pairCount = Math.max(1, Math.ceil(categoryCandidates.length / 2));
-  const generatedSchedules: GeneratedDailyPlan[] = [];
+  await deleteUpcomingSchedules(tx, patientId, targetDate);
 
-  for (let dayIndex = 0; dayIndex < REVIEW_PLAN_DAYS; dayIndex += 1) {
-    const scheduledDate = addDays(targetDate, dayIndex);
-    const pairIndex = dayIndex % pairCount;
-    const mainCategory = categoryCandidates[pairIndex] ?? categoryCandidates[0];
-    const secondaryCategory =
-      categoryCandidates[categoryCandidates.length - 1 - pairIndex] ?? mainCategory;
+  const trainingSets = await tx.trainingSet.findMany({
+    where: {
+      categoryId: { in: categoryCandidates.map((c) => c.categoryId) },
+      difficultyId: recommendedDifficultyId,
+      deletedAt: null,
+      isStandardAssessment: false,
+    },
+    include: { category: true, difficultyLevel: true },
+    orderBy: { setId: "asc" },
+    distinct: ["categoryId"], // the lowest setId in each category
+  });
+  const setByCategoryId = new Map(trainingSets.map((set) => [set.categoryId, set]));
 
-    const slots: Array<{ planRole: "MAIN" | "SECONDARY"; category: CategoryCandidate }> = [
-      { planRole: "MAIN", category: mainCategory },
-      { planRole: "SECONDARY", category: secondaryCategory },
-    ];
+  const pairCount = Math.ceil(categoryCandidates.length / 2);
+  const generated: GeneratedDailyPlan[] = [];
 
-    for (const slot of slots) {
-      const trainingSet = await tx.trainingSet.findFirst({
-        where: {
-          categoryId: slot.category.categoryId,
-          difficultyId: recommendedDifficultyId,
-          deletedAt: null,
-          isStandardAssessment: false,
-        },
-        include: { category: true, difficultyLevel: true },
-        orderBy: { setId: "asc" },
-      });
+  for (let day = 0; day < REVIEW_PLAN_DAYS; day += 1) {
+    const scheduledDate = addDays(targetDate, day);
+    const pairIndex = day % pairCount;
 
-      if (!trainingSet) {
+    // Pair from both ends of the ranking: first with last, and so on inward.
+    const slots = [
+      { planRole: "MAIN", candidate: categoryCandidates[pairIndex] },
+      {
+        planRole: "SECONDARY",
+        candidate: categoryCandidates[categoryCandidates.length - 1 - pairIndex],
+      },
+    ] as const;
+
+    for (const { planRole, candidate } of slots) {
+      const set = setByCategoryId.get(candidate.categoryId);
+      if (!set) {
         throw new Error("Unable to find a training set for the selected category and difficulty.");
       }
 
-      const trainingPlan = await tx.trainingPlan.create({
+      const { trainingPlan, ...schedule } = await tx.dailyPlanSchedule.create({
         data: {
-          patientId,
-          trainingSetId: trainingSet.setId,
-          planRole: slot.planRole,
-        },
-        include: { trainingSet: { include: { category: true, difficultyLevel: true } } },
-      });
-
-      const dailyPlanSchedule = await tx.dailyPlanSchedule.create({
-        data: {
-          trainingPlanId: trainingPlan.trainingPlanId,
           scheduledDate,
           status: REVIEW_PLAN_STATUS,
+          trainingPlan: { create: { patientId, trainingSetId: set.setId, planRole } },
         },
+        include: { trainingPlan: true },
       });
 
-      generatedSchedules.push({
+      generated.push({
         scheduledDate,
-        planRole: slot.planRole,
+        planRole,
         trainingPlan: {
           trainingPlanId: trainingPlan.trainingPlanId,
-          categoryId: trainingSet.categoryId,
-          difficultyId: trainingSet.difficultyId,
+          categoryId: set.categoryId,
+          difficultyId: set.difficultyId,
           planRole: trainingPlan.planRole,
           category: {
-            categoryId: trainingSet.category.categoryId,
-            categoryName: trainingSet.category.categoryName,
+            categoryId: set.category.categoryId,
+            categoryName: set.category.categoryName,
           },
           difficultyLevel: {
-            difficultyId: trainingSet.difficultyId,
-            difficultyLevel: trainingSet.difficultyLevel.difficultyLevel,
-            difficultyName: trainingSet.difficultyLevel.difficultyName,
+            difficultyId: set.difficultyId,
+            difficultyLevel: set.difficultyLevel.difficultyLevel,
+            difficultyName: set.difficultyLevel.difficultyName,
           },
         },
         dailyPlanSchedule: {
-          dailyPlanScheduleId: dailyPlanSchedule.dailyPlanScheduleId,
-          status: dailyPlanSchedule.status,
+          dailyPlanScheduleId: schedule.dailyPlanScheduleId,
+          status: schedule.status,
         },
       });
     }
   }
 
-  return generatedSchedules;
+  return generated;
+}
+
+async function deleteUpcomingSchedules(
+  tx: Prisma.TransactionClient,
+  patientId: number,
+  from: Date,
+) {
+  const schedules = await tx.dailyPlanSchedule.findMany({
+    where: {
+      trainingPlan: { patientId },
+      scheduledDate: { gte: from, lt: addDays(from, REVIEW_PLAN_DAYS) },
+      status: { in: ["PENDING", REVIEW_PLAN_STATUS] },
+    },
+    select: { dailyPlanScheduleId: true, trainingPlanId: true },
+  });
+  if (schedules.length === 0) return;
+
+  // Schedules go first because they reference the training plans.
+  await tx.dailyPlanSchedule.deleteMany({
+    where: { dailyPlanScheduleId: { in: schedules.map((s) => s.dailyPlanScheduleId) } },
+  });
+  await tx.trainingPlan.deleteMany({
+    where: { trainingPlanId: { in: schedules.map((s) => s.trainingPlanId) } },
+  });
 }

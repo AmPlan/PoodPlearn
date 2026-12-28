@@ -3,7 +3,7 @@
 import { betterAuth } from "better-auth/minimal";
 import { username, admin } from "better-auth/plugins";
 import { prismaAdapter } from "better-auth/adapters/prisma";
-import { prisma } from "../prisma";
+import { prisma } from "@/lib/infrastructure/prisma";
 import { NextRequest, NextResponse } from "next/server";
 import { nextCookies } from "better-auth/next-js";
 

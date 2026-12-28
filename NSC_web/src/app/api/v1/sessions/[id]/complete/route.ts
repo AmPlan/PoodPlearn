@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { z } from 'zod';
 
-import { prisma } from '@/lib/prisma';
+import { prisma } from '@/lib/infrastructure/prisma';
 import { completeSessionScore } from '@/lib/server/session-score';
 import { ScoreOperationError } from '@/lib/server/score-operation-error';
 import { AuthSession, withAuth } from '@/server/auth';

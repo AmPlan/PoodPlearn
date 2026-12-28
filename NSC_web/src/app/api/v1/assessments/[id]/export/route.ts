@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
-import { prisma } from "@/lib/prisma"; // adjust import path to match your project (this uses the prisma.ts you uploaded)
+import { prisma } from "@/lib/infrastructure/prisma"; // adjust import path to match your project (this uses the prisma.ts you uploaded)
 import { checkPatientPermission } from "@/lib/server/utils/patientUtils";
 import { AuthSession, withAuth } from "@/server/auth";
 import { toCsvRow } from "@/server/utils/csvUtils";

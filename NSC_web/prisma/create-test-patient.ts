@@ -1,7 +1,7 @@
 import "dotenv/config";
 import { auth } from "../src/lib/server/auth";
 import { emailDomain } from "../src/lib/shared/utils/emailUtils";
-import { prisma } from "../src/lib/prisma";
+import { prisma } from "../src/lib/infrastructure/prisma";
 
 const account = "HN000001";
 const password = "12345678";

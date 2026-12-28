@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
 
-import { prisma } from '@/lib/prisma';
+import { prisma } from '@/lib/infrastructure/prisma';
 import { auth, AuthSession, withAuth } from '@/server/auth';
 import { checkPatientPermission, parsePatientId } from '@/lib/server/utils/patientUtils';
 import { getEmail } from '@/lib/shared/utils/emailUtils';

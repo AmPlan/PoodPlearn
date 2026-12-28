@@ -1,4 +1,4 @@
-import { prisma, Prisma } from '@/lib/prisma';
+import { prisma, Prisma } from '@/lib/infrastructure/prisma';
 
 import { getQuestionDetail } from './question-detail';
 

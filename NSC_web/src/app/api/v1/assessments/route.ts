@@ -4,8 +4,8 @@ import {
   calculateAssessmentCategoryScore,
   getAssessmentCategoryKey,
   resolveAssessmentCategories,
-} from "@/lib/assessmentCategories";
-import { prisma } from "@/lib/prisma";
+} from "@/lib/assessment/categories";
+import { prisma } from "@/lib/infrastructure/prisma";
 import { withAuth } from "@/server/auth";
 import { checkPatientPermission } from "@/server/utils/patientUtils";
 

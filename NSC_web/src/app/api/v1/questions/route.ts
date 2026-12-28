@@ -2,7 +2,7 @@ import { NextRequest, NextResponse } from 'next/server';
 
 import { z } from 'zod';
 
-import { Prisma, prisma } from '@/lib/prisma';
+import { Prisma, prisma } from '@/lib/infrastructure/prisma';
 import { withAuth } from '@/server/auth';
 
 /* -------------------------------------------------------------------------- */

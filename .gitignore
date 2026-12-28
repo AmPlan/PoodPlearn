@@ -18,3 +18,5 @@ whisper-service/models/*
 **/uv.lock
 **/next-env.d.ts
 **/build/*
+**/.github
+**/.playwright

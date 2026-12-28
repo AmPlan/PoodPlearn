@@ -2,7 +2,7 @@ import { NextRequest, NextResponse } from 'next/server';
 
 import { withAuth } from '@/server/auth';
 import { checkPatientPermission, getPatientId } from '@/lib/server/utils/patientUtils';
-import { prisma } from '@/lib/prisma';
+import { prisma } from '@/lib/infrastructure/prisma';
 
 export const GET = withAuth(['PATIENT', 'THERAPIST'], async (req: NextRequest, session) => {
     try {

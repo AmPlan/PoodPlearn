@@ -1,7 +1,7 @@
 import { TherapistDashboard } from "@/features/therapist/components/TherapistDashboard";
 import { cookies } from "next/headers";
 import { getTherapistDashboardData } from "@/features/therapist/services/therapistDashboardService";
-import { getBaseUrl } from "@/lib/baseUrl";
+import { getBaseUrl } from "@/lib/infrastructure/baseUrl";
 
 export default async function TherapistDashboardPage() {
   const origin = getBaseUrl();

@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 
 import { auth, handleAuthError } from '@/server/auth';
-import { prisma } from '@/lib/prisma';
+import { prisma } from '@/lib/infrastructure/prisma';
 import { getEmail } from '@/lib/shared/utils/emailUtils';
 import { withApiHandler } from '@/lib/server/api-handler';
 import { z } from 'zod';

@@ -2,7 +2,7 @@ import { cookies } from "next/headers"
 import Link from "next/link";
 import TherapistPatientList from "@/features/therapist/components/TherapistPatientList";
 import { getTherapistDashboardData } from "@/features/therapist/services/therapistDashboardService";
-import { getBaseUrl } from "@/lib/baseUrl";
+import { getBaseUrl } from "@/lib/infrastructure/baseUrl";
 
 export default async function TherapistPatientsPage() {
   const origin = getBaseUrl();

@@ -1,5 +1,5 @@
 import { isValidEmail } from "../src/lib/shared/utils/emailUtils";
-import { prisma } from "../src/lib/prisma";
+import { prisma } from "../src/lib/infrastructure/prisma";
 
 const emailArgumentIndex = process.argv.indexOf("--email");
 const email = process.argv[emailArgumentIndex + 1]?.trim().toLowerCase();

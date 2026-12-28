@@ -1,5 +1,5 @@
 import { getAuthSession } from "@/features/auth/services/authSession";
-import { getBaseUrl } from "@/lib/baseUrl";
+import { getBaseUrl } from "@/lib/infrastructure/baseUrl";
 import type {
   AssessmentAnswer,
   AssessmentHint,

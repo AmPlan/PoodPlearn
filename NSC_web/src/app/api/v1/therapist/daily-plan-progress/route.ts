@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 
 import { startOfDay } from "@/lib/daily-plan/date-utils";
-import { prisma } from "@/lib/prisma";
+import { prisma } from "@/lib/infrastructure/prisma";
 import { withAuth } from "@/server/auth";
 
 export const GET = withAuth(["THERAPIST"], async (req: NextRequest) => {
