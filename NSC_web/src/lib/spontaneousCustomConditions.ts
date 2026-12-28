@@ -1,19 +1,60 @@
-import { prisma } from '@/lib/prisma';
+import { Gender, prisma } from '@/lib/prisma';
 
-// Initialize Prisma Client
-export type CustomCondition = "patientName" | "patientLastName" | "patientProvince";
+export type CustomCondition =
+  | 'patientName'
+  | 'patientLastName'
+  | 'patientProvince'
+  | 'patientGender'
+  | 'patientOccupation'
+  | 'patientBirthDay'
+  | 'patientBirthMonth'
+  | 'patientBirthYearBE';
 
-// Update the type to accept patientId and allow null returns if a patient isn't found
 type ResolverFunction = (patientId: number) => Promise<string | null>;
 
-// Map your conditions to their respective logic using Prisma queries
+const thaiMonths = [
+  'มกราคม',
+  'กุมภาพันธ์',
+  'มีนาคม',
+  'เมษายน',
+  'พฤษภาคม',
+  'มิถุนายน',
+  'กรกฎาคม',
+  'สิงหาคม',
+  'กันยายน',
+  'ตุลาคม',
+  'พฤศจิกายน',
+  'ธันวาคม',
+] as const;
+
+function normalizeText(value: string | null | undefined): string | null {
+  const normalized = value?.trim();
+  return normalized || null;
+}
+
+function formatBirthDatePart(
+  date: Date | null | undefined,
+  part: 'day' | 'month' | 'yearBE',
+): string | null {
+  if (!date || Number.isNaN(date.getTime())) return null;
+
+  switch (part) {
+    case 'day':
+      return String(date.getUTCDate());
+    case 'month':
+      return thaiMonths[date.getUTCMonth()] ?? null;
+    case 'yearBE':
+      return String(date.getUTCFullYear() + 543);
+  }
+}
+
 const conditionResolvers: Record<CustomCondition, ResolverFunction> = {
   patientName: async (patientId: number) => {
     const patient = await prisma.patient.findUnique({
       where: { patientId },
       select: { patientFirstName: true },
     });
-    return patient ? patient.patientFirstName : null;
+    return normalizeText(patient?.patientFirstName);
   },
 
   patientLastName: async (patientId: number) => {
@@ -21,7 +62,7 @@ const conditionResolvers: Record<CustomCondition, ResolverFunction> = {
       where: { patientId },
       select: { patientLastName: true },
     });
-    return patient ? patient.patientLastName : null;
+    return normalizeText(patient?.patientLastName);
   },
 
   patientProvince: async (patientId: number) => {
@@ -29,24 +70,71 @@ const conditionResolvers: Record<CustomCondition, ResolverFunction> = {
       where: { patientId },
       select: { province: true },
     });
-    return patient ? patient.province : null;
+    return normalizeText(patient?.province);
+  },
+
+  patientGender: async (patientId: number) => {
+    const patient = await prisma.patient.findUnique({
+      where: { patientId },
+      select: { gender: true },
+    });
+
+    switch (patient?.gender) {
+      case Gender.MALE:
+        return 'ผู้ชาย';
+      case Gender.FEMALE:
+        return 'ผู้หญิง';
+      case Gender.OTHER:
+        return 'อื่น ๆ';
+      default:
+        return null;
+    }
+  },
+
+  patientOccupation: async (patientId: number) => {
+    const patient = await prisma.patient.findUnique({
+      where: { patientId },
+      select: { occupation: true },
+    });
+    return normalizeText(patient?.occupation);
+  },
+
+  patientBirthDay: async (patientId: number) => {
+    const patient = await prisma.patient.findUnique({
+      where: { patientId },
+      select: { dateOfBirth: true },
+    });
+    return formatBirthDatePart(patient?.dateOfBirth, 'day');
+  },
+
+  patientBirthMonth: async (patientId: number) => {
+    const patient = await prisma.patient.findUnique({
+      where: { patientId },
+      select: { dateOfBirth: true },
+    });
+    return formatBirthDatePart(patient?.dateOfBirth, 'month');
+  },
+
+  patientBirthYearBE: async (patientId: number) => {
+    const patient = await prisma.patient.findUnique({
+      where: { patientId },
+      select: { dateOfBirth: true },
+    });
+    return formatBirthDatePart(patient?.dateOfBirth, 'yearBE');
   },
 };
 
 /**
- * Resolves a custom condition string into the expected correct answer 
- * by querying the database for a specific patient.
- * Returns null if the condition is not supported or patient is not found.
+ * Resolves a supported patient field into the expected answer for grading.
  */
 export async function resolveCustomCondition(
   condition: string,
   patientId: number
 ): Promise<string | null> {
-  if (condition in conditionResolvers) {
-    const safeCondition = condition as CustomCondition;
-    return await conditionResolvers[safeCondition](patientId);
+  if (!Object.hasOwn(conditionResolvers, condition)) {
+    console.error(`Unsupported custom condition provided: ${condition}`);
+    return null;
   }
 
-  console.error(`Unsupported custom condition provided: ${condition}`);
-  return null;
+  return conditionResolvers[condition as CustomCondition](patientId);
 }
