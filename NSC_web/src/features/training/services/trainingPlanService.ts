@@ -2,7 +2,7 @@ import type {
 	TodayTrainingPlan,
 	TrainingPlanServiceResult,
 } from "../types/trainingPlan.types";
-import { formatLocalDate } from "@/lib/daily-plan/date-utils";
+import { formatLocalDate } from "@/lib/shared/utils/date-utils";
 
 const DAILY_PLAN_API_BASE = "/api/v1/patients";
 

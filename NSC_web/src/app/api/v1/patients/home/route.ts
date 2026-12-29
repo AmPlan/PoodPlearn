@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 
 import { withAuth } from "@/server/auth";
-import { addDays, startOfDay } from "@/lib/daily-plan/date-utils";
+import { addDays, startOfDay } from "@/lib/shared/utils/date-utils";
 import { prisma } from "@/lib/infrastructure/prisma";
 import { formatLocalDateKey, THAI_WEEKDAY_LABELS } from "@/server/utils/dateUtils";
 import { hasFinishedAssessment } from "@/server/utils/assessmentsUtils";

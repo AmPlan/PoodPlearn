@@ -4,7 +4,7 @@ import {
   calculatePriorityScore,
   summarizeCategories,
   type HistoryEntry,
-} from "../src/lib/daily-plan/recommendation";
+} from "../src/lib/server/daily-plan/recommendation";
 
 function expectPriorityScore(
   input: {

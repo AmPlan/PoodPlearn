@@ -1,5 +1,5 @@
 /** biome-ignore-all lint/suspicious/noExplicitAny: <explanation> */
-type QuestionWithVariants = {
+export type QuestionWithVariants = {
   namingQuestions: any[];
   comprehensionImageQuestions: any[];
   ComprehensionQuestion: any[];

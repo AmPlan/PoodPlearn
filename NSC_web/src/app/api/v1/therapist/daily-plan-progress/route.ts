@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 
-import { startOfDay } from "@/lib/daily-plan/date-utils";
+import { startOfDay } from "@/lib/shared/utils/date-utils";
 import { prisma } from "@/lib/infrastructure/prisma";
 import { withAuth } from "@/server/auth";
 

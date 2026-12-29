@@ -1,6 +1,6 @@
 import type { Prisma } from "@/lib/infrastructure/prisma";
 
-import { addDays } from "./date-utils";
+import { addDays } from "../../shared/utils/date-utils";
 import {
   type CategoryCandidate,
   type GeneratedDailyPlan,

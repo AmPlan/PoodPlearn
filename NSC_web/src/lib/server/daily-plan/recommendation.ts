@@ -1,4 +1,4 @@
-import { average } from './date-utils';
+import { average } from '../../shared/utils/date-utils';
 
 export const REVIEW_PLAN_DAYS = 30;
 export const REVIEW_PLAN_STATUS = 'IN_REVIEW';
