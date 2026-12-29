@@ -1,22 +1,34 @@
+# Dependencies and generated files
 .next/
 node_modules/
 generated/
-.env
-.env.local
-.venv/
-.vscode/
-__pycache__/
-whisper-service/models/*
-!whisper-service/models/README.md
+build/
+**/tsconfig.tsbuildinfo
+**/next-env.d.ts
 *.egg-info/
-.vercel
+
+# Environment and secrets
 .env*
 !.env.example
-**/tsconfig.tsbuildinfo
-**/pnpm-lock.yaml
-**/pnpm-workspace.yaml
-**/uv.lock
-**/next-env.d.ts
-**/build/*
-**/.github
-**/.playwright
+
+# Python
+.venv/
+__pycache__/
+
+# IDE and tooling
+.vscode/
+.vercel/
+**/.playwright/
+
+# Whisper models
+whisper-service/models/*
+!whisper-service/models/README.md
+
+# Agent-related files
+**/AGENTS.md
+**/.agents/
+.scratch/
+docs/agents/
+
+# Documentation
+GLOSSARY.md
